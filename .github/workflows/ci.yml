@@ -1,0 +1,43 @@
+name: MyoBench checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      MYOBENCH_OPEN: '0'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Prepare environment
+        run: |
+          python -m pip install 'uv==0.14.0'
+          ./scripts/setup.sh
+      - name: Static checks
+        run: |
+          .venv/bin/ruff check myobench tests
+          .venv/bin/mypy myobench
+      - name: Build static workbench
+        run: ./scripts/build.sh
+      - name: Run tests
+        run: ./scripts/test.sh
+      - name: Browser verification
+        run: |
+          (cd web && npx playwright install chromium && npm run e2e)
+          node tests/e2e/workbench.cjs

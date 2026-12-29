@@ -1,0 +1,118 @@
+{
+  "additionalProperties": false,
+  "description": "Apply a column mapping to a staged file without altering the original.",
+  "properties": {
+    "category": {
+      "default": "General",
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Category",
+      "type": "string"
+    },
+    "license": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "mapping": {
+      "additionalProperties": {
+        "maxLength": 350,
+        "minLength": 1,
+        "type": "string"
+      },
+      "propertyNames": {
+        "maxLength": 350,
+        "minLength": 1
+      },
+      "title": "Mapping",
+      "type": "object"
+    },
+    "metadata": {
+      "additionalProperties": {
+        "maxLength": 350,
+        "minLength": 1,
+        "type": "string"
+      },
+      "propertyNames": {
+        "maxLength": 350,
+        "minLength": 1
+      },
+      "title": "Metadata",
+      "type": "object"
+    },
+    "name": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Id"
+    },
+    "source": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "token": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+      "title": "Token",
+      "type": "string"
+    },
+    "types": {
+      "additionalProperties": {
+        "enum": [
+          "number",
+          "text"
+        ],
+        "type": "string"
+      },
+      "propertyNames": {
+        "maxLength": 350,
+        "minLength": 1
+      },
+      "title": "Types",
+      "type": "object"
+    },
+    "units": {
+      "additionalProperties": {
+        "maxLength": 350,
+        "minLength": 1,
+        "type": "string"
+      },
+      "propertyNames": {
+        "maxLength": 350,
+        "minLength": 1
+      },
+      "title": "Units",
+      "type": "object"
+    },
+    "version": {
+      "default": "1.0",
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "token",
+    "name",
+    "source",
+    "license"
+  ],
+  "title": "ImportRequest",
+  "type": "object"
+}

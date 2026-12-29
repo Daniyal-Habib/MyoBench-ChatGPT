@@ -1,0 +1,3105 @@
+[
+  {
+    "symbol": "CAPN3",
+    "subtype": "LGMD R1 / 2A and D4",
+    "protein": "Calpain-3",
+    "function": "Muscle protein turnover through proteolysis",
+    "phenotype": "Progressive weakness around the hips and shoulders",
+    "reference": "https://medlineplus.gov/genetics/condition/limb-girdle-muscular-dystrophy/",
+    "identifier": "https://medlineplus.gov/genetics/gene/capn3/",
+    "name": "calpain 3",
+    "aliases": [
+      "CANP3",
+      "LGMD2",
+      "LGMD2A",
+      "nCL-1",
+      "p94"
+    ],
+    "location": "15q15.1",
+    "ensembl_id": "ENSG00000092529",
+    "ncbi_id": "825",
+    "uniprot_id": "P20807",
+    "protein_length": 821,
+    "mass_da": 94254,
+    "transcripts": [
+      {
+        "accession": "ENST00000397163.8",
+        "length_nt": 3315,
+        "refseq": "NM_000070.3",
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000397163?content-type=application/json;expand=1",
+        "translation_aa": 821,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000349748.9",
+        "length_nt": 3049,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000349748?content-type=application/json;expand=1",
+        "translation_aa": 729,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000318023.12",
+        "length_nt": 3178,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000318023?content-type=application/json;expand=1",
+        "translation_aa": 773,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000357568.9",
+        "length_nt": 3221,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000357568?content-type=application/json;expand=1",
+        "translation_aa": 815,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000397200.8",
+        "length_nt": 1643,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000397200?content-type=application/json;expand=1",
+        "translation_aa": 309,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000569827.5",
+        "length_nt": 908,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000569827?content-type=application/json;expand=1",
+        "translation_aa": 255,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000567071.5",
+        "length_nt": 563,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000567071?content-type=application/json;expand=1",
+        "translation_aa": 188,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000674093.1",
+        "length_nt": 1984,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000674093?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000569136.6",
+        "length_nt": 1148,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000569136?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000673936.1",
+        "length_nt": 1317,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000673936?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000673890.1",
+        "length_nt": 1416,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000673890?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000674149.1",
+        "length_nt": 1707,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000674149?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000337571.9",
+        "length_nt": 1304,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000337571?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000673771.1",
+        "length_nt": 1418,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000673771?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000673743.1",
+        "length_nt": 1526,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000673743?content-type=application/json;expand=1",
+        "translation_aa": 122,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000674146.1",
+        "length_nt": 1733,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000674146?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000674119.1",
+        "length_nt": 1170,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000674119?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000673692.1",
+        "length_nt": 861,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000673692?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000674052.1",
+        "length_nt": 2354,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000674052?content-type=application/json;expand=1",
+        "translation_aa": 229,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000561817.5",
+        "length_nt": 915,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000561817?content-type=application/json;expand=1",
+        "translation_aa": 191,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000674018.1",
+        "length_nt": 1691,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000674018?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000397204.9",
+        "length_nt": 1263,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000397204?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000673886.1",
+        "length_nt": 2078,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000673886?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000674139.1",
+        "length_nt": 4597,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000674139?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000673851.1",
+        "length_nt": 1688,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000673851?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000673839.1",
+        "length_nt": 897,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000673839?content-type=application/json;expand=1",
+        "translation_aa": 144,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000673978.1",
+        "length_nt": 1623,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000673978?content-type=application/json;expand=1",
+        "translation_aa": 202,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000673928.1",
+        "length_nt": 1437,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000673928?content-type=application/json;expand=1",
+        "translation_aa": 156,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000674041.1",
+        "length_nt": 725,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000674041?content-type=application/json;expand=1",
+        "translation_aa": 184,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000565559.5",
+        "length_nt": 711,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000565559?content-type=application/json;expand=1",
+        "translation_aa": 157,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000673750.2",
+        "length_nt": 4209,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000673750?content-type=application/json;expand=1",
+        "translation_aa": 191,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000674135.1",
+        "length_nt": 801,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000674135?content-type=application/json;expand=1",
+        "translation_aa": 201,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000564503.5",
+        "length_nt": 593,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000564503?content-type=application/json;expand=1",
+        "translation_aa": 169,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001116063.1",
+        "length_nt": 2599,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001116063?content-type=application/json;expand=1",
+        "translation_aa": 456,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001132962.1",
+        "length_nt": 3322,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001132962?content-type=application/json;expand=1",
+        "translation_aa": 821,
+        "coding_length_nt": null
+      }
+    ],
+    "inheritance": "Autosomal recessive (R1) or dominant (D4)",
+    "verified": "2026-12-29",
+    "hgnc_id": "HGNC:1480",
+    "genomic_span_bp": 53456,
+    "assembly": "GRCh38",
+    "sources": [
+      "https://rest.genenames.org/fetch/symbol/CAPN3",
+      "https://www.uniprot.org/uniprotkb/P20807/entry",
+      "https://rest.ensembl.org/lookup/id/ENSG00000092529?content-type=application/json;expand=1"
+    ]
+  },
+  {
+    "symbol": "DYSF",
+    "subtype": "LGMD R2 / 2B",
+    "protein": "Dysferlin",
+    "function": "Muscle membrane repair",
+    "phenotype": "Progressive weakness around the hips and shoulders",
+    "reference": "https://medlineplus.gov/genetics/condition/limb-girdle-muscular-dystrophy/",
+    "identifier": "https://medlineplus.gov/genetics/gene/dysf/",
+    "name": "dysferlin",
+    "aliases": [
+      "FER1L1",
+      "LGMD2B"
+    ],
+    "location": "2p13.2",
+    "ensembl_id": "ENSG00000135636",
+    "ncbi_id": "8291",
+    "uniprot_id": "O75923",
+    "protein_length": 2080,
+    "mass_da": 237295,
+    "transcripts": [
+      {
+        "accession": "ENST00000410020.8",
+        "length_nt": 6775,
+        "refseq": "NM_001130987.2",
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000410020?content-type=application/json;expand=1",
+        "translation_aa": 2119,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000258104.8",
+        "length_nt": 6952,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000258104?content-type=application/json;expand=1",
+        "translation_aa": 2080,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000409582.8",
+        "length_nt": 7132,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000409582?content-type=application/json;expand=1",
+        "translation_aa": 2118,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000409762.6",
+        "length_nt": 7069,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000409762?content-type=application/json;expand=1",
+        "translation_aa": 2097,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000413539.7",
+        "length_nt": 7111,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000413539?content-type=application/json;expand=1",
+        "translation_aa": 2111,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000429174.7",
+        "length_nt": 7081,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000429174?content-type=application/json;expand=1",
+        "translation_aa": 2101,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000394120.7",
+        "length_nt": 6658,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000394120?content-type=application/json;expand=1",
+        "translation_aa": 2081,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000409366.6",
+        "length_nt": 6721,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000409366?content-type=application/json;expand=1",
+        "translation_aa": 2102,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000409651.6",
+        "length_nt": 6751,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000409651?content-type=application/json;expand=1",
+        "translation_aa": 2112,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000409744.6",
+        "length_nt": 6679,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000409744?content-type=application/json;expand=1",
+        "translation_aa": 2088,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000410041.2",
+        "length_nt": 6709,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000410041?content-type=application/json;expand=1",
+        "translation_aa": 2098,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000698057.1",
+        "length_nt": 4032,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000698057?content-type=application/json;expand=1",
+        "translation_aa": 1257,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000698058.2",
+        "length_nt": 3453,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000698058?content-type=application/json;expand=1",
+        "translation_aa": 996,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000698059.2",
+        "length_nt": 3561,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000698059?content-type=application/json;expand=1",
+        "translation_aa": 1032,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000475076.5",
+        "length_nt": 669,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000475076?content-type=application/json;expand=1",
+        "translation_aa": 161,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000479049.6",
+        "length_nt": 3399,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000479049?content-type=application/json;expand=1",
+        "translation_aa": 961,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000873664.1",
+        "length_nt": 6643,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000873664?content-type=application/json;expand=1",
+        "translation_aa": 2075,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000873665.1",
+        "length_nt": 6730,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000873665?content-type=application/json;expand=1",
+        "translation_aa": 2114,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001130607.1",
+        "length_nt": 722,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001130607?content-type=application/json;expand=1",
+        "translation_aa": 82,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001137207.1",
+        "length_nt": 7018,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001137207?content-type=application/json;expand=1",
+        "translation_aa": 2080,
+        "coding_length_nt": null
+      }
+    ],
+    "inheritance": "Autosomal recessive for listed subtype",
+    "verified": "2026-12-29",
+    "hgnc_id": "HGNC:3097",
+    "genomic_span_bp": 233269,
+    "assembly": "GRCh38",
+    "sources": [
+      "https://rest.genenames.org/fetch/symbol/DYSF",
+      "https://www.uniprot.org/uniprotkb/O75923/entry",
+      "https://rest.ensembl.org/lookup/id/ENSG00000135636?content-type=application/json;expand=1"
+    ]
+  },
+  {
+    "symbol": "SGCA",
+    "subtype": "LGMD R3 / 2D",
+    "protein": "Alpha-sarcoglycan",
+    "function": "Sarcoglycan complex component supporting muscle membrane integrity",
+    "phenotype": "Progressive weakness around the hips and shoulders",
+    "reference": "https://medlineplus.gov/genetics/condition/limb-girdle-muscular-dystrophy/",
+    "identifier": "https://medlineplus.gov/genetics/gene/sgca/",
+    "name": "sarcoglycan alpha",
+    "aliases": [
+      "A2",
+      "ADL",
+      "DMDA2",
+      "LGMD2D",
+      "SCARMD1",
+      "adhalin"
+    ],
+    "location": "17q21.33",
+    "ensembl_id": "ENSG00000108823",
+    "ncbi_id": "6442",
+    "uniprot_id": "Q16586",
+    "protein_length": 387,
+    "mass_da": 42875,
+    "transcripts": [
+      {
+        "accession": "ENST00000262018.8",
+        "length_nt": 1429,
+        "refseq": "NM_000023.4",
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000262018?content-type=application/json;expand=1",
+        "translation_aa": 387,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000344627.11",
+        "length_nt": 1072,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000344627?content-type=application/json;expand=1",
+        "translation_aa": 263,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000682109.1",
+        "length_nt": 1044,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000682109?content-type=application/json;expand=1",
+        "translation_aa": 347,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000504073.2",
+        "length_nt": 1229,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000504073?content-type=application/json;expand=1",
+        "translation_aa": 337,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000895791.1",
+        "length_nt": 1542,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000895791?content-type=application/json;expand=1",
+        "translation_aa": 387,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000895792.1",
+        "length_nt": 1443,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000895792?content-type=application/json;expand=1",
+        "translation_aa": 387,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000895793.2",
+        "length_nt": 1483,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000895793?content-type=application/json;expand=1",
+        "translation_aa": 400,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000895794.2",
+        "length_nt": 1360,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000895794?content-type=application/json;expand=1",
+        "translation_aa": 359,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000895795.2",
+        "length_nt": 952,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000895795?content-type=application/json;expand=1",
+        "translation_aa": 223,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000895796.2",
+        "length_nt": 1351,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000895796?content-type=application/json;expand=1",
+        "translation_aa": 356,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000895797.2",
+        "length_nt": 937,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000895797?content-type=application/json;expand=1",
+        "translation_aa": 218,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000895798.2",
+        "length_nt": 1427,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000895798?content-type=application/json;expand=1",
+        "translation_aa": 387,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000952403.1",
+        "length_nt": 867,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000952403?content-type=application/json;expand=1",
+        "translation_aa": 191,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000952404.2",
+        "length_nt": 1376,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000952404?content-type=application/json;expand=1",
+        "translation_aa": 364,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000952405.2",
+        "length_nt": 1240,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000952405?content-type=application/json;expand=1",
+        "translation_aa": 319,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000952406.2",
+        "length_nt": 1238,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000952406?content-type=application/json;expand=1",
+        "translation_aa": 315,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000952407.2",
+        "length_nt": 914,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000952407?content-type=application/json;expand=1",
+        "translation_aa": 210,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000952408.2",
+        "length_nt": 1530,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000952408?content-type=application/json;expand=1",
+        "translation_aa": 417,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000952409.2",
+        "length_nt": 1464,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000952409?content-type=application/json;expand=1",
+        "translation_aa": 395,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000952410.2",
+        "length_nt": 845,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000952410?content-type=application/json;expand=1",
+        "translation_aa": 187,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000952411.2",
+        "length_nt": 1465,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000952411?content-type=application/json;expand=1",
+        "translation_aa": 387,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000975228.1",
+        "length_nt": 1377,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000975228?content-type=application/json;expand=1",
+        "translation_aa": 413,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000975229.1",
+        "length_nt": 1435,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000975229?content-type=application/json;expand=1",
+        "translation_aa": 384,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001045653.1",
+        "length_nt": 1005,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001045653?content-type=application/json;expand=1",
+        "translation_aa": 289,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001045666.1",
+        "length_nt": 1168,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001045666?content-type=application/json;expand=1",
+        "translation_aa": 321,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001045669.1",
+        "length_nt": 1285,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001045669?content-type=application/json;expand=1",
+        "translation_aa": 334,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001045671.1",
+        "length_nt": 1444,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001045671?content-type=application/json;expand=1",
+        "translation_aa": 413,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001045675.1",
+        "length_nt": 1227,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001045675?content-type=application/json;expand=1",
+        "translation_aa": 363,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001142993.1",
+        "length_nt": 1444,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001142993?content-type=application/json;expand=1",
+        "translation_aa": 387,
+        "coding_length_nt": null
+      }
+    ],
+    "inheritance": "Autosomal recessive for listed subtype",
+    "verified": "2026-12-29",
+    "hgnc_id": "HGNC:10805",
+    "genomic_span_bp": 11722,
+    "assembly": "GRCh38",
+    "sources": [
+      "https://rest.genenames.org/fetch/symbol/SGCA",
+      "https://www.uniprot.org/uniprotkb/Q16586/entry",
+      "https://rest.ensembl.org/lookup/id/ENSG00000108823?content-type=application/json;expand=1"
+    ]
+  },
+  {
+    "symbol": "SGCB",
+    "subtype": "LGMD R4 / 2E",
+    "protein": "Beta-sarcoglycan",
+    "function": "Sarcoglycan complex component supporting muscle membrane integrity",
+    "phenotype": "Progressive weakness around the hips and shoulders",
+    "reference": "https://medlineplus.gov/genetics/condition/limb-girdle-muscular-dystrophy/",
+    "identifier": "https://medlineplus.gov/genetics/gene/sgcb/",
+    "name": "sarcoglycan beta",
+    "aliases": [
+      "A3b",
+      "LGMD2E",
+      "SGC"
+    ],
+    "location": "4q12",
+    "ensembl_id": "ENSG00000163069",
+    "ncbi_id": "6443",
+    "uniprot_id": "Q16585",
+    "protein_length": 318,
+    "mass_da": 34777,
+    "transcripts": [
+      {
+        "accession": "ENST00000381431.10",
+        "length_nt": 4248,
+        "refseq": "NM_000232.5",
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000381431?content-type=application/json;expand=1",
+        "translation_aa": 318,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000899666.2",
+        "length_nt": 4242,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000899666?content-type=application/json;expand=1",
+        "translation_aa": 314,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000912466.2",
+        "length_nt": 4122,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000912466?content-type=application/json;expand=1",
+        "translation_aa": 274,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000994224.1",
+        "length_nt": 1597,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000994224?content-type=application/json;expand=1",
+        "translation_aa": 104,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001020417.1",
+        "length_nt": 4240,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001020417?content-type=application/json;expand=1",
+        "translation_aa": 275,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001091714.1",
+        "length_nt": 4044,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001091714?content-type=application/json;expand=1",
+        "translation_aa": 248,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001124757.1",
+        "length_nt": 537,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001124757?content-type=application/json;expand=1",
+        "translation_aa": 34,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001129618.1",
+        "length_nt": 1261,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001129618?content-type=application/json;expand=1",
+        "translation_aa": 258,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001140251.1",
+        "length_nt": 4254,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001140251?content-type=application/json;expand=1",
+        "translation_aa": 318,
+        "coding_length_nt": null
+      }
+    ],
+    "inheritance": "Autosomal recessive for listed subtype",
+    "verified": "2026-12-29",
+    "hgnc_id": "HGNC:10806",
+    "genomic_span_bp": 17609,
+    "assembly": "GRCh38",
+    "sources": [
+      "https://rest.genenames.org/fetch/symbol/SGCB",
+      "https://www.uniprot.org/uniprotkb/Q16585/entry",
+      "https://rest.ensembl.org/lookup/id/ENSG00000163069?content-type=application/json;expand=1"
+    ]
+  },
+  {
+    "symbol": "SGCG",
+    "subtype": "LGMD R5 / 2C",
+    "protein": "Gamma-sarcoglycan",
+    "function": "Sarcoglycan complex component supporting muscle membrane integrity",
+    "phenotype": "Progressive weakness around the hips and shoulders",
+    "reference": "https://medlineplus.gov/genetics/condition/limb-girdle-muscular-dystrophy/",
+    "identifier": "https://medlineplus.gov/genetics/gene/sgcg/",
+    "name": "sarcoglycan gamma",
+    "aliases": [
+      "A4",
+      "DAGA4",
+      "DMDA",
+      "DMDA1",
+      "LGMD2C",
+      "MAM",
+      "MGC130048",
+      "SCARMD2",
+      "SCG3",
+      "TYPE"
+    ],
+    "location": "13q12.12",
+    "ensembl_id": "ENSG00000102683",
+    "ncbi_id": "6445",
+    "uniprot_id": "Q13326",
+    "protein_length": 291,
+    "mass_da": 32379,
+    "transcripts": [
+      {
+        "accession": "ENST00000218867.4",
+        "length_nt": 1594,
+        "refseq": "NM_000231.3",
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000218867?content-type=application/json;expand=1",
+        "translation_aa": 291,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000876364.2",
+        "length_nt": 2620,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000876364?content-type=application/json;expand=1",
+        "translation_aa": 291,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000876365.2",
+        "length_nt": 2400,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000876365?content-type=application/json;expand=1",
+        "translation_aa": 291,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000876366.2",
+        "length_nt": 2498,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000876366?content-type=application/json;expand=1",
+        "translation_aa": 291,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000876367.2",
+        "length_nt": 2349,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000876367?content-type=application/json;expand=1",
+        "translation_aa": 251,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000942466.2",
+        "length_nt": 2551,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000942466?content-type=application/json;expand=1",
+        "translation_aa": 291,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000942467.2",
+        "length_nt": 2608,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000942467?content-type=application/json;expand=1",
+        "translation_aa": 291,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000942468.2",
+        "length_nt": 2572,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000942468?content-type=application/json;expand=1",
+        "translation_aa": 291,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000942469.2",
+        "length_nt": 2649,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000942469?content-type=application/json;expand=1",
+        "translation_aa": 351,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000942470.2",
+        "length_nt": 2500,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000942470?content-type=application/json;expand=1",
+        "translation_aa": 251,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000942471.2",
+        "length_nt": 2707,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000942471?content-type=application/json;expand=1",
+        "translation_aa": 291,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000991020.1",
+        "length_nt": 2929,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000991020?content-type=application/json;expand=1",
+        "translation_aa": 291,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001023260.1",
+        "length_nt": 2272,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001023260?content-type=application/json;expand=1",
+        "translation_aa": 265,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001023261.1",
+        "length_nt": 3080,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001023261?content-type=application/json;expand=1",
+        "translation_aa": 291,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001023263.1",
+        "length_nt": 1816,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001023263?content-type=application/json;expand=1",
+        "translation_aa": 265,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001023264.1",
+        "length_nt": 1665,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001023264?content-type=application/json;expand=1",
+        "translation_aa": 216,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001113091.1",
+        "length_nt": 1150,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001113091?content-type=application/json;expand=1",
+        "translation_aa": 103,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001119556.1",
+        "length_nt": 2345,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001119556?content-type=application/json;expand=1",
+        "translation_aa": 237,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001119557.1",
+        "length_nt": 1020,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001119557?content-type=application/json;expand=1",
+        "translation_aa": 129,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001119558.1",
+        "length_nt": 1171,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001119558?content-type=application/json;expand=1",
+        "translation_aa": 129,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001128084.1",
+        "length_nt": 954,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001128084?content-type=application/json;expand=1",
+        "translation_aa": 129,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001131873.1",
+        "length_nt": 2469,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001131873?content-type=application/json;expand=1",
+        "translation_aa": 291,
+        "coding_length_nt": null
+      }
+    ],
+    "inheritance": "Autosomal recessive for listed subtype",
+    "verified": "2026-12-29",
+    "hgnc_id": "HGNC:10809",
+    "genomic_span_bp": 165948,
+    "assembly": "GRCh38",
+    "sources": [
+      "https://rest.genenames.org/fetch/symbol/SGCG",
+      "https://www.uniprot.org/uniprotkb/Q13326/entry",
+      "https://rest.ensembl.org/lookup/id/ENSG00000102683?content-type=application/json;expand=1"
+    ]
+  },
+  {
+    "symbol": "SGCD",
+    "subtype": "LGMD R6 / 2F",
+    "protein": "Delta-sarcoglycan",
+    "function": "Sarcoglycan complex component supporting muscle membrane integrity",
+    "phenotype": "Progressive weakness around the hips and shoulders",
+    "reference": "https://medlineplus.gov/genetics/condition/limb-girdle-muscular-dystrophy/",
+    "identifier": "https://medlineplus.gov/genetics/gene/sgcd/",
+    "name": "sarcoglycan delta",
+    "aliases": [
+      "CMD1L",
+      "DAGD",
+      "LGMD2F"
+    ],
+    "location": "5q33.2-q33.3",
+    "ensembl_id": "ENSG00000170624",
+    "ncbi_id": "6444",
+    "uniprot_id": "Q92629",
+    "protein_length": 289,
+    "mass_da": 32071,
+    "transcripts": [
+      {
+        "accession": "ENST00000337851.9",
+        "length_nt": 9383,
+        "refseq": "NM_000337.6",
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000337851?content-type=application/json;expand=1",
+        "translation_aa": 290,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000517913.5",
+        "length_nt": 1412,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000517913?content-type=application/json;expand=1",
+        "translation_aa": 256,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000435422.7",
+        "length_nt": 9755,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000435422?content-type=application/json;expand=1",
+        "translation_aa": 289,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000959782.2",
+        "length_nt": 9612,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000959782?content-type=application/json;expand=1",
+        "translation_aa": 290,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000959783.2",
+        "length_nt": 9809,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000959783?content-type=application/json;expand=1",
+        "translation_aa": 290,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000959784.2",
+        "length_nt": 9862,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000959784?content-type=application/json;expand=1",
+        "translation_aa": 307,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000959785.2",
+        "length_nt": 9495,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000959785?content-type=application/json;expand=1",
+        "translation_aa": 290,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000959786.2",
+        "length_nt": 9356,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000959786?content-type=application/json;expand=1",
+        "translation_aa": 290,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000959787.2",
+        "length_nt": 9449,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000959787?content-type=application/json;expand=1",
+        "translation_aa": 290,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001021481.1",
+        "length_nt": 1590,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001021481?content-type=application/json;expand=1",
+        "translation_aa": 256,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001092254.1",
+        "length_nt": 1607,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001092254?content-type=application/json;expand=1",
+        "translation_aa": 256,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001092255.1",
+        "length_nt": 1278,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001092255?content-type=application/json;expand=1",
+        "translation_aa": 256,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001124303.1",
+        "length_nt": 1534,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001124303?content-type=application/json;expand=1",
+        "translation_aa": 175,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001132887.1",
+        "length_nt": 9811,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001132887?content-type=application/json;expand=1",
+        "translation_aa": 290,
+        "coding_length_nt": null
+      }
+    ],
+    "inheritance": "Autosomal recessive for listed subtype",
+    "verified": "2026-12-29",
+    "hgnc_id": "HGNC:10807",
+    "genomic_span_bp": 897445,
+    "assembly": "GRCh38",
+    "sources": [
+      "https://rest.genenames.org/fetch/symbol/SGCD",
+      "https://www.uniprot.org/uniprotkb/Q92629/entry",
+      "https://rest.ensembl.org/lookup/id/ENSG00000170624?content-type=application/json;expand=1"
+    ]
+  },
+  {
+    "symbol": "FKRP",
+    "subtype": "LGMD R9 / 2I",
+    "protein": "Fukutin-related protein",
+    "function": "Participates in alpha-dystroglycan glycosylation",
+    "phenotype": "Progressive weakness around the hips and shoulders",
+    "reference": "https://medlineplus.gov/genetics/condition/limb-girdle-muscular-dystrophy/",
+    "identifier": "https://medlineplus.gov/genetics/gene/fkrp/",
+    "name": "fukutin related protein",
+    "aliases": [
+      "FKTR",
+      "LGMD2I",
+      "MDC1C"
+    ],
+    "location": "19q13.32",
+    "ensembl_id": "ENSG00000181027",
+    "ncbi_id": "79147",
+    "uniprot_id": "Q9H9S5",
+    "protein_length": 495,
+    "mass_da": 54568,
+    "transcripts": [
+      {
+        "accession": "ENST00000318584.10",
+        "length_nt": 3411,
+        "refseq": "NM_024301.5",
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000318584?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000601299.5",
+        "length_nt": 633,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000601299?content-type=application/json;expand=1",
+        "translation_aa": 162,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000595570.5",
+        "length_nt": 583,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000595570?content-type=application/json;expand=1",
+        "translation_aa": 61,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000598271.5",
+        "length_nt": 592,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000598271?content-type=application/json;expand=1",
+        "translation_aa": 29,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000597313.5",
+        "length_nt": 584,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000597313?content-type=application/json;expand=1",
+        "translation_aa": 59,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000593875.5",
+        "length_nt": 593,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000593875?content-type=application/json;expand=1",
+        "translation_aa": 86,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000391909.8",
+        "length_nt": 4161,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000391909?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000602250.5",
+        "length_nt": 569,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000602250?content-type=application/json;expand=1",
+        "translation_aa": 53,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000595868.5",
+        "length_nt": 556,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000595868?content-type=application/json;expand=1",
+        "translation_aa": 70,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000600629.5",
+        "length_nt": 597,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000600629?content-type=application/json;expand=1",
+        "translation_aa": 80,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000602181.5",
+        "length_nt": 482,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000602181?content-type=application/json;expand=1",
+        "translation_aa": 95,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000593800.5",
+        "length_nt": 591,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000593800?content-type=application/json;expand=1",
+        "translation_aa": 101,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000600227.5",
+        "length_nt": 559,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000600227?content-type=application/json;expand=1",
+        "translation_aa": 106,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000600005.5",
+        "length_nt": 548,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000600005?content-type=application/json;expand=1",
+        "translation_aa": 114,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000594467.5",
+        "length_nt": 545,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000594467?content-type=application/json;expand=1",
+        "translation_aa": 35,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000596460.5",
+        "length_nt": 569,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000596460?content-type=application/json;expand=1",
+        "translation_aa": 68,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000600834.5",
+        "length_nt": 551,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000600834?content-type=application/json;expand=1",
+        "translation_aa": 72,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000593877.1",
+        "length_nt": 633,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000593877?content-type=application/json;expand=1",
+        "translation_aa": 4,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000593902.1",
+        "length_nt": 577,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000593902?content-type=application/json;expand=1",
+        "translation_aa": 137,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000908841.2",
+        "length_nt": 4047,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000908841?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000908842.2",
+        "length_nt": 4068,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000908842?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000908843.2",
+        "length_nt": 4365,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000908843?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000908844.2",
+        "length_nt": 4222,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000908844?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000908845.2",
+        "length_nt": 4291,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000908845?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000908846.2",
+        "length_nt": 4214,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000908846?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000929288.2",
+        "length_nt": 4102,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000929288?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000929289.2",
+        "length_nt": 5320,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000929289?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000929290.2",
+        "length_nt": 4078,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000929290?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000929291.2",
+        "length_nt": 4195,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000929291?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000962124.2",
+        "length_nt": 5319,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000962124?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000962125.2",
+        "length_nt": 4163,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000962125?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000962126.2",
+        "length_nt": 5168,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000962126?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000962127.2",
+        "length_nt": 4558,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000962127?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001141276.1",
+        "length_nt": 4109,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001141276?content-type=application/json;expand=1",
+        "translation_aa": 495,
+        "coding_length_nt": null
+      }
+    ],
+    "inheritance": "Autosomal recessive for listed subtype",
+    "verified": "2026-12-29",
+    "hgnc_id": "HGNC:17997",
+    "genomic_span_bp": 30943,
+    "assembly": "GRCh38",
+    "sources": [
+      "https://rest.genenames.org/fetch/symbol/FKRP",
+      "https://www.uniprot.org/uniprotkb/Q9H9S5/entry",
+      "https://rest.ensembl.org/lookup/id/ENSG00000181027?content-type=application/json;expand=1"
+    ]
+  },
+  {
+    "symbol": "ANO5",
+    "subtype": "LGMD R12 / 2L",
+    "protein": "Anoctamin-5",
+    "function": "Implicated in membrane repair, precise role remains uncertain",
+    "phenotype": "Progressive weakness around the hips and shoulders",
+    "reference": "https://medlineplus.gov/genetics/condition/limb-girdle-muscular-dystrophy/",
+    "identifier": "https://medlineplus.gov/genetics/gene/ano5/",
+    "name": "anoctamin 5",
+    "aliases": [
+      "GDD1",
+      "LGMD2L",
+      "TMEM16E"
+    ],
+    "location": "11p14.3",
+    "ensembl_id": "ENSG00000171714",
+    "ncbi_id": "203859",
+    "uniprot_id": "Q75V66",
+    "protein_length": 913,
+    "mass_da": 107188,
+    "transcripts": [
+      {
+        "accession": "ENST00000324559.9",
+        "length_nt": 6742,
+        "refseq": "NM_213599.3",
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000324559?content-type=application/json;expand=1",
+        "translation_aa": 913,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000682341.2",
+        "length_nt": 7536,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000682341?content-type=application/json;expand=1",
+        "translation_aa": 899,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000684663.2",
+        "length_nt": 7533,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000684663?content-type=application/json;expand=1",
+        "translation_aa": 898,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000683411.2",
+        "length_nt": 6936,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000683411?content-type=application/json;expand=1",
+        "translation_aa": 763,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000683437.2",
+        "length_nt": 6766,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000683437?content-type=application/json;expand=1",
+        "translation_aa": 763,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000682266.2",
+        "length_nt": 6793,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000682266?content-type=application/json;expand=1",
+        "translation_aa": 763,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000683197.2",
+        "length_nt": 7430,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000683197?content-type=application/json;expand=1",
+        "translation_aa": 795,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000878904.2",
+        "length_nt": 7419,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000878904?content-type=application/json;expand=1",
+        "translation_aa": 860,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000878905.2",
+        "length_nt": 7422,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000878905?content-type=application/json;expand=1",
+        "translation_aa": 861,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000939029.2",
+        "length_nt": 7143,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000939029?content-type=application/json;expand=1",
+        "translation_aa": 768,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000950081.2",
+        "length_nt": 7464,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000950081?content-type=application/json;expand=1",
+        "translation_aa": 875,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000950082.2",
+        "length_nt": 7221,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000950082?content-type=application/json;expand=1",
+        "translation_aa": 794,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000986560.1",
+        "length_nt": 7575,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000986560?content-type=application/json;expand=1",
+        "translation_aa": 912,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001042390.1",
+        "length_nt": 7527,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001042390?content-type=application/json;expand=1",
+        "translation_aa": 896,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001076447.1",
+        "length_nt": 7485,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001076447?content-type=application/json;expand=1",
+        "translation_aa": 882,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001110499.1",
+        "length_nt": 2840,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001110499?content-type=application/json;expand=1",
+        "translation_aa": 536,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001113930.1",
+        "length_nt": 2835,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001113930?content-type=application/json;expand=1",
+        "translation_aa": 446,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001113931.1",
+        "length_nt": 2831,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001113931?content-type=application/json;expand=1",
+        "translation_aa": 445,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001143741.1",
+        "length_nt": 7578,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001143741?content-type=application/json;expand=1",
+        "translation_aa": 913,
+        "coding_length_nt": null
+      }
+    ],
+    "inheritance": "Autosomal recessive for listed subtype",
+    "verified": "2026-12-29",
+    "hgnc_id": "HGNC:27337",
+    "genomic_span_bp": 500909,
+    "assembly": "GRCh38",
+    "sources": [
+      "https://rest.genenames.org/fetch/symbol/ANO5",
+      "https://www.uniprot.org/uniprotkb/Q75V66/entry",
+      "https://rest.ensembl.org/lookup/id/ENSG00000171714?content-type=application/json;expand=1"
+    ]
+  },
+  {
+    "symbol": "COL6A1",
+    "subtype": "Bethlem / Ullrich spectrum",
+    "protein": "Collagen VI alpha 1 chain",
+    "function": "Structural support in extracellular matrix",
+    "phenotype": "Weakness and joint contractures",
+    "reference": "https://medlineplus.gov/genetics/condition/collagen-vi-related-myopathy/",
+    "identifier": "https://medlineplus.gov/genetics/gene/col6a1/",
+    "name": "collagen type VI alpha 1 chain",
+    "aliases": [],
+    "location": "21q22.3",
+    "ensembl_id": "ENSG00000142156",
+    "ncbi_id": "1291",
+    "uniprot_id": "P12109",
+    "protein_length": 1028,
+    "mass_da": 108529,
+    "transcripts": [
+      {
+        "accession": "ENST00000361866.8",
+        "length_nt": 4203,
+        "refseq": "NM_001848.3",
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000361866?content-type=application/json;expand=1",
+        "translation_aa": 1028,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000612273.2",
+        "length_nt": 1531,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000612273?content-type=application/json;expand=1",
+        "translation_aa": 450,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000682634.1",
+        "length_nt": 1390,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000682634?content-type=application/json;expand=1",
+        "translation_aa": 403,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000866134.2",
+        "length_nt": 2560,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000866134?content-type=application/json;expand=1",
+        "translation_aa": 466,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001111227.1",
+        "length_nt": 1331,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001111227?content-type=application/json;expand=1",
+        "translation_aa": 143,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001131501.1",
+        "length_nt": 4246,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001131501?content-type=application/json;expand=1",
+        "translation_aa": 1028,
+        "coding_length_nt": null
+      }
+    ],
+    "inheritance": "Dominant or recessive",
+    "verified": "2026-12-29",
+    "hgnc_id": "HGNC:2211",
+    "genomic_span_bp": 23324,
+    "assembly": "GRCh38",
+    "sources": [
+      "https://rest.genenames.org/fetch/symbol/COL6A1",
+      "https://www.uniprot.org/uniprotkb/P12109/entry",
+      "https://rest.ensembl.org/lookup/id/ENSG00000142156?content-type=application/json;expand=1"
+    ]
+  },
+  {
+    "symbol": "COL6A2",
+    "subtype": "Bethlem / Ullrich spectrum",
+    "protein": "Collagen VI alpha 2 chain",
+    "function": "Structural support in extracellular matrix",
+    "phenotype": "Weakness and joint contractures",
+    "reference": "https://medlineplus.gov/genetics/condition/collagen-vi-related-myopathy/",
+    "identifier": "https://medlineplus.gov/genetics/gene/col6a2/",
+    "name": "collagen type VI alpha 2 chain",
+    "aliases": [],
+    "location": "21q22.3",
+    "ensembl_id": "ENSG00000142173",
+    "ncbi_id": "1292",
+    "uniprot_id": "P12110",
+    "protein_length": 1019,
+    "mass_da": 108579,
+    "transcripts": [
+      {
+        "accession": "ENST00000300527.9",
+        "length_nt": 3445,
+        "refseq": "NM_001849.4",
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000300527?content-type=application/json;expand=1",
+        "translation_aa": 1019,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000397763.6",
+        "length_nt": 3156,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000397763?content-type=application/json;expand=1",
+        "translation_aa": 918,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000436769.5",
+        "length_nt": 919,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000436769?content-type=application/json;expand=1",
+        "translation_aa": 180,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000409416.6",
+        "length_nt": 3367,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000409416?content-type=application/json;expand=1",
+        "translation_aa": 828,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000413758.1",
+        "length_nt": 750,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000413758?content-type=application/json;expand=1",
+        "translation_aa": 250,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857090.1",
+        "length_nt": 3505,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857090?content-type=application/json;expand=1",
+        "translation_aa": 1019,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857091.2",
+        "length_nt": 3528,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857091?content-type=application/json;expand=1",
+        "translation_aa": 1019,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857092.2",
+        "length_nt": 3571,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857092?content-type=application/json;expand=1",
+        "translation_aa": 1058,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857093.2",
+        "length_nt": 3391,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857093?content-type=application/json;expand=1",
+        "translation_aa": 998,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857094.2",
+        "length_nt": 3446,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857094?content-type=application/json;expand=1",
+        "translation_aa": 1019,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857095.2",
+        "length_nt": 3391,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857095?content-type=application/json;expand=1",
+        "translation_aa": 998,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857096.2",
+        "length_nt": 3523,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857096?content-type=application/json;expand=1",
+        "translation_aa": 1019,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857097.2",
+        "length_nt": 3092,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857097?content-type=application/json;expand=1",
+        "translation_aa": 899,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857098.2",
+        "length_nt": 3649,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857098?content-type=application/json;expand=1",
+        "translation_aa": 1084,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857099.2",
+        "length_nt": 3391,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857099?content-type=application/json;expand=1",
+        "translation_aa": 998,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857100.2",
+        "length_nt": 3644,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857100?content-type=application/json;expand=1",
+        "translation_aa": 1019,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857101.2",
+        "length_nt": 3484,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857101?content-type=application/json;expand=1",
+        "translation_aa": 1029,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857102.2",
+        "length_nt": 3403,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857102?content-type=application/json;expand=1",
+        "translation_aa": 1002,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857103.2",
+        "length_nt": 3616,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857103?content-type=application/json;expand=1",
+        "translation_aa": 1073,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857104.2",
+        "length_nt": 2014,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857104?content-type=application/json;expand=1",
+        "translation_aa": 539,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857105.2",
+        "length_nt": 3415,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857105?content-type=application/json;expand=1",
+        "translation_aa": 1006,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857106.2",
+        "length_nt": 3523,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857106?content-type=application/json;expand=1",
+        "translation_aa": 1042,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857107.2",
+        "length_nt": 3391,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857107?content-type=application/json;expand=1",
+        "translation_aa": 998,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857108.2",
+        "length_nt": 3623,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857108?content-type=application/json;expand=1",
+        "translation_aa": 1019,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000857109.2",
+        "length_nt": 3901,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000857109?content-type=application/json;expand=1",
+        "translation_aa": 1019,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000934971.2",
+        "length_nt": 3391,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000934971?content-type=application/json;expand=1",
+        "translation_aa": 998,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000934972.2",
+        "length_nt": 3445,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000934972?content-type=application/json;expand=1",
+        "translation_aa": 1016,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000968878.2",
+        "length_nt": 3454,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000968878?content-type=application/json;expand=1",
+        "translation_aa": 1019,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000968879.2",
+        "length_nt": 3448,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000968879?content-type=application/json;expand=1",
+        "translation_aa": 1017,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000968880.2",
+        "length_nt": 3496,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000968880?content-type=application/json;expand=1",
+        "translation_aa": 1033,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000968881.2",
+        "length_nt": 3049,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000968881?content-type=application/json;expand=1",
+        "translation_aa": 884,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000968882.2",
+        "length_nt": 3400,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000968882?content-type=application/json;expand=1",
+        "translation_aa": 1001,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000968883.2",
+        "length_nt": 3802,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000968883?content-type=application/json;expand=1",
+        "translation_aa": 1019,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000968884.2",
+        "length_nt": 3807,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000968884?content-type=application/json;expand=1",
+        "translation_aa": 1019,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000984846.1",
+        "length_nt": 6284,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000984846?content-type=application/json;expand=1",
+        "translation_aa": 918,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001028357.1",
+        "length_nt": 3458,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001028357?content-type=application/json;expand=1",
+        "translation_aa": 846,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001028358.1",
+        "length_nt": 3511,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001028358?content-type=application/json;expand=1",
+        "translation_aa": 826,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001028362.1",
+        "length_nt": 3169,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001028362?content-type=application/json;expand=1",
+        "translation_aa": 918,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001028364.1",
+        "length_nt": 3169,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001028364?content-type=application/json;expand=1",
+        "translation_aa": 898,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001028365.1",
+        "length_nt": 3086,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001028365?content-type=application/json;expand=1",
+        "translation_aa": 824,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001028368.1",
+        "length_nt": 3255,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001028368?content-type=application/json;expand=1",
+        "translation_aa": 824,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001119206.1",
+        "length_nt": 3651,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001119206?content-type=application/json;expand=1",
+        "translation_aa": 928,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001124319.1",
+        "length_nt": 1626,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001124319?content-type=application/json;expand=1",
+        "translation_aa": 338,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001124320.1",
+        "length_nt": 1342,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001124320?content-type=application/json;expand=1",
+        "translation_aa": 385,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001131766.1",
+        "length_nt": 3162,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001131766?content-type=application/json;expand=1",
+        "translation_aa": 918,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001131767.1",
+        "length_nt": 3454,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001131767?content-type=application/json;expand=1",
+        "translation_aa": 1019,
+        "coding_length_nt": null
+      }
+    ],
+    "inheritance": "Dominant or recessive",
+    "verified": "2026-12-29",
+    "hgnc_id": "HGNC:2212",
+    "genomic_span_bp": 36130,
+    "assembly": "GRCh38",
+    "sources": [
+      "https://rest.genenames.org/fetch/symbol/COL6A2",
+      "https://www.uniprot.org/uniprotkb/P12110/entry",
+      "https://rest.ensembl.org/lookup/id/ENSG00000142173?content-type=application/json;expand=1"
+    ]
+  },
+  {
+    "symbol": "COL6A3",
+    "subtype": "Bethlem / Ullrich spectrum",
+    "protein": "Collagen VI alpha 3 chain",
+    "function": "Structural support in extracellular matrix",
+    "phenotype": "Weakness and joint contractures",
+    "reference": "https://medlineplus.gov/genetics/condition/collagen-vi-related-myopathy/",
+    "identifier": "https://medlineplus.gov/genetics/gene/col6a3/",
+    "name": "collagen type VI alpha 3 chain",
+    "aliases": [],
+    "location": "2q37.3",
+    "ensembl_id": "ENSG00000163359",
+    "ncbi_id": "1293",
+    "uniprot_id": "P12111",
+    "protein_length": 3177,
+    "mass_da": 343669,
+    "transcripts": [
+      {
+        "accession": "ENST00000295550.9",
+        "length_nt": 10532,
+        "refseq": "NM_004369.4",
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000295550?content-type=application/json;expand=1",
+        "translation_aa": 3177,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000347401.8",
+        "length_nt": 2670,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000347401?content-type=application/json;expand=1",
+        "translation_aa": 638,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000472056.6",
+        "length_nt": 8957,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000472056?content-type=application/json;expand=1",
+        "translation_aa": 2570,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000353578.10",
+        "length_nt": 10160,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000353578?content-type=application/json;expand=1",
+        "translation_aa": 2971,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000684597.1",
+        "length_nt": 414,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000684597?content-type=application/json;expand=1",
+        "translation_aa": 138,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000392004.8",
+        "length_nt": 4269,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000392004?content-type=application/json;expand=1",
+        "translation_aa": 1237,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000392003.7",
+        "length_nt": 3666,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000392003?content-type=application/json;expand=1",
+        "translation_aa": 1036,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000433762.1",
+        "length_nt": 2379,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000433762?content-type=application/json;expand=1",
+        "translation_aa": 708,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000888366.2",
+        "length_nt": 1541,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000888366?content-type=application/json;expand=1",
+        "translation_aa": 98,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000952249.2",
+        "length_nt": 8954,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000952249?content-type=application/json;expand=1",
+        "translation_aa": 2569,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000952250.2",
+        "length_nt": 3914,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000952250?content-type=application/json;expand=1",
+        "translation_aa": 889,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000952251.2",
+        "length_nt": 8528,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000952251?content-type=application/json;expand=1",
+        "translation_aa": 2427,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000952252.2",
+        "length_nt": 8372,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000952252?content-type=application/json;expand=1",
+        "translation_aa": 2375,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000981614.1",
+        "length_nt": 3066,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000981614?content-type=application/json;expand=1",
+        "translation_aa": 836,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001056679.1",
+        "length_nt": 2481,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001056679?content-type=application/json;expand=1",
+        "translation_aa": 641,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001056680.1",
+        "length_nt": 3668,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001056680?content-type=application/json;expand=1",
+        "translation_aa": 1037,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001115775.1",
+        "length_nt": 5805,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001115775?content-type=application/json;expand=1",
+        "translation_aa": 1617,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001145220.1",
+        "length_nt": 10778,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001145220?content-type=application/json;expand=1",
+        "translation_aa": 3177,
+        "coding_length_nt": null
+      }
+    ],
+    "inheritance": "Dominant or recessive",
+    "verified": "2026-12-29",
+    "hgnc_id": "HGNC:2213",
+    "genomic_span_bp": 90407,
+    "assembly": "GRCh38",
+    "sources": [
+      "https://rest.genenames.org/fetch/symbol/COL6A3",
+      "https://www.uniprot.org/uniprotkb/P12111/entry",
+      "https://rest.ensembl.org/lookup/id/ENSG00000163359?content-type=application/json;expand=1"
+    ]
+  },
+  {
+    "symbol": "DMD",
+    "subtype": "Duchenne / Becker",
+    "protein": "Dystrophin",
+    "function": "Stabilizes muscle fibers during contraction",
+    "phenotype": "Progressive muscle weakness and cardiac involvement",
+    "reference": "https://medlineplus.gov/genetics/condition/duchenne-and-becker-muscular-dystrophy/",
+    "identifier": "https://medlineplus.gov/genetics/gene/dmd/",
+    "name": "dystrophin",
+    "aliases": [
+      "BMD",
+      "DXS142",
+      "DXS164",
+      "DXS206",
+      "DXS230",
+      "DXS239",
+      "DXS268",
+      "DXS269",
+      "DXS270",
+      "DXS272",
+      "MRX85"
+    ],
+    "location": "Xp21.2-p21.1",
+    "ensembl_id": "ENSG00000198947",
+    "ncbi_id": "1756",
+    "uniprot_id": "P11532",
+    "protein_length": 3685,
+    "mass_da": 426778,
+    "transcripts": [
+      {
+        "accession": "ENST00000357033.9",
+        "length_nt": 13992,
+        "refseq": "NM_004006.3",
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000357033?content-type=application/json;expand=1",
+        "translation_aa": 3685,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000679437.1",
+        "length_nt": 3711,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000679437?content-type=application/json;expand=1",
+        "translation_aa": 257,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000681026.1",
+        "length_nt": 3550,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000681026?content-type=application/json;expand=1",
+        "translation_aa": 257,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000378723.7",
+        "length_nt": 4645,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000378723?content-type=application/json;expand=1",
+        "translation_aa": 635,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000358062.7",
+        "length_nt": 8531,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000358062?content-type=application/json;expand=1",
+        "translation_aa": 1972,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000619831.6",
+        "length_nt": 9906,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000619831?content-type=application/json;expand=1",
+        "translation_aa": 2341,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000343523.8",
+        "length_nt": 5815,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000343523?content-type=application/json;expand=1",
+        "translation_aa": 970,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000359836.6",
+        "length_nt": 7348,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000359836?content-type=application/json;expand=1",
+        "translation_aa": 1230,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000378707.8",
+        "length_nt": 7419,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000378707?content-type=application/json;expand=1",
+        "translation_aa": 1225,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000541735.6",
+        "length_nt": 7089,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000541735?content-type=application/json;expand=1",
+        "translation_aa": 1115,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000378677.7",
+        "length_nt": 13941,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000378677?content-type=application/json;expand=1",
+        "translation_aa": 3681,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000684130.2",
+        "length_nt": 7380,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000684130?content-type=application/json;expand=1",
+        "translation_aa": 1212,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000680162.3",
+        "length_nt": 4555,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000680162?content-type=application/json;expand=1",
+        "translation_aa": 600,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000680355.2",
+        "length_nt": 4362,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000680355?content-type=application/json;expand=1",
+        "translation_aa": 507,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000682322.2",
+        "length_nt": 4587,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000682322?content-type=application/json;expand=1",
+        "translation_aa": 582,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000682600.2",
+        "length_nt": 4653,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000682600?content-type=application/json;expand=1",
+        "translation_aa": 604,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000682238.2",
+        "length_nt": 7057,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000682238?content-type=application/json;expand=1",
+        "translation_aa": 1133,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000680557.1",
+        "length_nt": 3367,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000680557?content-type=application/json;expand=1",
+        "translation_aa": 216,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000620040.6",
+        "length_nt": 7120,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000620040?content-type=application/json;expand=1",
+        "translation_aa": 1154,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000680768.3",
+        "length_nt": 4578,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000680768?content-type=application/json;expand=1",
+        "translation_aa": 584,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000378702.9",
+        "length_nt": 4582,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000378702?content-type=application/json;expand=1",
+        "translation_aa": 617,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000474231.6",
+        "length_nt": 7387,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000474231?content-type=application/json;expand=1",
+        "translation_aa": 1243,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000361471.9",
+        "length_nt": 4561,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000361471?content-type=application/json;expand=1",
+        "translation_aa": 622,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000378680.7",
+        "length_nt": 4312,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000378680?content-type=application/json;expand=1",
+        "translation_aa": 525,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000679706.1",
+        "length_nt": 873,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000679706?content-type=application/json;expand=1",
+        "translation_aa": 257,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000681153.1",
+        "length_nt": 2210,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000681153?content-type=application/json;expand=1",
+        "translation_aa": 594,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000378705.3",
+        "length_nt": 714,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000378705?content-type=application/json;expand=1",
+        "translation_aa": 238,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000681334.1",
+        "length_nt": 1296,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000681334?content-type=application/json;expand=1",
+        "translation_aa": 227,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000681870.1",
+        "length_nt": 2689,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000681870?content-type=application/json;expand=1",
+        "translation_aa": 29,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000680216.1",
+        "length_nt": 242,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000680216?content-type=application/json;expand=1",
+        "translation_aa": 31,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000681839.1",
+        "length_nt": 996,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000681839?content-type=application/json;expand=1",
+        "translation_aa": 285,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000493412.1",
+        "length_nt": 616,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000493412?content-type=application/json;expand=1",
+        "translation_aa": 134,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000420596.5",
+        "length_nt": 303,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000420596?content-type=application/json;expand=1",
+        "translation_aa": 101,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000448370.5",
+        "length_nt": 123,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000448370?content-type=application/json;expand=1",
+        "translation_aa": 41,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000288447.9",
+        "length_nt": 4024,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000288447?content-type=application/json;expand=1",
+        "translation_aa": 772,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000682071.1",
+        "length_nt": 2287,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000682071?content-type=application/json;expand=1",
+        "translation_aa": 524,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000447523.1",
+        "length_nt": 375,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000447523?content-type=application/json;expand=1",
+        "translation_aa": 125,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000684237.1",
+        "length_nt": 1658,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000684237?content-type=application/json;expand=1",
+        "translation_aa": 491,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001109953.1",
+        "length_nt": 3553,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001109953?content-type=application/json;expand=1",
+        "translation_aa": 723,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001135528.1",
+        "length_nt": 13995,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001135528?content-type=application/json;expand=1",
+        "translation_aa": 3685,
+        "coding_length_nt": null
+      }
+    ],
+    "inheritance": "X-linked",
+    "verified": "2026-12-29",
+    "hgnc_id": "HGNC:2928",
+    "genomic_span_bp": 2241933,
+    "assembly": "GRCh38",
+    "sources": [
+      "https://rest.genenames.org/fetch/symbol/DMD",
+      "https://www.uniprot.org/uniprotkb/P11532/entry",
+      "https://rest.ensembl.org/lookup/id/ENSG00000198947?content-type=application/json;expand=1"
+    ]
+  },
+  {
+    "symbol": "DMPK",
+    "subtype": "Myotonic dystrophy type 1",
+    "protein": "Myotonin-protein kinase",
+    "function": "Likely involved in cellular signaling",
+    "phenotype": "Delayed muscle relaxation and weakness",
+    "reference": "https://medlineplus.gov/genetics/condition/myotonic-dystrophy/",
+    "identifier": "https://medlineplus.gov/genetics/gene/dmpk/",
+    "name": "DM1 protein kinase",
+    "aliases": [
+      "DM",
+      "DM1",
+      "DM1PK",
+      "DMK",
+      "MDPK",
+      "MT-PK"
+    ],
+    "location": "19q13.32",
+    "ensembl_id": "ENSG00000104936",
+    "ncbi_id": "1760",
+    "uniprot_id": "Q09013",
+    "protein_length": 629,
+    "mass_da": 69385,
+    "transcripts": [
+      {
+        "accession": "ENST00000291270.9",
+        "length_nt": 2799,
+        "refseq": "NM_004409.5",
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000291270?content-type=application/json;expand=1",
+        "translation_aa": 629,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000447742.7",
+        "length_nt": 2803,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000447742?content-type=application/json;expand=1",
+        "translation_aa": 624,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000343373.11",
+        "length_nt": 2786,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000343373?content-type=application/json;expand=1",
+        "translation_aa": 630,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000458663.7",
+        "length_nt": 2688,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000458663?content-type=application/json;expand=1",
+        "translation_aa": 625,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000683086.2",
+        "length_nt": 2325,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000683086?content-type=application/json;expand=1",
+        "translation_aa": 535,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000354227.10",
+        "length_nt": 2021,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000354227?content-type=application/json;expand=1",
+        "translation_aa": 530,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000593574.1",
+        "length_nt": 548,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000593574?content-type=application/json;expand=1",
+        "translation_aa": 183,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000597660.1",
+        "length_nt": 803,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000597660?content-type=application/json;expand=1",
+        "translation_aa": 188,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000902145.1",
+        "length_nt": 2732,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000902145?content-type=application/json;expand=1",
+        "translation_aa": 594,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000902146.2",
+        "length_nt": 2748,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000902146?content-type=application/json;expand=1",
+        "translation_aa": 599,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000902147.2",
+        "length_nt": 2831,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000902147?content-type=application/json;expand=1",
+        "translation_aa": 627,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000902148.2",
+        "length_nt": 2687,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000902148?content-type=application/json;expand=1",
+        "translation_aa": 579,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000902149.2",
+        "length_nt": 2771,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000902149?content-type=application/json;expand=1",
+        "translation_aa": 607,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000902150.2",
+        "length_nt": 2786,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000902150?content-type=application/json;expand=1",
+        "translation_aa": 612,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000902151.2",
+        "length_nt": 2672,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000902151?content-type=application/json;expand=1",
+        "translation_aa": 574,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000902152.1",
+        "length_nt": 2832,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000902152?content-type=application/json;expand=1",
+        "translation_aa": 640,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000902153.2",
+        "length_nt": 2573,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000902153?content-type=application/json;expand=1",
+        "translation_aa": 541,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000947411.2",
+        "length_nt": 2604,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000947411?content-type=application/json;expand=1",
+        "translation_aa": 549,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000947412.2",
+        "length_nt": 2490,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000947412?content-type=application/json;expand=1",
+        "translation_aa": 511,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000947413.2",
+        "length_nt": 2630,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000947413?content-type=application/json;expand=1",
+        "translation_aa": 560,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000947414.2",
+        "length_nt": 2813,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000947414?content-type=application/json;expand=1",
+        "translation_aa": 622,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000979721.1",
+        "length_nt": 2550,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000979721?content-type=application/json;expand=1",
+        "translation_aa": 485,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000979722.1",
+        "length_nt": 2691,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000979722?content-type=application/json;expand=1",
+        "translation_aa": 580,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000979723.1",
+        "length_nt": 2436,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000979723?content-type=application/json;expand=1",
+        "translation_aa": 447,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000979726.1",
+        "length_nt": 2535,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000979726?content-type=application/json;expand=1",
+        "translation_aa": 480,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000979727.1",
+        "length_nt": 2230,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000979727?content-type=application/json;expand=1",
+        "translation_aa": 534,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000979728.1",
+        "length_nt": 2790,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000979728?content-type=application/json;expand=1",
+        "translation_aa": 565,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00000979729.1",
+        "length_nt": 2773,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00000979729?content-type=application/json;expand=1",
+        "translation_aa": 560,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001047723.1",
+        "length_nt": 2825,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001047723?content-type=application/json;expand=1",
+        "translation_aa": 628,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001047724.1",
+        "length_nt": 2277,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001047724?content-type=application/json;expand=1",
+        "translation_aa": 591,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001047725.1",
+        "length_nt": 2262,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001047725?content-type=application/json;expand=1",
+        "translation_aa": 586,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001047727.1",
+        "length_nt": 2367,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001047727?content-type=application/json;expand=1",
+        "translation_aa": 621,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001047728.1",
+        "length_nt": 2665,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001047728?content-type=application/json;expand=1",
+        "translation_aa": 575,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001047730.1",
+        "length_nt": 2348,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001047730?content-type=application/json;expand=1",
+        "translation_aa": 576,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001047731.1",
+        "length_nt": 2363,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001047731?content-type=application/json;expand=1",
+        "translation_aa": 581,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001047732.1",
+        "length_nt": 2566,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001047732?content-type=application/json;expand=1",
+        "translation_aa": 542,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001047736.1",
+        "length_nt": 2694,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001047736?content-type=application/json;expand=1",
+        "translation_aa": 533,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001047739.1",
+        "length_nt": 2694,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001047739?content-type=application/json;expand=1",
+        "translation_aa": 534,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001047740.1",
+        "length_nt": 2700,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001047740?content-type=application/json;expand=1",
+        "translation_aa": 536,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001047741.1",
+        "length_nt": 2689,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001047741?content-type=application/json;expand=1",
+        "translation_aa": 583,
+        "coding_length_nt": null
+      },
+      {
+        "accession": "ENST00001143221.1",
+        "length_nt": 2837,
+        "refseq": null,
+        "source": "https://rest.ensembl.org/lookup/id/ENST00001143221?content-type=application/json;expand=1",
+        "translation_aa": 629,
+        "coding_length_nt": null
+      }
+    ],
+    "inheritance": "Autosomal dominant",
+    "verified": "2026-12-29",
+    "hgnc_id": "HGNC:2933",
+    "genomic_span_bp": 13086,
+    "assembly": "GRCh38",
+    "sources": [
+      "https://rest.genenames.org/fetch/symbol/DMPK",
+      "https://www.uniprot.org/uniprotkb/Q09013/entry",
+      "https://rest.ensembl.org/lookup/id/ENSG00000104936?content-type=application/json;expand=1"
+    ]
+  }
+]

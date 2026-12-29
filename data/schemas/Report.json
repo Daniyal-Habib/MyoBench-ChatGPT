@@ -1,0 +1,316 @@
+{
+  "$defs": {
+    "Row": {
+      "additionalProperties": false,
+      "properties": {
+        "digits": {
+          "default": 1,
+          "maximum": 8,
+          "minimum": 0,
+          "title": "Digits",
+          "type": "integer"
+        },
+        "events": {
+          "anyOf": [
+            {
+              "maximum": 100000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Events"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "enum": [
+                "wilson",
+                "exact"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interval"
+        },
+        "label": {
+          "maxLength": 350,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "maximum": 0.999,
+              "minimum": 0.8,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "lower": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower"
+        },
+        "n": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 100000000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N"
+        },
+        "predicted_class": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Predicted Class"
+        },
+        "prediction": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prediction"
+        },
+        "reported": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reported"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "Row",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "assumptions": {
+      "items": {
+        "maxLength": 350,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "cohort": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Cohort",
+      "type": "string"
+    },
+    "gene": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Gene",
+      "type": "string"
+    },
+    "holdout": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Holdout"
+    },
+    "id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "independent": {
+      "title": "Independent",
+      "type": "boolean"
+    },
+    "license": {
+      "enum": [
+        "CC-BY-4.0",
+        "CC0-1.0",
+        "CC-BY-NC-ND-4.0",
+        "Facts-only",
+        "Permission"
+      ],
+      "title": "License",
+      "type": "string"
+    },
+    "locator": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Locator",
+      "type": "string"
+    },
+    "method": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Method",
+      "type": "string"
+    },
+    "metric_tolerance": {
+      "default": 1e-08,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Metric Tolerance",
+      "type": "number"
+    },
+    "modality": {
+      "enum": [
+        "AAV",
+        "LNP",
+        "AOC",
+        "RNA",
+        "Gene replacement",
+        "Exon skipping",
+        "Other"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "reported_metrics": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "maxProperties": 30,
+      "title": "Reported Metrics",
+      "type": "object"
+    },
+    "rows": {
+      "items": {
+        "$ref": "#/$defs/Row"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Rows",
+      "type": "array"
+    },
+    "safety": {
+      "title": "Safety",
+      "type": "boolean"
+    },
+    "source": {
+      "pattern": "^https://(doi\\.org/10\\.\\d{4,9}/[^\\s]+|pubmed\\.ncbi\\.nlm\\.nih\\.gov/\\d+/?|pmc\\.ncbi\\.nlm\\.nih\\.gov/articles/PMC\\d+/?|clinicaltrials\\.gov/study/NCT\\d{8})$",
+      "title": "Source",
+      "type": "string"
+    },
+    "source_meta": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Source Meta",
+      "type": "object"
+    },
+    "time": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Time",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "unit": {
+      "enum": [
+        "percent",
+        "fraction"
+      ],
+      "title": "Unit",
+      "type": "string"
+    },
+    "version": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "title",
+    "gene",
+    "modality",
+    "source",
+    "locator",
+    "license",
+    "cohort",
+    "time",
+    "method",
+    "unit",
+    "safety",
+    "independent",
+    "assumptions",
+    "rows"
+  ],
+  "title": "Report",
+  "type": "object"
+}

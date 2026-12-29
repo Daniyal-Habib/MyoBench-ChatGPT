@@ -1,0 +1,545 @@
+[
+  {
+    "id": "sgcb-r4",
+    "title": "LGMD R4 · Phase 1/2",
+    "version": "1.0",
+    "gene": "SGCB",
+    "modality": "AAV",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10803256/",
+    "locator": "Table 2, Total",
+    "license": "CC-BY-4.0",
+    "cohort": "Both cohorts, LGMD R4",
+    "time": "2 years",
+    "method": "Treatment-related TEAEs",
+    "unit": "percent",
+    "safety": true,
+    "independent": false,
+    "assumptions": [
+      "Selected rows only. Participant overlap across endpoints is possible.",
+      "Independence between participants within each endpoint is unverified."
+    ],
+    "rows": [
+      {
+        "label": "Any related TEAE",
+        "n": 6,
+        "events": 5,
+        "reported": 83.3,
+        "digits": 1
+      },
+      {
+        "label": "Abdominal pain",
+        "n": 6,
+        "events": 2,
+        "reported": 33.3,
+        "digits": 1
+      },
+      {
+        "label": "Upper abdominal pain",
+        "n": 6,
+        "events": 2,
+        "reported": 33.3,
+        "digits": 1
+      },
+      {
+        "label": "Nausea",
+        "n": 6,
+        "events": 2,
+        "reported": 33.3,
+        "digits": 1
+      },
+      {
+        "label": "Vomiting",
+        "n": 6,
+        "events": 4,
+        "reported": 66.7,
+        "digits": 1
+      },
+      {
+        "label": "Pyrexia",
+        "n": 6,
+        "events": 1,
+        "reported": 16.7,
+        "digits": 1
+      },
+      {
+        "label": "Hepatitis",
+        "n": 6,
+        "events": 1,
+        "reported": 16.7,
+        "digits": 1
+      },
+      {
+        "label": "Hyperbilirubinemia",
+        "n": 6,
+        "events": 1,
+        "reported": 16.7,
+        "digits": 1
+      },
+      {
+        "label": "GGT increased",
+        "n": 6,
+        "events": 3,
+        "reported": 50.0,
+        "digits": 1
+      },
+      {
+        "label": "Neutrophil count decreased",
+        "n": 6,
+        "events": 1,
+        "reported": 16.7,
+        "digits": 1
+      },
+      {
+        "label": "White cell count decreased",
+        "n": 6,
+        "events": 2,
+        "reported": 33.3,
+        "digits": 1
+      },
+      {
+        "label": "Decreased appetite",
+        "n": 6,
+        "events": 1,
+        "reported": 16.7,
+        "digits": 1
+      }
+    ],
+    "source_meta": {
+      "title": "Gene therapy with bidridistrogene xeboparvovec for limb-girdle muscular dystrophy type 2E/R4: phase 1/2 trial results.",
+      "authors": "Mendell JR, Pozsgai ER, Lewis S, Griffin DA, Lowes LP, Alfano LN, Lehman KJ, Church K, Reash NF, Iammarino MA, Sabo B, Potter R, Neuhaus S, Li X, Stevenson H, Rodino-Klapac LR.",
+      "year": "2024",
+      "pmid": "38177855",
+      "doi": "10.1038/s41591-023-02730-9",
+      "retrieved": "2026-12-29",
+      "journal": "Nat Med",
+      "species": "human",
+      "design": "clinical trial, phase ii; research support, non-u.s. gov't; research-article; clinical trial, phase i; journal article"
+    }
+  },
+  {
+    "id": "embark",
+    "title": "EMBARK · Part 1",
+    "version": "1.0",
+    "gene": "DMD",
+    "modality": "AAV",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11750718/",
+    "locator": "Results, Safety, paragraph 1",
+    "license": "CC-BY-NC-ND-4.0",
+    "cohort": "Active arm, DMD",
+    "time": "52 weeks",
+    "method": "Safety summary",
+    "unit": "percent",
+    "safety": true,
+    "independent": false,
+    "assumptions": [
+      "Selected rows only. Participant overlap across endpoints is possible.",
+      "Independence between participants within each endpoint is unverified."
+    ],
+    "rows": [
+      {
+        "label": "Any related TEAE",
+        "n": 63,
+        "events": 48,
+        "reported": 76.2,
+        "digits": 1
+      },
+      {
+        "label": "Any serious AE",
+        "n": 63,
+        "events": 14,
+        "reported": 22.2,
+        "digits": 1
+      },
+      {
+        "label": "Related serious AE",
+        "n": 63,
+        "events": 7,
+        "reported": 11.1,
+        "digits": 1
+      }
+    ],
+    "source_meta": {
+      "title": "AAV gene therapy for Duchenne muscular dystrophy: the EMBARK phase 3 randomized trial.",
+      "authors": "Mendell JR, Muntoni F, McDonald CM, Mercuri EM, Ciafaloni E, Komaki H, Leon-Astudillo C, Nascimento A, Proud C, Schara-Schmidt U, Veerapandiyan A, Zaidman CM, Guridi M, Murphy AP, Reid C, Wandel C, Asher DR, Darton E, Mason S, Potter RA, Singh T, Zhang W, Fontoura P, Elkins JS, Rodino-Klapac LR.",
+      "year": "2025",
+      "pmid": "39385046",
+      "doi": "10.1038/s41591-024-03304-z",
+      "retrieved": "2026-12-29",
+      "journal": "Nat Med",
+      "species": "human",
+      "design": "clinical trial, phase iii; research support, non-u.s. gov't; research-article; multicenter study; randomized controlled trial; journal article"
+    }
+  },
+  {
+    "id": "study-102",
+    "title": "Study 102 · Part 1",
+    "version": "1.0",
+    "gene": "DMD",
+    "modality": "AAV",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10366687/",
+    "locator": "Table 5A, active arm",
+    "license": "CC-BY-4.0",
+    "cohort": "Part 1 active arm, DMD",
+    "time": "Part 1",
+    "method": "Treatment-related TEAEs",
+    "unit": "percent",
+    "safety": true,
+    "independent": false,
+    "assumptions": [
+      "Selected rows only. Participant overlap across endpoints is possible.",
+      "Independence between participants within each endpoint is unverified."
+    ],
+    "rows": [
+      {
+        "label": "Any related TEAE",
+        "n": 20,
+        "events": 17,
+        "reported": 85.0,
+        "digits": 1
+      },
+      {
+        "label": "Vomiting",
+        "n": 20,
+        "events": 12,
+        "reported": 60.0,
+        "digits": 1
+      },
+      {
+        "label": "Decreased appetite",
+        "n": 20,
+        "events": 6,
+        "reported": 30.0,
+        "digits": 1
+      },
+      {
+        "label": "Nausea",
+        "n": 20,
+        "events": 6,
+        "reported": 30.0,
+        "digits": 1
+      },
+      {
+        "label": "GGT increased",
+        "n": 20,
+        "events": 5,
+        "reported": 25.0,
+        "digits": 1
+      },
+      {
+        "label": "Upper abdominal pain",
+        "n": 20,
+        "events": 3,
+        "reported": 15.0,
+        "digits": 1
+      },
+      {
+        "label": "Abdominal pain",
+        "n": 20,
+        "events": 3,
+        "reported": 15.0,
+        "digits": 1
+      },
+      {
+        "label": "Pyrexia",
+        "n": 20,
+        "events": 1,
+        "reported": 5.0,
+        "digits": 1
+      }
+    ],
+    "source_meta": {
+      "title": "Expression of SRP-9001 dystrophin and stabilization of motor function up to 2 years post-treatment with delandistrogene moxeparvovec gene therapy in individuals with Duchenne muscular dystrophy.",
+      "authors": "Mendell JR, Shieh PB, McDonald CM, Sahenk Z, Lehman KJ, Lowes LP, Reash NF, Iammarino MA, Alfano LN, Sabo B, Woods JD, Skura CL, Mao HC, Staudt LA, Griffin DA, Lewis S, Wang S, Potter RA, Singh T, Rodino-Klapac LR.",
+      "year": "2023",
+      "pmid": "37497476",
+      "doi": "10.3389/fcell.2023.1167762",
+      "retrieved": "2026-12-29",
+      "journal": "Front Cell Dev Biol",
+      "species": "human",
+      "design": "research-article; journal article"
+    }
+  },
+  {
+    "id": "mini-dmd",
+    "title": "Mini-dystrophin · Phase 1b",
+    "version": "1.0",
+    "gene": "DMD",
+    "modality": "AAV",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12353823/",
+    "locator": "Table 2, common treatment-related TEAEs, all ambulatory",
+    "license": "CC-BY-4.0",
+    "cohort": "Ambulatory participants, DMD",
+    "time": "1 year",
+    "method": "Treatment-related TEAEs",
+    "unit": "percent",
+    "safety": true,
+    "independent": false,
+    "assumptions": [
+      "Selected rows only. Participant overlap across endpoints is possible.",
+      "Independence between participants within each endpoint is unverified."
+    ],
+    "rows": [
+      {
+        "label": "Anemia",
+        "n": 19,
+        "events": 2,
+        "reported": 10.5,
+        "digits": 1
+      },
+      {
+        "label": "Thrombocytopenia",
+        "n": 19,
+        "events": 9,
+        "reported": 47.4,
+        "digits": 1
+      },
+      {
+        "label": "Upper abdominal pain",
+        "n": 19,
+        "events": 3,
+        "reported": 15.8,
+        "digits": 1
+      },
+      {
+        "label": "Constipation",
+        "n": 19,
+        "events": 3,
+        "reported": 15.8,
+        "digits": 1
+      },
+      {
+        "label": "Diarrhea",
+        "n": 19,
+        "events": 3,
+        "reported": 15.8,
+        "digits": 1
+      },
+      {
+        "label": "Nausea",
+        "n": 19,
+        "events": 10,
+        "reported": 52.6,
+        "digits": 1
+      },
+      {
+        "label": "Vomiting",
+        "n": 19,
+        "events": 15,
+        "reported": 78.9,
+        "digits": 1
+      },
+      {
+        "label": "Pyrexia",
+        "n": 19,
+        "events": 9,
+        "reported": 47.4,
+        "digits": 1
+      },
+      {
+        "label": "Decreased appetite",
+        "n": 19,
+        "events": 8,
+        "reported": 42.1,
+        "digits": 1
+      }
+    ],
+    "source_meta": {
+      "title": "AAV mini-dystrophin gene therapy for Duchenne muscular dystrophy: a phase 1b trial.",
+      "authors": "Butterfield RJ, Shieh PB, Li H, Binks M, McDonnell TG, Ryan KA, Delnomdedieu M, Belluscio BA, Neelakantan S, Levy DI, Schwartz PF, Smith EC.",
+      "year": "2025",
+      "pmid": "40579547",
+      "doi": "10.1038/s41591-025-03750-3",
+      "retrieved": "2026-12-29",
+      "journal": "Nat Med",
+      "species": "human",
+      "design": "research-article; multicenter study; clinical trial, phase i; journal article"
+    }
+  },
+  {
+    "id": "ciffreo",
+    "title": "CIFFREO · Phase 3",
+    "version": "1.0",
+    "gene": "DMD",
+    "modality": "AAV",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/41722591/",
+    "locator": "Abstract, Findings, active safety population",
+    "license": "Facts-only",
+    "cohort": "Active safety arm, DMD",
+    "time": "Part 1",
+    "method": "Adverse events",
+    "unit": "percent",
+    "safety": true,
+    "independent": false,
+    "assumptions": [
+      "Selected rows only. Participant overlap across endpoints is possible.",
+      "Independence between participants within each endpoint is unverified."
+    ],
+    "rows": [
+      {
+        "label": "Any AE",
+        "n": 79,
+        "events": 78,
+        "reported": 99,
+        "digits": 0
+      },
+      {
+        "label": "Vomiting",
+        "n": 79,
+        "events": 60,
+        "reported": 76,
+        "digits": 0
+      },
+      {
+        "label": "Pyrexia",
+        "n": 79,
+        "events": 49,
+        "reported": 62,
+        "digits": 0
+      },
+      {
+        "label": "Decreased appetite",
+        "n": 79,
+        "events": 26,
+        "reported": 33,
+        "digits": 0
+      },
+      {
+        "label": "Nausea",
+        "n": 79,
+        "events": 23,
+        "reported": 29,
+        "digits": 0
+      },
+      {
+        "label": "GLDH increased",
+        "n": 79,
+        "events": 19,
+        "reported": 24,
+        "digits": 0
+      },
+      {
+        "label": "Nasopharyngitis",
+        "n": 79,
+        "events": 19,
+        "reported": 24,
+        "digits": 0
+      },
+      {
+        "label": "Abdominal pain",
+        "n": 79,
+        "events": 17,
+        "reported": 22,
+        "digits": 0
+      },
+      {
+        "label": "Any serious AE",
+        "n": 79,
+        "events": 25,
+        "reported": 32,
+        "digits": 0
+      }
+    ],
+    "source_meta": {
+      "title": "Safety and efficacy of fordadistrogene movaparvovec in ambulatory participants with Duchenne muscular dystrophy (CIFFREO): a phase 3, double-blind, randomised, placebo-controlled study.",
+      "authors": "Muntoni F, Nascimento A, Shin J, Guglieri M, Stettner GM, Veerapandiyan A, Gallo S, Shi H, Gundapaneni B, Neelakantan S, Lobello K, Shen Q, Levy DI, Mercuri E, CIFFREO Study Group.",
+      "year": "2026",
+      "pmid": "41722591",
+      "doi": "10.1016/s1474-4422(26)00036-0",
+      "retrieved": "2026-12-29",
+      "journal": "Lancet Neurol",
+      "species": "human",
+      "design": "clinical trial, phase iii; multicenter study; randomized controlled trial; journal article"
+    }
+  },
+  {
+    "id": "marina",
+    "title": "MARINA · Phase 1/2",
+    "version": "1.0",
+    "gene": "DMPK",
+    "modality": "AOC",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/41707138/",
+    "locator": "Abstract, Results, all infused",
+    "license": "Facts-only",
+    "cohort": "DM1 including placebo",
+    "time": "Trial summary",
+    "method": "Adverse events",
+    "unit": "percent",
+    "safety": true,
+    "independent": false,
+    "assumptions": [
+      "Selected rows only. Participant overlap across endpoints is possible.",
+      "Independence between participants within each endpoint is unverified."
+    ],
+    "rows": [
+      {
+        "label": "Mild or moderate AE",
+        "n": 38,
+        "events": 35,
+        "reported": null,
+        "digits": 1
+      },
+      {
+        "label": "Severe serious AE",
+        "n": 38,
+        "events": 2,
+        "reported": null,
+        "digits": 1
+      }
+    ],
+    "source_meta": {
+      "title": "An Antibody-Oligonucleotide Conjugate for Myotonic Dystrophy Type 1.",
+      "authors": "Johnson NE, Tai LJ, Hamel JI, Day JW, Statland JM, Soltanzadeh P, Subramony SH, Thornton CA, Arnold WD, Wicklund M, Freimer ML, Eichinger K, Dekdebrun J, Chen CY, Goel V, McEvoy B, Zhu Y, Hughes SG, Ackermann EJ, Levin AA.",
+      "year": "2026",
+      "pmid": "41707138",
+      "doi": "10.1056/nejmoa2407326",
+      "retrieved": "2026-12-29",
+      "journal": "N Engl J Med",
+      "species": "human",
+      "design": "clinical trial, phase ii; multicenter study; clinical trial, phase i; randomized controlled trial; journal article"
+    }
+  },
+  {
+    "id": "kenjo",
+    "title": "DMD mouse study · Coverage",
+    "version": "1.0",
+    "gene": "DMD",
+    "modality": "LNP",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8654819/",
+    "locator": "Figure 4a, b and c–d captions",
+    "license": "CC-BY-4.0",
+    "cohort": "DMD mouse model",
+    "time": "Panel-specific",
+    "method": "Sample size only",
+    "unit": "percent",
+    "safety": false,
+    "independent": false,
+    "assumptions": [
+      "Only sample sizes transcribed. Panels may share animals. No independent outcome counts."
+    ],
+    "rows": [
+      {
+        "label": "Panel a",
+        "n": 6
+      },
+      {
+        "label": "Panel b per time point",
+        "n": 4
+      },
+      {
+        "label": "Panels c–d per time point",
+        "n": 4
+      }
+    ],
+    "source_meta": {
+      "title": "Low immunogenicity of LNP allows repeated administrations of CRISPR-Cas9 mRNA into skeletal muscle in mice.",
+      "authors": "Kenjo E, Hozumi H, Makita Y, Iwabuchi KA, Fujimoto N, Matsumoto S, Kimura M, Amano Y, Ifuku M, Naoe Y, Inukai N, Hotta A.",
+      "year": "2021",
+      "pmid": "34880218",
+      "doi": "10.1038/s41467-021-26714-w",
+      "retrieved": "2026-12-29",
+      "journal": "Nat Commun",
+      "species": "mouse",
+      "design": "research support, non-u.s. gov't; research-article; journal article"
+    }
+  }
+]

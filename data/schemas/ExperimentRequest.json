@@ -1,0 +1,56 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "description": "Save one reusable analysis configuration. Validate params against ACTIONS.",
+  "properties": {
+    "description": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Description",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "summary",
+        "confidence",
+        "correlation",
+        "test",
+        "audit",
+        "reproduce",
+        "compare",
+        "pareto"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "params": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Params",
+      "type": "object"
+    },
+    "project": {
+      "default": "Default",
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Project",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "kind",
+    "params"
+  ],
+  "title": "ExperimentRequest",
+  "type": "object"
+}

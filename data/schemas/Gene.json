@@ -1,0 +1,272 @@
+{
+  "$defs": {
+    "Transcript": {
+      "additionalProperties": false,
+      "properties": {
+        "accession": {
+          "maxLength": 350,
+          "minLength": 1,
+          "title": "Accession",
+          "type": "string"
+        },
+        "coding_length_nt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coding Length Nt"
+        },
+        "length_nt": {
+          "title": "Length Nt",
+          "type": "integer"
+        },
+        "refseq": {
+          "anyOf": [
+            {
+              "maxLength": 350,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refseq"
+        },
+        "source": {
+          "maxLength": 350,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "translation_aa": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Translation Aa"
+        }
+      },
+      "required": [
+        "accession",
+        "length_nt",
+        "refseq",
+        "translation_aa",
+        "coding_length_nt",
+        "source"
+      ],
+      "title": "Transcript",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "aliases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+    },
+    "assembly": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Assembly",
+      "type": "string"
+    },
+    "cardiac": {
+      "anyOf": [
+        {
+          "maxLength": 350,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cardiac"
+    },
+    "ensembl_id": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Ensembl Id",
+      "type": "string"
+    },
+    "function": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Function",
+      "type": "string"
+    },
+    "genomic_span_bp": {
+      "title": "Genomic Span Bp",
+      "type": "integer"
+    },
+    "hgnc_id": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Hgnc Id",
+      "type": "string"
+    },
+    "identifier": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Identifier",
+      "type": "string"
+    },
+    "inheritance": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Inheritance",
+      "type": "string"
+    },
+    "location": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Location",
+      "type": "string"
+    },
+    "mass_da": {
+      "title": "Mass Da",
+      "type": "integer"
+    },
+    "name": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "ncbi_id": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Ncbi Id",
+      "type": "string"
+    },
+    "phenotype": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Phenotype",
+      "type": "string"
+    },
+    "protein": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Protein",
+      "type": "string"
+    },
+    "protein_length": {
+      "title": "Protein Length",
+      "type": "integer"
+    },
+    "reference": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Reference",
+      "type": "string"
+    },
+    "research_status": {
+      "anyOf": [
+        {
+          "maxLength": 350,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Research Status"
+    },
+    "respiratory": {
+      "anyOf": [
+        {
+          "maxLength": 350,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Respiratory"
+    },
+    "sources": {
+      "items": {
+        "maxLength": 350,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "subtype": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Subtype",
+      "type": "string"
+    },
+    "symbol": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Symbol",
+      "type": "string"
+    },
+    "transcripts": {
+      "items": {
+        "$ref": "#/$defs/Transcript"
+      },
+      "title": "Transcripts",
+      "type": "array"
+    },
+    "uniprot_id": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Uniprot Id",
+      "type": "string"
+    },
+    "verified": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Verified",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "aliases",
+    "location",
+    "ensembl_id",
+    "ncbi_id",
+    "uniprot_id",
+    "protein_length",
+    "mass_da",
+    "genomic_span_bp",
+    "assembly",
+    "transcripts",
+    "inheritance",
+    "verified",
+    "hgnc_id",
+    "sources",
+    "symbol",
+    "subtype",
+    "protein",
+    "function",
+    "phenotype",
+    "reference",
+    "identifier"
+  ],
+  "title": "Gene",
+  "type": "object"
+}

@@ -1,0 +1,165 @@
+import { test, expect } from "@playwright/test";
+test("navigate through all workspaces, inspect a source and toggle appearance", async ({
+  page,
+}) => {
+  const failures: string[] = [];
+  page.on("pageerror", (e) => failures.push(e.message));
+  page.on("response", (e) => {
+    if (e.status() >= 400) failures.push(e.status() + " " + e.url());
+  });
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Research overview" }),
+  ).toBeVisible();
+  await expect(page.locator(".forest svg")).toBeVisible();
+  await page.locator(".forest g[tabindex]").first().press("Enter");
+  await expect(page.getByRole("dialog")).toContainText("events");
+  await page.keyboard.press("Escape");
+  await page.getByLabel("Toggle theme").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.keyboard.press("Control+k");
+  await page.getByPlaceholder("Find a page, dataset or gene").fill("SGCB");
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("heading", { name: /SGCB/ }).first(),
+  ).toBeVisible();
+  for (const name of await page.locator("nav button").allTextContents()) {
+    await page
+      .locator("nav")
+      .getByRole("button", { name, exact: true })
+      .click();
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toHaveCount(
+      0,
+    );
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByLabel("Toggle sidebar").click();
+  await page.getByRole("button", { name: "Overview", exact: true }).click();
+  await expect(page.locator(".forest svg")).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  expect(failures).toEqual([]);
+});
+test("import a non-biological table, analyze, save, reopen and export", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Import dataset" }).click();
+  await page.locator("input[type=file]").setInputFiles({
+    name: "software-test.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from("x,y\n1,2\n2,8\n3,4\n4,6\n"),
+  });
+  await page
+    .getByLabel("Source URL or identifier")
+    .fill("https://example.org/test-only");
+  await page.getByLabel("License").fill("CC0-1.0");
+  await page.getByLabel(/I checked reuse/).check();
+  await page.getByRole("button", { name: "Confirm import" }).click();
+  await expect(page.getByText("1–4 of 4 records")).toBeVisible();
+  await page.getByRole("button", { name: "x ↕" }).click();
+  await page.getByLabel("Filter records").fill("8");
+  await expect(page.getByText("1–1 of 1 records")).toBeVisible();
+  await page.getByRole("button", { name: "Analyze", exact: true }).click();
+  await page.getByRole("button", { name: "Run analysis" }).click();
+  await expect(page.getByText("2.5", { exact: true }).first()).toBeVisible();
+  await page.getByLabel("Distribution plot").first().selectOption("Violin");
+  const violin = page.getByRole("img", { name: /Violin plot/ }).first();
+  await expect(violin).toBeVisible();
+  await expect(violin.locator("polygon")).toHaveAttribute("points", /^54,/);
+  await page
+    .getByRole("combobox", { name: "Analysis", exact: true })
+    .selectOption("confidence");
+  await page.getByLabel(/verified independence/).check();
+  await page.getByRole("button", { name: "Run analysis" }).click();
+  await expect(page.getByText("lower", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Save experiment" }).click();
+  await page.getByRole("button", { name: "Save & run" }).click();
+  await expect(
+    page.getByRole("link", { name: "PDF", exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("link", { name: "JSON", exact: true }),
+  ).toBeVisible();
+  await page.locator("nav").getByRole("button", { name: "Reports" }).click();
+  await page.getByLabel(/software-test/).check();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Build report" }).click();
+  expect((await download).suggestedFilename()).toContain(".pdf");
+});
+test("export both chart formats, inspect overlaps and check missing measurements", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/");
+  const chart = page.locator("figure").filter({ has: page.locator(".forest") });
+  await chart.locator("summary").click();
+  for (const type of ["PNG", "SVG"]) {
+    const [file] = await Promise.all([
+      page.waitForEvent("download"),
+      chart.getByRole("button", { name: type, exact: true }).click(),
+    ]);
+    expect(await file.failure()).toBeNull();
+    expect(file.suggestedFilename()).toMatch(
+      new RegExp("\\." + type + "$", "i"),
+    );
+  }
+  const navigate = (name: string) =>
+    page.locator("nav").getByRole("button", { name, exact: true }).click();
+  await navigate("Pareto Analysis");
+  await page.getByLabel("Plot zoom").press("ArrowRight");
+  await expect(page.getByText(/Zoom · 1.5/)).toBeVisible();
+  await page
+    .getByRole("group", { name: "Pareto frontier" })
+    .getByRole("button")
+    .first()
+    .press("Enter");
+  await expect(page.getByRole("dialog")).toContainText("dominated_by");
+  await page.keyboard.press("Escape");
+  await navigate("Uncertainty");
+  await page
+    .getByLabel("Published study", { exact: true })
+    .selectOption("kenjo");
+  await expect(
+    page.getByRole("heading", { name: "Sample size coverage" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("figure", { name: "Measurement availability" }),
+  ).toContainText("Missing");
+  expect(errors).toEqual([]);
+});
+
+test("wide tables window columns and offer full keyboard access", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Import dataset" }).click();
+  const names = Array.from({ length: 48 }, (_, i) => "field_" + i);
+  await page.locator("input[type=file]").setInputFiles({
+    name: "wide-software-test.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      [names.join(","), names.map((_, i) => i).join(",")].join("\n"),
+    ),
+  });
+  await page
+    .getByLabel("Source URL or identifier")
+    .fill("https://example.org/software-test");
+  await page.getByLabel("License").fill("CC0-1.0");
+  await page.getByLabel(/I checked reuse/).check();
+  await page.getByRole("button", { name: "Confirm import" }).click();
+  const grid = page.getByRole("region", { name: "Dataset observations" });
+  await expect(grid.locator("th").first()).toHaveText(/field_0 /);
+  expect(await grid.locator("th").count()).toBeLessThan(48);
+  await grid.evaluate((el) => {
+    el.scrollLeft = el.scrollWidth;
+  });
+  await expect(grid.locator("th").last()).toHaveText(/field_47 /);
+  await expect(grid.locator("td[aria-colindex='48']")).toHaveText("47");
+  await page.getByLabel(/Render all columns/).check();
+  await expect(grid.locator("th")).toHaveCount(48);
+});

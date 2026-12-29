@@ -1,0 +1,34 @@
+# MyoBench v1 shared implementation contracts
+
+All clients use the same synchronous Python boundary, `myobench.service.call(action: str, **params) -> dict | list`. The lead dispatches the dataset and analysis actions unchanged to `myobench.datasets.call` and `myobench.analysis.call`. Keyword names below are exact. POST bodies use [Pydantic definitions](myobench/contracts.py) via model_dump. HTTP routes below are relative to /api/v1. Return plain JSON without a wrapper. Missing means null. Raise ValueError for invalid scientific input. Adapters return 4xx with detail and request ID. No arbitrary code, URL fetching or SQL.
+
+## Registry, studies and reproduction • lead
+- GET /health for readiness. GET /genes → genes → Gene[]. GET /genes/{symbol} → gene(symbol) → Gene. Base Gene fields symbol, subtype, protein, phenotype, function, reference, identifier plus flat reference fields and transcripts[]. /genes/{symbol}/references derives from the same record.
+- GET /studies → studies → Report[]. GET /studies/{id} → study(report_id) → Report. See schema.py and benchmarks/reports.json. Additional source_meta holds bibliographic metadata.
+- POST /benchmarks/reproduce → reproduce(ReproduceRequest fields) → {id,source:Report,rows,summary,method,level,unit,warnings:string[],model}. Rows include label,n,events,reported,reproduced,ci:[lower,upper]|null,delta,match,missing. Percent scale. Summary keys in evaluation.py. Example body {"report_id":"sgcb-r4","method":"wilson","level":0.95}.
+- POST /benchmarks/compare → compare(CompareRequest fields) → {reports:[reproductions],checks:[{left,right,blocked_by:string[],tests,interpretation}]}.
+- POST /benchmarks/pareto → pareto(ParetoRequest fields) → {cards:[{id,...summary}],frontier:string[],excluded:string[],dominated_by:{id:string[]}}.
+
+## Dataset actions • engineer 2
+- GET /datasets → datasets → Dataset[] includes curated reports by ID, linked through catalog.catalog(), plus catalog.measurements (dict keyed by length-sgcb etc, values list of component rows). GET /datasets/{id} → dataset(dataset_id) → Dataset. Dataset fields {id,name,category,version,source,license,columns:string[],numeric_columns:string[],units:Record<string,string>,row_count,sha256,metadata,created}. Additional fields permitted.
+- GET /datasets/{id}/rows → rows(dataset_id,offset=0,limit=50,search="",sort="",desc=False) → {columns:string[],rows:object[],total:number}. GET /datasets/{id}/versions → versions(dataset_id) → Dataset[]. GET /datasets/{id}/quality → quality(dataset_id) → {row_count,column_count,missing,duplicates,completeness:0..1,columns:Record<string,object>,warnings:string[]}. GET /datasets/{id}/export renders rows through adapter.
+- POST /datasets/preview multipart file → preview(filename:str,data:bytes) → {token,columns:string[],rows:object[],types:Record<string,string>,quality,format,encoding}. POST /datasets/import → import(ImportRequest fields) → Dataset. Map original column to final name. Units/types keyed by final name. Keep original bytes immutable.
+
+## Scientific actions • engineer 2
+- POST /statistics/{summary,confidence,correlation,test} → same action name with StatsRequest fields. All include {dataset_id,method,warnings:string[],assumptions:string[]}. summary → {columns:{[column]:{count,missing,mean,median,std,min,max,q1,q3,histogram:[{lower,upper,count}],...}}}. confidence → {intervals:[{column,n,estimate,lower,upper,level,method}]}. correlation → {pairs:[{x,y,n,r,p}]}. test → {statistic,p,effect}. Additional values permitted. Methods auto defaults per endpoint, confidence t/normal/bootstrap/wilson, correlation pearson/spearman/kendall, test student/welch/paired/mannwhitney/wilcoxon/anova/kruskal/chi2/fisher/shapiro/levene/ks. Explicit independent flag for independent sampling. Example {"dataset_id":"sgcb-r4","columns":["n"]}.
+- POST /measurements/audit → audit(AuditRequest fields) → {dataset_id,components:[{label,value,unit,converted}],unit,reported,recalculated,difference,relative_difference,method,warnings:string[],source}. Published dataset columns label,value,unit,reported_total,total_unit. Preserve missing values. No prospective assembly.
+
+## Experiments, jobs and settings • lead
+- GET /experiments → experiments → Experiment[]. GET /experiments/{id} or /jobs/{id} → experiment(experiment_id) → Experiment. Fields {id,name,kind,params,project,description,created,updated,status,elapsed,result,error,archived}. Status draft/queued/running/completed/failed/cancelled. Seconds elapsed. Result is action output.
+- POST /experiments → create(ExperimentRequest fields) → draft Experiment. Example {"name":"SGCB check","kind":"reproduce","params":{"report_id":"sgcb-r4"}}. POST /experiments/{id}/{run,duplicate,rename,archive,cancel} → same action(experiment_id, plus name for rename) → Experiment. Run enqueues. DELETE /experiments/{id} → delete(experiment_id). GET /jobs/{id}/events streams SSE from events(experiment_id,since=0), array of events with seq.
+- GET /settings → settings → SettingsRequest fields plus runtime info. POST /settings → save_settings(SettingsRequest fields).
+- Integration engineer owns POST /reports/generate (ExportRequest body, binary download) and GET /reports/{id}?format=pdf (experiment ID). Formats pdf/html/md/csv/json. Escape formulas and HTML.
+
+## CLI and MCP • engineer 3
+Typer commands start, doctor, genes list/show, datasets list/import/inspect/validate, stats summary/confidence, benchmarks reproduce/compare, experiments list/run and reports export. MCP stdio read-only tools list_genes, get_gene_reference, list_studies, get_study, list_datasets, inspect_dataset, get_dataset_quality, get_dataset_provenance, audit_reported_measurements, calculate_summary_statistics, calculate_confidence_intervals, calculate_correlation, reproduce_benchmark, compare_benchmark_reports, analyze_benchmark_reliability, list_experiments, get_experiment_results and get_scientific_references. Tool parameters mirror the service. No raw filesystem tools.
+
+## Additional release endpoints
+
+* POST /experiments/batch accepts an array of up to 32 ExperimentRequest objects. Each record gets its own status, events and result.
+* POST /reports/compose accepts an ordered array experiment_ids (1–8 completed experiments), a name, format (pdf or html), and boolean flags charts, tables and software. It binds independent records into one file without pooling measurements.
+* See [OpenAPI](docs/openapi.json) and [the generated schemas](data/schemas/). Regenerate with `python scripts/contracts.py` in the installed environment.

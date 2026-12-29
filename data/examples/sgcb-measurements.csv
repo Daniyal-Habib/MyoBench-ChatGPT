@@ -1,0 +1,7 @@
+label,value,unit,reported_total,total_unit,source,start,end,transcript
+ENSE00001910281.3,73,nt,4248,nt,https://rest.ensembl.org/lookup/id/ENST00000381431?content-type=application/json;expand=1,52038227,52038299,ENST00000381431.10
+ENSE00001071319.2,210,nt,4248,nt,https://rest.ensembl.org/lookup/id/ENST00000381431?content-type=application/json;expand=1,52033431,52033640,ENST00000381431.10
+ENSE00003635513.1,186,nt,4248,nt,https://rest.ensembl.org/lookup/id/ENST00000381431?content-type=application/json;expand=1,52029678,52029863,ENST00000381431.10
+ENSE00001071313.1,192,nt,4248,nt,https://rest.ensembl.org/lookup/id/ENST00000381431?content-type=application/json;expand=1,52028730,52028921,ENST00000381431.10
+ENSE00001071318.1,132,nt,4248,nt,https://rest.ensembl.org/lookup/id/ENST00000381431?content-type=application/json;expand=1,52027968,52028099,ENST00000381431.10
+ENSE00001304151.6,3455,nt,4248,nt,https://rest.ensembl.org/lookup/id/ENST00000381431?content-type=application/json;expand=1,52020706,52024160,ENST00000381431.10

@@ -1,0 +1,68 @@
+[
+  {
+    "label": "ENSE00001910281.3",
+    "value": 73,
+    "unit": "nt",
+    "reported_total": 4248,
+    "total_unit": "nt",
+    "source": "https://rest.ensembl.org/lookup/id/ENST00000381431?content-type=application/json;expand=1",
+    "start": 52038227,
+    "end": 52038299,
+    "transcript": "ENST00000381431.10"
+  },
+  {
+    "label": "ENSE00001071319.2",
+    "value": 210,
+    "unit": "nt",
+    "reported_total": 4248,
+    "total_unit": "nt",
+    "source": "https://rest.ensembl.org/lookup/id/ENST00000381431?content-type=application/json;expand=1",
+    "start": 52033431,
+    "end": 52033640,
+    "transcript": "ENST00000381431.10"
+  },
+  {
+    "label": "ENSE00003635513.1",
+    "value": 186,
+    "unit": "nt",
+    "reported_total": 4248,
+    "total_unit": "nt",
+    "source": "https://rest.ensembl.org/lookup/id/ENST00000381431?content-type=application/json;expand=1",
+    "start": 52029678,
+    "end": 52029863,
+    "transcript": "ENST00000381431.10"
+  },
+  {
+    "label": "ENSE00001071313.1",
+    "value": 192,
+    "unit": "nt",
+    "reported_total": 4248,
+    "total_unit": "nt",
+    "source": "https://rest.ensembl.org/lookup/id/ENST00000381431?content-type=application/json;expand=1",
+    "start": 52028730,
+    "end": 52028921,
+    "transcript": "ENST00000381431.10"
+  },
+  {
+    "label": "ENSE00001071318.1",
+    "value": 132,
+    "unit": "nt",
+    "reported_total": 4248,
+    "total_unit": "nt",
+    "source": "https://rest.ensembl.org/lookup/id/ENST00000381431?content-type=application/json;expand=1",
+    "start": 52027968,
+    "end": 52028099,
+    "transcript": "ENST00000381431.10"
+  },
+  {
+    "label": "ENSE00001304151.6",
+    "value": 3455,
+    "unit": "nt",
+    "reported_total": 4248,
+    "total_unit": "nt",
+    "source": "https://rest.ensembl.org/lookup/id/ENST00000381431?content-type=application/json;expand=1",
+    "start": 52020706,
+    "end": 52024160,
+    "transcript": "ENST00000381431.10"
+  }
+]
