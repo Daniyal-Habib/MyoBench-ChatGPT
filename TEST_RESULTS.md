@@ -1,4 +1,12 @@
-# MyoBench 0.1.0 verification
+# MyoBench 0.2.0 verification
+
+On the same Apple Silicon host and software versions described below, the release passed 112 pytest cases with the optional Torch profile, including CPU and MPS (11.41 s). A default installation passed 110 cases with the two optional device cases skipped. TypeScript, three Vitest cases, the production build, Ruff, mypy across 20 modules and the lock check passed. Six Playwright workflows passed in Chrome (12.2 s), including clinical source drill-down, a 390-pixel viewport check, LNPDB leave-one-out sensitivity, annual frontier selection, publication counts and transcript navigation. The independent browser workflow passed a server restart and PDF download. Existing upstream warnings remain.
+
+The 17 additional pytest cases cover [clinical and public data](tests/test_clinical_public.py). The SGCB cohort mean interval agrees with an independent statsmodels calculation. Tests withhold estimates for missing denominators, very small groups and zero printed SDs, preserve signed changes, distinguish 95% from 99% published limits, block invalid objectives and compare annual omissions with enumerated totals. Clinical means and fitted contrasts are transcribed summaries. No individual trial data or fitted models were available for replication.
+
+The pinned CSV verification reproduced 19,797 source records, 269 missing PMIDs and 19,528 rows associated with 42 PMID values. Of these, 19,028 rows contribute to annual comparisons. The existing SGCB event report retained its previous output hash. The running local API matched both new sample JSON exports. The earlier software timings below apply to the original release.
+
+## Historical 0.1.0 verification
 
 Local checks on 29 December 2026 used macOS on Apple Silicon (Darwin arm64), Python 3.12.5, uv 0.14.0, Node.js 25.9.0, npm 11.12.1 and headless Chrome. The project uses [locked Python packages](uv.lock) and [locked web packages](web/package-lock.json).
 

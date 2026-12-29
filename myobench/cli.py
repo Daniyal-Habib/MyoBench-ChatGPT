@@ -184,8 +184,24 @@ def audit(ctx: typer.Context, dataset_id: str, unit: str | None = None) -> dict:
 
 
 @command(benchmarks, "reproduce")
-def reproduce(ctx: typer.Context, report_id: str, method: str = "wilson", level: float = 0.95) -> dict:
-    return call("reproduce", report_id=report_id, method=method, level=level)
+def reproduce(
+    ctx: typer.Context,
+    report_id: str,
+    method: str = "wilson",
+    level: float = 0.95,
+    assume_normal: bool = False,
+) -> dict:
+    return call(
+        "reproduce", report_id=report_id, method=method, level=level, assume_normal=assume_normal
+    )
+
+
+@command(benchmarks, "coverage")
+def citation_coverage(ctx: typer.Context, objective: str = "publications") -> dict:
+    """Inspect annual LNPDB publication or record coverage and citation concentration."""
+    if objective not in {"records", "publications"}:
+        raise ValueError("Use records or publications")
+    return call("pareto", report_ids=["lnpdb-coverage"], dimensions=[objective, "largest_share"])
 
 
 @command(benchmarks, "compare")

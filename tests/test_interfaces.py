@@ -147,9 +147,13 @@ def test_mcp_stdio():
             async with ClientSession(reader, writer) as session:
                 await session.initialize()
                 tools = (await session.list_tools()).tools
-                assert len(tools) == 18 and all(x.annotations.readOnlyHint for x in tools)
+                assert len(tools) == 19 and all(x.annotations.readOnlyHint for x in tools)
                 res = await session.call_tool("reproduce_benchmark", arguments={"report_id": "sgcb-r4"})
                 assert not res.isError and "reproduced" in res.content[0].text
+                coverage = await session.call_tool(
+                    "publication_coverage", arguments={"objective": "records"}
+                )
+                assert not coverage.isError and "undated_records" in coverage.content[0].text
                 err = await session.call_tool("reproduce_benchmark", arguments={"report_id": "../x"})
                 assert err.isError
 

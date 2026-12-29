@@ -159,7 +159,9 @@ DIRECTIONS = {
     "throughput": 1,
     "peak_mb": -1,
 }
-DIRECTIONS.update(source_completeness=1, evidence_coverage=1)
+DIRECTIONS.update(
+    source_completeness=1, evidence_coverage=1, publications=1, records=1, largest_share=-1
+)
 
 
 def pareto(

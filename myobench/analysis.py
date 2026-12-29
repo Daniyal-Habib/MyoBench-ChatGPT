@@ -65,6 +65,8 @@ def convert(value: float, source: str, target: str) -> float:
 
 def audit(req: AuditRequest) -> Record:
     """Recalculate a single published dimensional total without imputing absent components."""
+    if req.dataset_id in catalog.measurements:
+        catalog.annotation_check(req.dataset_id)
     meta = dataset(req.dataset_id)
     df = frame(req.dataset_id)
     required = ["label", "value", "unit", "reported_total", "total_unit"]
@@ -417,6 +419,14 @@ def _run(action: str, q: StatsRequest) -> Record:
     if action not in default:
         raise ValueError("Unsupported scientific calculation")
     method = default[action] if q.method == "auto" else q.method
+    if q.dataset_id in catalog.clinical:
+        raise ValueError(
+            "Review clinical summaries in Benchmarks. Mixed visits and outcome units cannot be pooled."
+        )
+    if q.dataset_id == catalog.PUBLIC_ID and action not in {"summary", "correlation"}:
+        raise ValueError(
+            "Bibliographic counts are a fixed census. Use annual leave-one-paper-out sensitivity in Uncertainty."
+        )
     df = frame(q.dataset_id)
     meta = dataset(q.dataset_id)
     if not set(q.columns) <= set(meta["numeric_columns"]) or len(set(q.columns)) != len(q.columns):
@@ -446,7 +456,7 @@ def _run(action: str, q: StatsRequest) -> Record:
     curated = (
         q.dataset_id in catalog.catalog()
         or q.dataset_id in catalog.measurements
-        or q.dataset_id == "protein-properties"
+        or q.dataset_id in {"protein-properties", catalog.PUBLIC_ID, catalog.AUDIT_ID}
     )
     infer = q.independent and not curated
     if action in {"confidence", "test", "correlation"}:
@@ -475,6 +485,10 @@ def _run(action: str, q: StatsRequest) -> Record:
         units=units,
         classification="Derived mathematical measurements",
     )
+    if q.dataset_id == catalog.PUBLIC_ID:
+        warnings.append(
+            "One row per publication ID. Counts exclude unattributed records. No independent sampling or disease-specific interpretation."
+        )
     if action == "summary":
         if method != "descriptive":
             raise ValueError("Use descriptive or auto for summary")

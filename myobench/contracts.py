@@ -53,6 +53,7 @@ class ReproduceRequest(Strict):
     """Recalculate one aggregate report using an explicit interval method."""
 
     report_id: ID
+    assume_normal: bool = False
     method: Method = "wilson"
     level: Level = 0.95
 
@@ -92,6 +93,9 @@ class ParetoRequest(Strict):
             "latency_ms",
             "throughput",
             "peak_mb",
+            "publications",
+            "records",
+            "largest_share",
             "rounding_mae_pp",
             "brier",
             "ece",

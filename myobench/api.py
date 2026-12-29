@@ -35,7 +35,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(
     title="MyoBench local API",
-    version="0.1.0",
+    version="0.2.0",
     description="Offline retrospective measurements. Source excerpts and imported values are not treatment recommendations.",
     lifespan=lifespan,
     docs_url=None,
@@ -255,6 +255,7 @@ def test(body: c.StatsRequest) -> dict:
 
 @router.post("/benchmarks/reproduce")
 def reproduce(body: c.ReproduceRequest) -> dict:
+    """Check binomial rates or audit clinical summaries. Only use assume_normal for eligible cohort means. Reported levels are preserved."""
     return call("reproduce", **body.model_dump())
 
 
@@ -265,6 +266,7 @@ def compare(body: c.CompareRequest) -> dict:
 
 @router.post("/benchmarks/pareto")
 def pareto(body: c.ParetoRequest) -> dict:
+    """Separate reporting or software objectives. For lnpdb-coverage alone use publications, records or largest_share to compare years."""
     return call("pareto", **body.model_dump())
 
 

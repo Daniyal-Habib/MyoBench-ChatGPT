@@ -163,3 +163,79 @@ test("wide tables window columns and offer full keyboard access", async ({
   await page.getByLabel(/Render all columns/).check();
   await expect(grid.locator("th")).toHaveCount(48);
 });
+
+test("clinical summaries retain source units, denominators and CI types", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Open LGMD R4 · Biomarkers/ }).click();
+  const endpoint = page.getByLabel("Clinical endpoint", { exact: true });
+  await expect(endpoint).toHaveValue("SGCB protein");
+  await endpoint.selectOption("NSAD");
+  await expect(
+    page.getByRole("group", { name: "NSAD · mean (points)" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", {
+      name: /Cohort 2 · Year 2 · 0.5 points · No CI/,
+    }),
+  ).toBeVisible();
+  await page.getByLabel(/Assume independent participants/).check();
+  await expect(endpoint).toHaveValue("NSAD");
+  await expect(
+    page.getByRole("button", {
+      name: /Cohort 1 · Year 1 · 5.7 points · 95% CI/,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", {
+      name: /Cohort 2 · Year 2 · 0.5 points · No CI/,
+    }),
+  ).toBeVisible();
+  await page
+    .getByLabel("Published study", { exact: true })
+    .selectOption("fortify");
+  await endpoint.selectOption("Serum CK");
+  await expect(
+    page.getByRole("group", { name: /Serum CK · LSMD/ }),
+  ).toContainText("99% published CI");
+  await expect(
+    page.getByText("-2,055.6", { exact: true }).first(),
+  ).toBeVisible();
+  await expect(page.getByLabel("Interval method")).toHaveCount(0);
+  await page
+    .getByRole("group", { name: /Serum CK · LSMD/ })
+    .getByRole("button")
+    .press("Enter");
+  await expect(page.getByRole("dialog")).toContainText("43164410");
+});
+test("publication sensitivity, annual frontier, summary and transcript audit", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "LNPDB coverage" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Leave one publication out" }),
+  ).toBeVisible();
+  await expect(page.getByText("19,528", { exact: true })).toBeVisible();
+  await page
+    .getByRole("button", { name: "Inspect publication counts" })
+    .click();
+  await page.getByRole("button", { name: "Annual frontier" }).click();
+  await page.getByLabel("Maximize coverage").selectOption("records");
+  await expect(
+    page.getByRole("group", { name: "Pareto frontier" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Analyze counts" }).click();
+  await page.getByRole("button", { name: "Run analysis" }).click();
+  await expect(page.getByLabel("Distribution plot").first()).toBeVisible();
+  await page
+    .locator("nav")
+    .getByRole("button", { name: "Measurement Auditor" })
+    .click();
+  await page.getByText("Compare published transcript lengths").click();
+  await page.getByRole("button", { name: "FKRP", exact: true }).click();
+  await expect(page.getByLabel("Dataset", { exact: true })).toHaveValue(
+    "length-fkrp",
+  );
+});

@@ -40,6 +40,7 @@ import {
 } from "./lib";
 import { Availability, Frontier } from "./diagnostics";
 import { Forest, Plot } from "./charts";
+import { ClinicalPanel, PublicPanel, type ClinicalBenchmark } from "./outcomes";
 import { ReportBuilder } from "./builder";
 export function Genes() {
   const { id, genes, go, studies, inspect } = useApp(),
@@ -331,11 +332,48 @@ const dims = [
   "brier",
   "ece",
 ];
+type Evaluation = Benchmark | ClinicalBenchmark;
 export function Benchmarks() {
-  const { studies, page, id, settings, inspect } = useApp(),
+  const { page, id } = useApp();
+  const [scope, setScope] = useState(
+    id === "lnpdb-coverage" ? "public" : "trials",
+  );
+  const switchable = ["Uncertainty", "Pareto Analysis"].includes(page);
+  return (
+    <>
+      {switchable && (
+        <div className="actions">
+          <Select
+            label="Evidence collection"
+            options={[
+              ["trials", "Published studies"],
+              ["public", "LNPDB · Publication coverage"],
+            ]}
+            value={scope}
+            onChange={setScope}
+          />
+        </div>
+      )}
+      {switchable && scope === "public" ? (
+        <PublicPanel front={page === "Pareto Analysis"} />
+      ) : (
+        <TrialBenchmarks />
+      )}
+    </>
+  );
+}
+function TrialBenchmarks() {
+  const { studies: all, page, id, settings, inspect } = useApp(),
+    studies = all.filter(
+      (s) => page !== "Pareto Analysis" || s.kind !== "clinical",
+    ),
     multi = ["Comparisons", "Pareto Analysis"].includes(page),
     pareto = page === "Pareto Analysis";
-  const [report, set] = useState(id || studies[0]?.id),
+  const [endpoints, setEndpoints] = useState<Record<string, string>>({});
+  const [normal, setNormal] = useState(false),
+    [report, set] = useState(
+      studies.find((s) => s.id === id)?.id || studies[0]?.id,
+    ),
     [ids, select] = useState(
       studies.slice(0, pareto ? 24 : 2).map((s) => s.id),
     ),
@@ -347,6 +385,9 @@ export function Benchmarks() {
     [dy, setY] = useState("max"),
     [tolerance, tol] = useState(0);
   const kind = pareto ? "pareto" : multi ? "compare" : "reproduce";
+  const study = studies.find((s) => s.id === report);
+  const clinical = study?.kind === "clinical";
+  const hasMeans = clinical && study?.rows.some((r) => r.statistic === "mean");
   const params = pareto
     ? {
         report_ids: ids,
@@ -356,10 +397,16 @@ export function Benchmarks() {
       }
     : multi
       ? { report_ids: ids, level, method }
-      : { report_id: report, level, method };
+      : clinical
+        ? {
+            report_id: report,
+            assume_normal: hasMeans && normal,
+            level: normal ? level : 0.95,
+          }
+        : { report_id: report, level, method };
   const valid = multi ? ids.length > 1 && (!pareto || x !== y) : !!report;
   const q = useData<
-    Benchmark | { reports: Benchmark[]; checks: Rec[] } | Pareto
+    Evaluation | { reports: Evaluation[]; checks: Rec[] } | Pareto
   >("benchmarks/" + kind, params, valid);
   const r = q.data,
     reports = r ? ("reports" in r ? r.reports : "source" in r ? [r] : []) : [];
@@ -406,7 +453,10 @@ export function Benchmarks() {
               label="Published study"
               options={studies.map((s) => [s.id, s.title])}
               value={report}
-              onChange={set}
+              onChange={(v) => {
+                set(v);
+                setNormal(false);
+              }}
             />
           )}
           {pareto ? (
@@ -446,6 +496,32 @@ export function Benchmarks() {
                 />
               </label>
             </>
+          ) : !multi && clinical ? (
+            <>
+              {hasMeans ? (
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={normal}
+                    onChange={(e) => setNormal(e.target.checked)}
+                  />
+                  Assume independent participants and approximate normality
+                  within each visit for exploratory t intervals
+                </label>
+              ) : (
+                <p>
+                  Adjusted differences retain the published confidence levels.
+                </p>
+              )}
+              {hasMeans && normal && (
+                <Level value={level} onChange={confidence} />
+              )}
+            </>
+          ) : multi &&
+            ids.every((v) =>
+              studies.some((s) => s.id === v && s.kind === "clinical"),
+            ) ? (
+            <p>Published summaries only. No pooling across outcomes.</p>
           ) : (
             <>
               <Select
@@ -527,25 +603,36 @@ export function Benchmarks() {
         </Box>
       )}
       <section className={multi ? "split" : "stack"}>
-        {reports.map((a) => (
-          <Result key={a.id} r={a} />
-        ))}
+        {reports.map((a) =>
+          a.kind === "clinical" ? (
+            <ClinicalPanel
+              key={a.id}
+              result={a}
+              selected={endpoints[a.id]}
+              setLabel={(v) => setEndpoints((old) => ({ ...old, [a.id]: v }))}
+            />
+          ) : (
+            <Result key={a.id} r={a} />
+          ),
+        )}
       </section>
       {page === "Uncertainty" &&
-        reports.map((a) => (
-          <Box key={a.id} title="Measurement availability">
-            <Availability data={a} />
-            <Table
-              rows={a.rows.map((x) => ({
-                endpoint: x.label,
-                n: x.n,
-                missing: x.missing.join(", ") || "None",
-                interval: x.ci ? "Calculated" : "Unavailable",
-              }))}
-            />
-            <Raw title="Sensitivity to interval method" data={a.rows} />
-          </Box>
-        ))}
+        reports
+          .filter((a): a is Benchmark => a.kind !== "clinical")
+          .map((a) => (
+            <Box key={a.id} title="Measurement availability">
+              <Availability data={a} />
+              <Table
+                rows={a.rows.map((x) => ({
+                  endpoint: x.label,
+                  n: x.n,
+                  missing: x.missing.join(", ") || "None",
+                  interval: x.ci ? "Calculated" : "Unavailable",
+                }))}
+              />
+              <Raw title="Sensitivity to interval method" data={a.rows} />
+            </Box>
+          ))}
     </>
   );
 }

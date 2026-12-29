@@ -217,7 +217,7 @@ def _numeric(frame: pl.DataFrame) -> list[str]:
     return [c for c, t in frame.schema.items() if t.is_numeric()]
 
 
-def quality(frame: pl.DataFrame) -> Record:
+def quality(frame: pl.DataFrame, *, summarize: bool = True) -> Record:
     """Profile all rows, retaining missingness and one-based flagged row references."""
     cols = {}
     warnings = []
@@ -238,7 +238,7 @@ def quality(frame: pl.DataFrame) -> Record:
             constant=n_unique == 1,
             missing_rows=(s.is_null().arg_true()[:50] + 1).to_list(),
         )
-        if s.dtype.is_numeric() and count:
+        if summarize and s.dtype.is_numeric() and count:
             x = v.to_numpy()
             with np.errstate(all="raise"):
                 try:
@@ -387,7 +387,46 @@ def _reference(key: str) -> tuple[Record, pl.DataFrame]:
     created = next(iter(catalog.genes.values())).verified
     version = "1.0"
     classification = "Reference metadata"
-    if key in measured:
+    if key == catalog.AUDIT_ID:
+        name = "Ensembl · Transcript audit"
+        rows = [catalog.annotation_check(k) for k in measured]
+        category = "Reference checks"
+        source = "https://rest.ensembl.org/"
+        license = "Ensembl · see source terms"
+        units = {"reported_nt": "nt", "calculated_nt": "nt", "difference_nt": "nt"}
+        classification = "Derived mathematical measurements"
+        metadata = {
+            "method": "Sum inclusive exon spans for each annotated primary transcript. Verify accession, non-overlap and reported length. No engineered constructs."
+        }
+    elif key == catalog.PUBLIC_ID:
+        from .public_data import publication_data
+
+        metadata, rows = publication_data()
+        name = "LNPDB · Publication coverage"
+        category = "Public metadata"
+        source = metadata["citation"]
+        version = metadata["version"]
+        license = "MIT · Evan Collins, 2025"
+        classification = "Derived publication counts"
+        created = metadata["retrieved"]
+        units = {"records": "records", "year": "year"}
+    elif key in catalog.clinical:
+        trial = catalog.clinical[key]
+        rows = [r.model_dump() for r in trial.rows]
+        name, source, license, version = trial.title, trial.source, trial.license, trial.version
+        metadata = trial.model_dump(exclude={"rows"})
+        category = "Clinical summaries"
+        classification = "Published aggregate summaries"
+        created = trial.source_meta["retrieved"]
+        units = {
+            "n": "participants",
+            "level": "fraction",
+            "estimate": "per row",
+            "sd": "per row",
+            "lower": "per row",
+            "upper": "per row",
+        }
+    elif key in measured:
         rows = measured[key]
         name = key.split("-")[1].upper() + " · " + rows[0]["transcript"]
         source = rows[0]["source"]
@@ -567,7 +606,11 @@ def call(action: str, **params: Any) -> Record | list[Record]:
         return _page(**params)
     with closing(_db()) as db:
         if action == "datasets":
-            keys = list(catalog.catalog()) + ["protein-properties"] + list(catalog.measurements)
+            keys = (
+                list(catalog.studies())
+                + [catalog.PUBLIC_ID, catalog.AUDIT_ID, "protein-properties"]
+                + list(catalog.measurements)
+            )
             return [_reference(k)[0] for k in keys] + [
                 json.loads(x[0])
                 for x in db.execute("SELECT metadata FROM dataset_versions ORDER BY rowid DESC")
@@ -580,6 +623,13 @@ def call(action: str, **params: Any) -> Record | list[Record]:
             return meta
         if action == "quality":
             row = db.execute("SELECT quality FROM dataset_versions WHERE id=?", (key,)).fetchone()
+            if key in catalog.clinical:
+                result = quality(frame(key), summarize=False)
+                result["warnings"].insert(
+                    0,
+                    "Cell availability only. SD and CI fields can be inapplicable. No pooled numerical summaries across endpoint units or visits.",
+                )
+                return result
             return json.loads(row[0]) if row else quality(frame(key))
         if action == "versions":
             family = meta.get("family", key)

@@ -8,7 +8,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
-from .catalog import catalog, digest, dump, home, review
+from .catalog import PUBLIC_ID, studies, digest, dump, home, review
 from .contracts import ACTIONS, ExperimentRequest, RenameRequest, SettingsRequest
 from .storage import db, environment, now
 
@@ -26,7 +26,7 @@ def settings(**params: Any) -> dict:
         row = c.execute("SELECT value FROM settings WHERE key='defaults'").fetchone()
         values = SettingsRequest.model_validate_json(row[0]) if row else SettingsRequest()
     return values.model_dump() | dict(
-        storage=str(home()), version="0.1.0", dependencies=environment()["packages"]
+        storage=str(home()), version="0.2.0", dependencies=environment()["packages"]
     )
 
 
@@ -36,7 +36,11 @@ def snapshot(kind: str, params: dict) -> list[dict]:
         from .datasets import dataset
 
         return [dataset(params["dataset_id"])]
-    reports = catalog()
+    if kind == "pareto" and params["report_ids"] == [PUBLIC_ID]:
+        from .datasets import dataset
+
+        return [dataset(PUBLIC_ID)]
+    reports = studies()
     ids = params.get("report_ids") or [params["report_id"]]
     if kind == "pareto" and set(params["dimensions"]) & {"latency_ms", "throughput", "peak_mb"}:
         from .performance import profiles

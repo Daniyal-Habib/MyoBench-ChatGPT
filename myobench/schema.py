@@ -144,3 +144,81 @@ class Profile(Strict):
     threads: int = Field(default=2, ge=1, le=8)
     memory_mb: int = Field(default=2048, ge=128, le=16384)
     seconds: int = Field(default=60, ge=2, le=300)
+
+
+class ClinicalRow(Strict):
+    """A published continuous summary, never a binomial outcome."""
+
+    label: Text
+    category: Literal["Function", "Biomarker"]
+    group: Text
+    visit: Text
+    measure: Text
+    statistic: Literal["mean", "LSMD"]
+    unit: Literal["% normal", "% change", "%", "points", "s", "m/s", "U/L"]
+    n: Annotated[int, Field(ge=1, le=100_000_000)] | None
+    estimate: float
+    sd: Annotated[float, Field(ge=0)] | None = None
+    lower: float | None = None
+    upper: float | None = None
+    level: Annotated[float, Field(gt=0, lt=1)] | None = None
+    locator: Text
+
+    @model_validator(mode="after")
+    def check(self) -> Self:
+        if self.statistic == "LSMD" and self.sd is not None:
+            raise ValueError("A cohort SD cannot describe an adjusted contrast")
+        if self.n == 1 and self.sd is not None:
+            raise ValueError("A sample SD requires at least two observations")
+        if self.unit == "% normal" and self.statistic == "mean" and self.estimate < 0:
+            raise ValueError("Negative relative expression")
+        if self.label == "NSAD" and self.unit != "points":
+            raise ValueError("NSAD requires points")
+        if any(v is not None for v in (self.lower, self.upper, self.level)):
+            if self.lower is None or self.upper is None or self.level is None or self.lower > self.upper:
+                raise ValueError("Reported intervals need ordered limits and a level")
+        return self
+
+
+class ClinicalReport(Strict):
+    """Curated aggregate evidence with endpoint-specific units and denominators."""
+
+    id: ID
+    kind: Literal["clinical"]
+    version: Text
+    title: Text
+    gene: Text
+    modality: Literal["AAV", "Other", "RNA", "AOC", "LNP", "Gene replacement", "Exon skipping"]
+    source_meta: dict[str, str]
+    source: Annotated[
+        str,
+        StringConstraints(
+            pattern=r"^https://(pubmed\.ncbi\.nlm\.nih\.gov/\d+/|pmc\.ncbi\.nlm\.nih\.gov/articles/PMC\d+/)$"
+        ),
+    ]
+    locator: Text
+    license: Literal["CC-BY-4.0", "CC-BY-NC-ND-4.0", "Facts-only"]
+    cohort: Text
+    time: Text
+    method: Text
+    assumptions: list[Text] = Field(min_length=1)
+    rows: list[ClinicalRow] = Field(min_length=1, max_length=500)
+
+    @model_validator(mode="after")
+    def validate_rows(self) -> Self:
+        for key in ("title", "authors", "year", "pmid", "doi", "retrieved", "species", "design"):
+            if not self.source_meta.get(key, "").strip():
+                raise ValueError("Missing bibliographic field " + key)
+        if "pubmed." in self.source and self.source.split("/")[-2] != self.source_meta["pmid"]:
+            raise ValueError("Citation does not match PMID")
+        units: dict[str, tuple[str, str, str]] = {}
+        seen = set()
+        for x in self.rows:
+            coordinate = (x.label.casefold(), x.group.casefold(), x.visit.casefold())
+            if coordinate in seen:
+                raise ValueError("Duplicate clinical endpoint, group and visit")
+            seen.add(coordinate)
+            method = (x.unit, x.statistic, x.measure)
+            if units.setdefault(coordinate[0], method) != method:
+                raise ValueError("Inconsistent units or estimands for one endpoint")
+        return self

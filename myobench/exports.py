@@ -65,6 +65,12 @@ def _fields(data: dict) -> list[list[Any]]:
     return [[str(k).replace("_", " "), v] for k, v in data.items() if not isinstance(v, (dict, list))]
 
 
+def _limits(bounds: list | None, level: float | None) -> str | None:
+    if bounds is None or level is None:
+        return None
+    return f"{level:.1%} ({_show(bounds[0])} to {_show(bounds[1])})"
+
+
 def _sections(exp: dict) -> Iterator[Section]:
     if "_collection" in exp:
         for record in exp["_collection"]:
@@ -74,6 +80,8 @@ def _sections(exp: dict) -> Iterator[Section]:
                     continue
                 if not exp["tables"] and (
                     title in {"Pairs", "Components", "Cards", "Aggregate measurements (%)"}
+                    or title.startswith("Clinical outcomes ·")
+                    or title == "Source and interpretation"
                     or title.endswith(" distribution")
                 ):
                     continue
@@ -81,15 +89,80 @@ def _sections(exp: dict) -> Iterator[Section]:
         return
     result = exp["result"]
     columns = ["Field", "Recorded value"]
+    params = dict(exp["params"])
+    if result.get("kind") == "clinical":
+        params.pop("method", None)
+        if not result["summary"]["calculated_intervals"]:
+            params.pop("level", None)
     yield (
         "Analysis record",
         columns,
         [[k, exp.get(k)] for k in ("description", "project", "kind", "id", "updated", "elapsed")]
-        + [[k, v] for k, v in exp["params"].items()],
+        + [[k, v] for k, v in params.items()],
     )
     reports = result.get("reports", [result] if exp["kind"] == "reproduce" else [])
     for item in reports:
         source = item.get("source", {})
+        if item.get("kind") == "clinical":
+            yield (
+                source["title"],
+                columns,
+                (
+                    [
+                        [k, source[k]]
+                        for k in ("source", "version", "locator", "method", "cohort", "time", "license")
+                    ]
+                    + _fields(source["source_meta"])
+                    + [["Method", item["formula"]]]
+                ),
+            )
+            for statistic in dict.fromkeys(v["statistic"] for v in item["rows"]):
+                clinical_rows = [v for v in item["rows"] if v["statistic"] == statistic]
+                header = ["Endpoint (unit)", "Group and visit", "n", statistic]
+                fields = []
+                for key, name in [
+                    ("sd", "Printed SD"),
+                    ("reported_ci", "Published CI"),
+                    ("reported_width", "CI width"),
+                    ("calculated_ci", "Calculated t CI"),
+                ]:
+                    if any(v[key] is not None for v in clinical_rows):
+                        fields.append(key)
+                        header.append(name)
+                values = []
+                for v in clinical_rows:
+                    formatted = v | {
+                        "reported_ci": _limits(v["reported_ci"], v["level"]),
+                        "calculated_ci": _limits(v["calculated_ci"], v["calculated_level"]),
+                    }
+                    values.append(
+                        [
+                            v["label"] + " (" + v["unit"] + ")",
+                            v["group"] + " · " + v["visit"],
+                            v["n"],
+                            v["estimate"],
+                            *[formatted[key] for key in fields],
+                        ]
+                    )
+                yield "Clinical outcomes · " + statistic, header, values
+            yield (
+                "Endpoint definitions",
+                ["Endpoint", "Measure", "Source location"],
+                [
+                    list(entry)
+                    for entry in dict.fromkeys(
+                        (x["label"], x["measure"], x["locator"]) for x in item["rows"]
+                    )
+                ],
+            )
+            yield (
+                "Source and interpretation",
+                ["Notes"],
+                [[msg] for msg in dict.fromkeys(w for r in item["rows"] for w in r["warnings"])],
+            )
+            yield "Coverage", columns, _fields(item["summary"])
+            yield "Interpretation", ["Limitations"], [[w] for w in item["warnings"]]
+            continue
         yield (
             source.get("title", item["id"]),
             columns,
@@ -229,7 +302,7 @@ def _markdown(exp: dict) -> bytes:
             html.escape(_show(value).replace("\n", " ").replace("\r", " ")),
         )
 
-    lines = ["# " + quote(exp["name"]), "", "MyoBench 0.1.0 • Retrospective analysis"]
+    lines = ["# " + quote(exp["name"]), "", "MyoBench 0.2.0 • Retrospective analysis"]
     for title, head, rows in _sections(exp):
         if rows:
             lines += [
@@ -248,7 +321,7 @@ def _html(exp: dict) -> bytes:
         return html.escape(_show(value))
 
     parts = [
-        '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MyoBench</title><style>body{margin:auto;max-width:940px;padding:4%;color:#1a293c;font:14px/1.45 system-ui}small{color:#146451}h2{color:#146451;break-after:avoid}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:7px;border-bottom:1px solid #ddd;overflow-wrap:anywhere}th{background:#edf4f2}tr{break-inside:avoid}meter{width:88px;margin-left:8px;accent-color:#146451}</style><body><small>MYOBENCH / 0.1.0 &nbsp; RETROSPECTIVE ANALYSIS</small><h1>'
+        '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MyoBench</title><style>body{margin:auto;max-width:940px;padding:4%;color:#1a293c;font:14px/1.45 system-ui}small{color:#146451}h2{color:#146451;break-after:avoid}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:7px;border-bottom:1px solid #ddd;overflow-wrap:anywhere}th{background:#edf4f2}tr{break-inside:avoid}meter{width:88px;margin-left:8px;accent-color:#146451}</style><body><small>MYOBENCH / 0.2.0 &nbsp; RETROSPECTIVE ANALYSIS</small><h1>'
         + quote(exp["name"])
         + "</h1>"
     ]
@@ -316,6 +389,8 @@ def _pdf(exp: dict) -> bytes:
 
     def para(v: Any, size: int = 8, bold: bool = False) -> Paragraph:
         s = re.sub(r"[\x00-\x1f]", " ", _show(v))
+        # The bundled Vera font lacks Greek alpha. Spell it out in print.
+        s = s.replace("αDG", "alpha-DG").replace("α", "alpha")
         return Paragraph(
             html.escape(s[:900] + (" … [see JSON]" if len(s) > 900 else "")),
             ParagraphStyle(
@@ -334,7 +409,7 @@ def _pdf(exp: dict) -> bytes:
         canvas.setFont("MBB", 9)
         canvas.drawString(48, A4[1] - 38, "MYOBENCH    /    RETROSPECTIVE ANALYSIS")
         canvas.setFont("MB", 8)
-        canvas.drawString(48, 30, "MyoBench 0.1.0    /    " + exp["id"])
+        canvas.drawString(48, 30, "MyoBench 0.2.0    /    " + exp["id"])
         canvas.drawRightString(A4[0] - 48, 30, f"Page {doc.page}")
 
     story = [para(exp["name"], 16, True)]

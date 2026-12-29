@@ -106,3 +106,13 @@ The optional profiling workload uses scikit-learn digits 0 and 1, pixel intensit
 ## Reproduction practice
 
 Keep original files, the JSON experiment export, matching data versions and dependency locks together. Inspect stored parameters, input hashes, software versions, warnings and output hashes. A hash identifies an exact serialization. Floating-point reductions can vary across platforms and numerical library versions. Use the reported precision and numerical test tolerances for scientific comparison. Review changes in cohort definitions and measurement procedures separately from arithmetic discrepancies.
+
+## Continuous clinical endpoints
+
+Read the [clinical extracts](benchmarks/sources.md) by endpoint, group and visit. A cohort mean in percent of normal, a percentage change, a timed change in seconds and a least-squares mean difference (LSMD) are separate estimands. No binomial denominators or contrasts are reconstructed. Printed intervals retain their confidence level. Width is upper minus lower in the reported unit. A consistency check tests whether lower ≤ estimate ≤ upper and flags discrepancies for review. Neither check verifies the underlying fit.
+
+For arithmetic cohort means, an opt-in sensitivity calculation uses SEM = SD/√n and the unadjusted t interval described above. For changes, SD must describe the changes themselves. The analyst explicitly assumes independent participants and approximate normality within that visit. The workbench withholds this estimate when n is unknown or below three, SD is missing or zero, or the estimate is an adjusted contrast. Three is a conservative display rule. It does not establish adequacy. Very small samples, rounding, attrition and repeated visits restrict interpretation. Limits are never clipped. No across-visit trend or treatment comparison is inferred. Repeated measurements are excluded from general pooled statistics and performance frontiers.
+
+## Publication coverage
+
+One record in the analytical snapshot is one source PMID with count cᵢ. For year y with p matched publications, annual coverage T = Σcᵢ. The largest share is max(cᵢ)/T. For p ≥ 2 the range of remaining coverage after leaving out one publication is [T − max(cᵢ), T − min(cᵢ)]. With one publication the range is unavailable. This deterministic sensitivity analysis gives no confidence probability. Population inference is withheld. The default bibliographic frontier maximizes p or T and minimizes the largest share. Its comparison unit is the publication year. Unassigned years and missing identifiers remain separate and no empty year is imputed.

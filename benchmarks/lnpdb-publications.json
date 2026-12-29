@@ -1,0 +1,224 @@
+{
+  "source": "https://raw.githubusercontent.com/evancollins1/LNPDB/fc7c38933b445eb54985014f2b8917606462eec1/data/LNPDB_for_LiON/LNPDB.csv",
+  "version": "fc7c38933b445eb54985014f2b8917606462eec1",
+  "source_sha256": "3493f27306419facd0958589030ed37f272f05c81ad47dd7bc1b8ce0284a57b3",
+  "license": "MIT",
+  "retrieved": "2026-12-29",
+  "citation": "https://doi.org/10.1038/s41467-026-68818-1",
+  "year_source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+  "year_field": "MED record pubYear, keyed by EXT_ID. Missing joins remain null.",
+  "records": 19797,
+  "unattributed": 269,
+  "rows": [
+    {
+      "pmid": "18438401",
+      "year": 2008,
+      "records": 497
+    },
+    {
+      "pmid": "20080679",
+      "year": 2010,
+      "records": 378
+    },
+    {
+      "pmid": "22902058",
+      "year": 2012,
+      "records": 112
+    },
+    {
+      "pmid": "24969323",
+      "year": 2014,
+      "records": 1273
+    },
+    {
+      "pmid": "26729861",
+      "year": 2016,
+      "records": 1538
+    },
+    {
+      "pmid": "27981708",
+      "year": 2017,
+      "records": 72
+    },
+    {
+      "pmid": "29653760",
+      "year": 2018,
+      "records": 10
+    },
+    {
+      "pmid": "29786478",
+      "year": 2018,
+      "records": 24
+    },
+    {
+      "pmid": "31570898",
+      "year": 2019,
+      "records": 1128
+    },
+    {
+      "pmid": "32080183",
+      "year": 2020,
+      "records": 30
+    },
+    {
+      "pmid": "33305471",
+      "year": 2021,
+      "records": 91
+    },
+    {
+      "pmid": "33542471",
+      "year": 2021,
+      "records": 572
+    },
+    {
+      "pmid": "35879315",
+      "year": 2022,
+      "records": 1080
+    },
+    {
+      "pmid": "36269150",
+      "year": 2022,
+      "records": 144
+    },
+    {
+      "pmid": "36997680",
+      "year": 2023,
+      "records": 773
+    },
+    {
+      "pmid": "37127709",
+      "year": 2023,
+      "records": 407
+    },
+    {
+      "pmid": "37480759",
+      "year": 2023,
+      "records": 260
+    },
+    {
+      "pmid": "37591187",
+      "year": 2023,
+      "records": 119
+    },
+    {
+      "pmid": "37661193",
+      "year": 2023,
+      "records": 325
+    },
+    {
+      "pmid": "37853662",
+      "year": 2023,
+      "records": 131
+    },
+    {
+      "pmid": "37985700",
+      "year": 2024,
+      "records": 1902
+    },
+    {
+      "pmid": "37990414",
+      "year": 2024,
+      "records": 248
+    },
+    {
+      "pmid": "38060560",
+      "year": 2023,
+      "records": 288
+    },
+    {
+      "pmid": "38082180",
+      "year": 2024,
+      "records": 1080
+    },
+    {
+      "pmid": "38409275",
+      "year": 2024,
+      "records": 60
+    },
+    {
+      "pmid": "38424061",
+      "year": 2024,
+      "records": 851
+    },
+    {
+      "pmid": "38437545",
+      "year": 2024,
+      "records": 350
+    },
+    {
+      "pmid": "38740955",
+      "year": 2024,
+      "records": 611
+    },
+    {
+      "pmid": "38969646",
+      "year": 2024,
+      "records": 140
+    },
+    {
+      "pmid": "39060305",
+      "year": 2024,
+      "records": 2400
+    },
+    {
+      "pmid": "39099464",
+      "year": 2024,
+      "records": 286
+    },
+    {
+      "pmid": "39354147",
+      "year": 2025,
+      "records": 252
+    },
+    {
+      "pmid": "39424104",
+      "year": 2024,
+      "records": 180
+    },
+    {
+      "pmid": "39497197",
+      "year": 2024,
+      "records": 623
+    },
+    {
+      "pmid": "39502027",
+      "year": 2025,
+      "records": 36
+    },
+    {
+      "pmid": "39578640",
+      "year": 2024,
+      "records": 151
+    },
+    {
+      "pmid": "39742515",
+      "year": 2025,
+      "records": 270
+    },
+    {
+      "pmid": "39875076",
+      "year": 2025,
+      "records": 96
+    },
+    {
+      "pmid": "40060499",
+      "year": null,
+      "records": 500
+    },
+    {
+      "pmid": "40131321",
+      "year": 2025,
+      "records": 8
+    },
+    {
+      "pmid": "40234552",
+      "year": 2025,
+      "records": 91
+    },
+    {
+      "pmid": "40796944",
+      "year": 2026,
+      "records": 141
+    }
+  ]
+}

@@ -257,12 +257,15 @@ export function Frontier({
     [size, scale] = useState("Uniform"),
     [colour, shade] = useState("Frontier");
   const eligible = data.cards.filter((c) => !data.excluded.includes(c.id));
-  const options = [
-    "completeness",
-    "uncertainty_coverage",
-    "source_completeness",
-    "evidence_coverage",
-  ];
+  const options =
+    y === "largest_share"
+      ? ["largest_share"]
+      : [
+          "completeness",
+          "uncertainty_coverage",
+          "source_completeness",
+          "evidence_coverage",
+        ];
   const norm = (n: number) => Math.min(1, Math.max(0, n));
   if (!eligible.length)
     return <Empty>No complete objective pairs for this selection.</Empty>;
@@ -310,7 +313,7 @@ export function Frontier({
         title="Reporting quality frontier"
         source={
           eligible.length +
-          " reports · " +
+          (y === "largest_share" ? " publication years · " : " reports · ") +
           data.excluded.length +
           " excluded · " +
           (colour === "Frontier"

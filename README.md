@@ -41,9 +41,50 @@ After installation, the application uses local resources. To verify offline star
 
 ### Evidence inventory
 
-The default catalog contains 13 gene records, 13 transcript accounting tables, one protein property table and seven publication extracts. DMPK adds related-disease context to the 12 requested genes. AAV extracts cover SGCB and DMD. The AOC study concerns myotonic dystrophy type 1 and includes placebo participants. The LNP extract describes sample sizes in a DMD mouse study. It cannot establish an event rate. None of these source extracts supplies disjoint, held-out model predictions. Model calculations require suitable published inputs.
+The default catalog contains 13 gene records, 13 transcript accounting tables, one protein property table and ten extracts from eight publications, plus an annotation audit and citation coverage table. DMPK adds related-disease context to the 12 requested genes. AAV extracts cover SGCB and DMD. The AOC study concerns myotonic dystrophy type 1 and includes placebo participants. The LNP extract describes sample sizes in a DMD mouse study. It cannot establish an event rate. None of these source extracts supplies disjoint, held-out model predictions. Model calculations require suitable published inputs.
 
 The [source ledger](benchmarks/sources.md) lists original publications and rights. Source review applies to these selected rows at the recorded retrieval date. Recheck subsequent corrections yourself. The [methods guide](SCIENTIFIC_METHODS.md) explains formulas, denominators, uncertainty and the distinction between experimental observations, published predictions and mathematical results.
+
+## Clinical outcomes
+
+Choose **Benchmarks** or **Uncertainty** and select a clinical study. The three additional extracts include 47 cohort and visit summaries. A single publication can have both an adverse event extract and a clinical extract.
+
+|Study ID|Included observations|Interpretation|
+|---|---|---|
+|[sgcb-outcomes](https://doi.org/10.1038/s41591-023-02730-9)|38 SGCB, creatine kinase (CK), NSAD and timed function summaries|Means and SDs by cohort and visit. Cohort 2 has fewer participants at later visits.|
+|[fortify](https://pubmed.ncbi.nlm.nih.gov/43164410/)|7 FKRP trial contrasts including CK, NSAD and walking velocity|Adjusted differences with published 95% or 99% limits. Endpoint sample sizes are unavailable in the abstract.|
+|[embark-expression](https://doi.org/10.1038/s41591-024-03304-z)|2 micro-dystrophin biopsy summaries|EMBARK in DMD. The sample consists of 17 treated and 14 placebo participants.|
+
+Choose an endpoint, then select a dot or table cell for the source location and original units. The chart and the table show the selected endpoint. Saving the experiment retains the entire extract. An SD measures spread. Only enable exploratory mean intervals when the stated assumptions are defensible. The engine never applies an event-rate formula to expression, changes, timed tests or adjusted differences.
+
+![SGCB NSAD values with actual follow-up denominators](docs/clinical.png)
+
+The three clinical extracts follow [ClinicalReport](data/schemas/ClinicalReport.json). They are curated snapshots. The reviewed CLI importer continues to accept count-based reports. The general import screen supports flat tables.
+
+## Check reference lengths
+
+In **Measurement Auditor**, expand **Compare published transcript lengths**. Select a gene for exon-level details or export all 13 checks to CSV. The source annotations include untranslated regions. The audit checks existing accessions, coordinates, non-overlap and totals. It provides no promoter or vector configuration recommendations.
+
+## Public citation coverage
+
+Choose **LNPDB coverage** from Overview or select **LNPDB · Publication coverage** under **Uncertainty** or **Pareto Analysis**. In **Datasets**, open the same table and choose **Analyze** for a distribution of row counts per PMID. Annual points compare the breadth of published coverage with its concentration in one paper. Click a row to inspect the data behind the result.
+
+![Coverage and leave-one-paper-out sensitivity by publication year](docs/public.png)
+
+The offline table is a bibliographic projection of [LNPDB](https://doi.org/10.1038/s41467-026-68818-1). It covers 19,528 records grouped by 42 PMID values. Only 41 IDs matched publication years in the frozen lookup. The loader counts citations and discards all other source fields. No formulation data, performance data or RDKit descriptors are distributed. The collection is general LNP literature and cannot establish LGMD-specific observations.
+
+After activating the environment, run any of these commands from the checkout.
+
+```sh
+myobench --json benchmarks reproduce sgcb-outcomes
+myobench --json benchmarks reproduce fortify
+myobench --json benchmarks coverage --objective records
+myobench stats summary lnpdb-coverage records
+myobench datasets inspect transcript-audit
+python scripts/verify_public.py --download
+```
+
+The final command explicitly downloads the pinned CSV into memory, verifies size and SHA-256, recomputes the PMID counts and compares them with the bundled snapshot. Use `--csv /path/to/LNPDB.csv` for an existing copy. Year metadata stays frozen. The verification script accepts only the reviewed file and does not change the workspace. Routine application use remains offline.
 
 ## Bring a table
 
@@ -86,7 +127,7 @@ myobench datasets import data/examples/sgcb-measurements.csv \
   --units '{"value":"nt","reported_total":"nt"}'
 ```
 
-For an additional **reviewed aggregate benchmark** use a single JSON object matching [Report](data/schemas/Report.json). See [the seven objects](benchmarks/reports.json). CSV and Parquet with repeated metadata or local SQLite and DuckDB files with an aggregates table are also accepted by this CLI path. Review original units, counts, assumptions, source locator, publication identity, sample overlap, precision and reuse rights. Then run
+For an additional **reviewed aggregate benchmark** use a single JSON object matching [Report](data/schemas/Report.json). See [the first seven count-based objects](benchmarks/reports.json). CSV and Parquet with repeated metadata or local SQLite and DuckDB files with an aggregates table are also accepted by this CLI path. Review original units, counts, assumptions, source locator, publication identity, sample overlap, precision and reuse rights. Then run
 
 ```sh
 myobench benchmarks import "$FILE" --source "$SOURCE_URL" \
@@ -138,7 +179,7 @@ For optional MCP, use a client supporting local stdio processes. Replace the abs
 }
 ```
 
-The [18 MCP tools](myobench/mcp_server.py) read existing data and run bounded computations. They cannot run arbitrary code, issue SQL, import local paths or change experiments. An external client can see the information it requests. Consider that client's data policy before connecting it. Use a separate MYOBENCH_HOME for a restricted evidence collection.
+The [19 MCP tools](myobench/mcp_server.py) read existing data and run bounded computations. They cannot run arbitrary code, issue SQL, import local paths or change experiments. An external client can see the information it requests. Consider that client's data policy before connecting it. Use a separate MYOBENCH_HOME for a restricted evidence collection.
 
 ## Storage, backup and privacy
 

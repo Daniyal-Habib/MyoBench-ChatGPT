@@ -18,7 +18,7 @@ from alembic.command import upgrade
 from alembic.config import Config
 from sqlalchemy import URL, create_engine
 
-from .catalog import ROOT, catalog, digest, genes, home
+from .catalog import ROOT, studies, digest, genes, home
 
 
 def now() -> str:
@@ -60,7 +60,7 @@ def _initialize(path: Path, pid: int) -> None:
                 "INSERT OR REPLACE INTO studies VALUES(?,?,?,?,?)",
                 [
                     (r.id, r.gene, r.version, digest(r.model_dump()), r.source)
-                    for r in catalog().values()
+                    for r in studies().values()
                 ],
             )
             for row in c.execute(
@@ -92,6 +92,6 @@ def environment() -> dict:
         packages={x.name: x.version for x in distributions()},
         files={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.exists()},
         schema=1,
-        engine="0.1.0",
+        engine="0.2.0",
         precision="IEEE 754 float64",
     )

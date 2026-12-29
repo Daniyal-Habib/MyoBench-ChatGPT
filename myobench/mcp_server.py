@@ -1,6 +1,6 @@
 """Optional read-only MCP interface. Run python -m myobench.mcp_server."""
 
-from typing import Any
+from typing import Any, Literal
 
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
@@ -109,9 +109,13 @@ def calculate_correlation(
 
 
 @mcp.tool(annotations=read)
-def reproduce_benchmark(report_id: ID, method: Method = "wilson", level: Level = 0.95) -> dict[str, Any]:
+def reproduce_benchmark(
+    report_id: ID, method: Method = "wilson", level: Level = 0.95, assume_normal: bool = False
+) -> dict[str, Any]:
     """Recalculate published aggregate results with uncertainty."""
-    return call("reproduce", report_id=report_id, method=method, level=level)
+    return call(
+        "reproduce", report_id=report_id, method=method, level=level, assume_normal=assume_normal
+    )
 
 
 @mcp.tool(annotations=read)
@@ -125,6 +129,14 @@ def analyze_benchmark_reliability(report_id: ID) -> dict[str, Any]:
     """Inspect reproduction status, omissions and limitations."""
     out = reproduce_benchmark(report_id)
     return {k: out[k] for k in ("id", "summary", "warnings", "source")}
+
+
+@mcp.tool(annotations=read)
+def publication_coverage(
+    objective: Literal["records", "publications"] = "publications",
+) -> dict[str, Any]:
+    """Audit LNPDB publication-year coverage and leave-one-paper-out sensitivity offline."""
+    return call("pareto", report_ids=["lnpdb-coverage"], dimensions=[objective, "largest_share"])
 
 
 @mcp.tool(annotations=read)

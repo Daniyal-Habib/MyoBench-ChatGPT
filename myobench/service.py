@@ -3,17 +3,25 @@
 from typing import Any, Literal, overload
 
 from . import jobs, storage
-from .catalog import catalog, digest, genes, review
+from .catalog import PUBLIC_ID, catalog, clinical, studies, digest, genes, review
 from .contracts import ACTIONS, ImportRequest
 from .evaluation import compare, evaluate
 from .schema import Config
 from .statistics import pareto
 
 
-def reproduce(report_id: str, level: float = 0.95, method: str = "wilson") -> dict:
+def reproduce(
+    report_id: str, level: float = 0.95, method: str = "wilson", assume_normal: bool = False
+) -> dict:
     """Return a provenance-linked reproduction of a published aggregate extract."""
     from .verification import critic, reference, safety
 
+    if report_id in clinical:
+        from .clinical import clinical_result
+
+        return clinical_result(clinical[report_id], level, assume_normal)
+    if assume_normal:
+        raise ValueError("The normality assumption applies only to clinical means")
     r = catalog().get(report_id)
     if r is None:
         raise ValueError("Unknown published report")
@@ -113,9 +121,9 @@ def call(action: str, /, **params: Any) -> dict | list:
             raise ValueError("Unknown gene")
         return gene.model_dump()
     if action == "studies":
-        return [r.model_dump() for r in catalog().values()]
+        return [r.model_dump() for r in studies().values()]
     if action == "study":
-        study = catalog().get(params["report_id"])
+        study = studies().get(params["report_id"])
         if not study:
             raise ValueError("Unknown study")
         return study.model_dump()
@@ -129,13 +137,34 @@ def call(action: str, /, **params: Any) -> dict | list:
         reports = catalog()
         ids = params["report_ids"]
         if action == "compare":
+            if not set(ids) <= studies().keys():
+                raise ValueError("Unknown study")
             return dict(
                 reports=[reproduce(i, params["level"], params["method"]) for i in ids],
                 checks=[
-                    compare(reports[i], reports[j], params["level"]) for i, j in combinations(ids, 2)
+                    compare(reports[i], reports[j], params["level"])
+                    if i in reports and j in reports
+                    else dict(
+                        left=i,
+                        right=j,
+                        blocked_by=[
+                            "Continuous endpoints require matched units, estimands, visits and independent cohorts. Source summaries only."
+                        ],
+                        tests=[],
+                        interpretation="Side by side only. No pooled analysis.",
+                    )
+                    for i, j in combinations(ids, 2)
                 ],
             )
         dims = params["dimensions"]
+        if ids == [PUBLIC_ID]:
+            from .public_data import annual_frontier
+
+            return annual_frontier(dims, params["directions"], params["tolerance"])
+        if set(dims) & {"publications", "records", "largest_share"} or PUBLIC_ID in ids:
+            raise ValueError("Separate publication coverage and benchmark objectives")
+        if set(ids) & clinical.keys():
+            raise ValueError("Clinical summaries cannot be ranked with rate reporting metrics")
         if set(dims) & {"latency_ms", "throughput", "peak_mb"}:
             if not set(dims) <= {"latency_ms", "throughput", "peak_mb"}:
                 raise ValueError("Separate software measurements from reporting dimensions")

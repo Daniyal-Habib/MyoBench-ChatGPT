@@ -2,7 +2,7 @@
 
 import json
 from pathlib import Path
-from myobench.schema import Gene, Report
+from myobench.schema import Gene, Report, ClinicalReport
 from myobench.contracts import ExperimentRequest, ImportRequest
 from myobench.api import app
 
@@ -17,6 +17,6 @@ def save(path: Path, value: dict) -> None:
 
 
 if __name__ == "__main__":
-    for model in (Gene, Report, ExperimentRequest, ImportRequest):
+    for model in (Gene, Report, ClinicalReport, ExperimentRequest, ImportRequest):
         save(root / "data/schemas" / (model.__name__ + ".json"), model.model_json_schema())
     save(root / "docs" / "openapi.json", app.openapi())

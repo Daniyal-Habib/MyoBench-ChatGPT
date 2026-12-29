@@ -419,6 +419,11 @@
         "additionalProperties": false,
         "description": "Recalculate one aggregate report using an explicit interval method.",
         "properties": {
+          "assume_normal": {
+            "default": false,
+            "title": "Assume Normal",
+            "type": "boolean"
+          },
           "level": {
             "default": 0.95,
             "maximum": 0.999,
@@ -624,7 +629,7 @@
   "info": {
     "description": "Offline retrospective measurements. Source excerpts and imported values are not treatment recommendations.",
     "title": "MyoBench local API",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -670,6 +675,7 @@
     },
     "/api/v1/benchmarks/pareto": {
       "post": {
+        "description": "Separate reporting or software objectives. For lnpdb-coverage alone use publications, records or largest_share to compare years.",
         "operationId": "pareto_api_v1_benchmarks_pareto_post",
         "requestBody": {
           "content": {
@@ -710,6 +716,7 @@
     },
     "/api/v1/benchmarks/reproduce": {
       "post": {
+        "description": "Check binomial rates or audit clinical summaries. Only use assume_normal for eligible cohort means. Reported levels are preserved.",
         "operationId": "reproduce_api_v1_benchmarks_reproduce_post",
         "requestBody": {
           "content": {

@@ -110,6 +110,7 @@ const pages = groups.flatMap((x) => [...x[1]]);
 function Overview() {
   const { genes, datasets, experiments, studies, go, settings } = useApp();
   const [selected, set] = useState("sgcb-r4");
+  const rates = studies.filter((s) => !s.kind);
   const result = useData<Benchmark>("benchmarks/reproduce", {
     report_id: selected,
     method: "wilson",
@@ -121,7 +122,7 @@ function Overview() {
   }));
   const summary = useData<{ reports: Benchmark[] }>(
     "benchmarks/compare",
-    { report_ids: studies.slice(0, 24).map((s) => s.id) },
+    { report_ids: rates.slice(0, 24).map((s) => s.id) },
     studies.length > 0,
   );
   const derived = summary.data?.reports ?? [];
@@ -129,12 +130,14 @@ function Overview() {
     (d) =>
       !studies.some((s) => s.id === d.id) &&
       !d.id.startsWith("length-") &&
-      d.id !== "protein-properties",
+      !["protein-properties", "lnpdb-coverage", "transcript-audit"].includes(
+        d.id,
+      ),
   );
   const cards = [
     ["Registered genes", genes.length, Dna, "Gene Explorer"],
     ["Datasets", datasets.length, Database, "Datasets"],
-    ["Indexed studies", studies.length, BookOpen, "Research Studies"],
+    ["Study extracts", studies.length, BookOpen, "Research Studies"],
     [
       "Completed analyses",
       experiments.filter((e) => e.status === "completed").length,
@@ -167,7 +170,7 @@ function Overview() {
               value={selected}
               onChange={(e) => set(e.target.value)}
             >
-              {studies.map((s) => (
+              {rates.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.title}
                 </option>
@@ -196,7 +199,7 @@ function Overview() {
           )}
         </Box>
         <Box
-          title="Studies by modality"
+          title="Extracts by modality"
           tools={
             <button
               className="icon"
@@ -240,6 +243,22 @@ function Overview() {
         }
       >
         <Studies studies={studies} derived={derived} />
+      </Box>
+      <Box title="Clinical outcomes and public data">
+        <div className="actions">
+          {studies
+            .filter((s) => s.kind === "clinical")
+            .map((s) => (
+              <button key={s.id} onClick={() => go("Benchmarks", s.id)}>
+                {s.title}
+                <ChevronRight />
+              </button>
+            ))}
+          <button onClick={() => go("Uncertainty", "lnpdb-coverage")}>
+            LNPDB coverage
+            <ChevronRight />
+          </button>
+        </div>
       </Box>
       <div className="split">
         <Box title="Recent experiments">
@@ -350,7 +369,14 @@ function Studies({
                 </td>
                 <td>{s.rows.length}</td>
                 <td>
-                  {derived.length ? (
+                  {derived.length && s.kind === "clinical" ? (
+                    <button
+                      className="link"
+                      onClick={() => go("Benchmarks", s.id)}
+                    >
+                      Clinical summaries
+                    </button>
+                  ) : derived.length ? (
                     <button
                       className="plain"
                       onClick={() =>
@@ -696,14 +722,14 @@ function Shell() {
               ) ? (
               <Explorer />
             ) : page === "Statistical Analysis" ? (
-              <Stats />
+              <Stats key={id} />
             ) : [
                 "Benchmarks",
                 "Comparisons",
                 "Pareto Analysis",
                 "Uncertainty",
               ].includes(page) ? (
-              <Benchmarks />
+              <Benchmarks key={page + id} />
             ) : ["Experiments", "Reports", "Exports"].includes(page) ? (
               <Jobs />
             ) : (

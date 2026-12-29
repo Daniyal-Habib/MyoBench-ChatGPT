@@ -4,7 +4,7 @@ All clients use the same synchronous Python boundary, `myobench.service.call(act
 
 ## Registry, studies and reproduction • lead
 - GET /health for readiness. GET /genes → genes → Gene[]. GET /genes/{symbol} → gene(symbol) → Gene. Base Gene fields symbol, subtype, protein, phenotype, function, reference, identifier plus flat reference fields and transcripts[]. /genes/{symbol}/references derives from the same record.
-- GET /studies → studies → Report[]. GET /studies/{id} → study(report_id) → Report. See schema.py and benchmarks/reports.json. Additional source_meta holds bibliographic metadata.
+- GET /studies → studies → (Report | ClinicalReport)[]. GET /studies/{id} → study(report_id) → Report | ClinicalReport. See schema.py and benchmarks/reports.json. Additional source_meta holds bibliographic metadata.
 - POST /benchmarks/reproduce → reproduce(ReproduceRequest fields) → {id,source:Report,rows,summary,method,level,unit,warnings:string[],model}. Rows include label,n,events,reported,reproduced,ci:[lower,upper]|null,delta,match,missing. Percent scale. Summary keys in evaluation.py. Example body {"report_id":"sgcb-r4","method":"wilson","level":0.95}.
 - POST /benchmarks/compare → compare(CompareRequest fields) → {reports:[reproductions],checks:[{left,right,blocked_by:string[],tests,interpretation}]}.
 - POST /benchmarks/pareto → pareto(ParetoRequest fields) → {cards:[{id,...summary}],frontier:string[],excluded:string[],dominated_by:{id:string[]}}.
@@ -32,3 +32,9 @@ Typer commands start, doctor, genes list/show, datasets list/import/inspect/vali
 * POST /experiments/batch accepts an array of up to 32 ExperimentRequest objects. Each record gets its own status, events and result.
 * POST /reports/compose accepts an ordered array experiment_ids (1–8 completed experiments), a name, format (pdf or html), and boolean flags charts, tables and software. It binds independent records into one file without pooling measurements.
 * See [OpenAPI](docs/openapi.json) and [the generated schemas](data/schemas/). Regenerate with `python scripts/contracts.py` in the installed environment.
+
+## Continuous summaries and publication coverage
+
+- The [clinical schema](data/schemas/ClinicalReport.json) uses kind=clinical and one row per endpoint, group and visit. For these studies /benchmarks/reproduce returns reported_ci, reported_width, calculated_ci, calculated_level, missing and warnings per row. Only the explicit assume_normal flag enables exploratory t estimates for eligible means. Method applies to binomial reports only. Cross-study tests and pooling are withheld for clinical summaries.
+- For /benchmarks/pareto send {"report_ids":["lnpdb-coverage"],"dimensions":["publications","largest_share"]}. Annual cards contain publications, records, largest_share and remaining_min/max. This path shares the experiment runner and is also available as the read-only MCP tool publication_coverage and the CLI command benchmarks coverage.
+- Versioned built-in tables include transcript-audit and lnpdb-coverage. Only the standalone scripts/verify_public.py tool can request the pinned source. No API action accepts an arbitrary network location.

@@ -567,7 +567,14 @@ export function Explorer() {
         tools={
           <button
             className="primary"
-            onClick={() => go("Statistical Analysis", d.id)}
+            onClick={() =>
+              go(
+                d.category === "Clinical summaries"
+                  ? "Benchmarks"
+                  : "Statistical Analysis",
+                d.id,
+              )
+            }
           >
             Analyze <ArrowRight />
           </button>
@@ -594,6 +601,16 @@ export function Explorer() {
             {d.license} · {d.row_count} rows
           </small>
         </div>
+        {d.id === "lnpdb-coverage" && (
+          <div className="actions">
+            <button onClick={() => go("Uncertainty", d.id)}>
+              Leave one paper out
+            </button>
+            <button onClick={() => go("Pareto Analysis", d.id)}>
+              Annual frontier
+            </button>
+          </div>
+        )}
         <Raw title="Provenance and mapping" data={d} />
       </Box>
       {quality ? (
@@ -973,7 +990,11 @@ export function Stats() {
       datasets[0];
   const [kind, set] = useState<Kind>("summary"),
     [method, choose] = useState("auto"),
-    [columns, select] = useState(d?.numeric_columns.slice(0, 1) ?? []),
+    [columns, select] = useState(
+      d?.id === "lnpdb-coverage"
+        ? ["records"]
+        : (d?.numeric_columns.slice(0, 1) ?? []),
+    ),
     [group, groupBy] = useState(""),
     [missing, policy] = useState("omit"),
     [level, confidence] = useState(settings.level),
@@ -1013,16 +1034,27 @@ export function Stats() {
           <div className="fields">
             <Pick
               d={d}
-              options={datasets}
+              options={datasets.filter(
+                (r) => r.category !== "Clinical summaries",
+              )}
               onChange={(v) => go("Statistical Analysis", v)}
             />
             <Select
               label="Analysis"
               options={[
                 ["summary", "Descriptive statistics"],
-                ["confidence", "Confidence intervals"],
+                ...(d.id === "lnpdb-coverage"
+                  ? []
+                  : [
+                      ["confidence", "Confidence intervals"] as [
+                        string,
+                        string,
+                      ],
+                    ]),
                 ["correlation", "Correlation"],
-                ["test", "Statistical test"],
+                ...(d.id === "lnpdb-coverage"
+                  ? []
+                  : [["test", "Statistical test"] as [string, string]]),
               ]}
               value={kind}
               onChange={(v) => {
@@ -1098,7 +1130,7 @@ export function Stats() {
               />
             )}
           </div>
-          {!aggregate && (
+          {!aggregate && d.id !== "lnpdb-coverage" && (
             <label className="check">
               <input
                 type="checkbox"
@@ -1225,6 +1257,7 @@ export function Audit() {
     params = { dataset_id: d?.id, unit: unit || null };
   const q = useData<AuditResult>("measurements/audit", params, !!d),
     r = q.data;
+  const overview = useData<Rows>("datasets/transcript-audit/rows");
   if (!d)
     return (
       <Empty>
@@ -1235,6 +1268,58 @@ export function Audit() {
   let cursor = 0;
   return (
     <>
+      <details>
+        <summary>Compare published transcript lengths</summary>
+        <Box
+          title="Primary transcript audit"
+          tools={
+            <a
+              className="btn"
+              href={base + "datasets/transcript-audit/export?format=csv"}
+            >
+              CSV
+            </a>
+          }
+        >
+          <p>
+            Inclusive exon spans checked against Ensembl annotations. Select any
+            entry to inspect its source measurements. These lengths include
+            untranslated regions.
+          </p>
+          {overview.data ? (
+            <Table
+              rows={overview.data.rows.map(
+                ({
+                  gene,
+                  transcript,
+                  exons,
+                  reported_nt,
+                  calculated_nt,
+                  difference_nt,
+                }) => ({
+                  gene,
+                  transcript,
+                  exons,
+                  reported_nt,
+                  calculated_nt,
+                  difference_nt,
+                }),
+              )}
+              inspect={(row) => {
+                set("");
+                go(
+                  "Measurement Auditor",
+                  "length-" + String(row.gene).toLowerCase(),
+                );
+              }}
+            />
+          ) : overview.error ? (
+            <ErrorBox error={overview.error} />
+          ) : (
+            <Waiting />
+          )}
+        </Box>
+      </details>
       <Box title="Published measurements" tools={<Source href={d.source} />}>
         <div className="fields">
           <Pick

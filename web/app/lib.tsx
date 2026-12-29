@@ -64,6 +64,7 @@ export interface Dataset {
   created: string;
 }
 export interface Study {
+  kind?: "clinical";
   id: string;
   title: string;
   source: string;
@@ -96,6 +97,7 @@ export interface Endpoint {
   missing: string[];
 }
 export interface Benchmark {
+  kind?: "rates";
   id: string;
   source: Study;
   method: string;

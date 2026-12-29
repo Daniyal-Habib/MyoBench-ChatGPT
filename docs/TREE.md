@@ -1,6 +1,6 @@
 # Repository inventory
 
-The source release contains 90 files. Local databases, uploaded tables, virtual environments, dependency caches and compiled assets stay outside the archive. See the [architecture](../ARCHITECTURE.md) for responsibilities and data flow.
+The source release contains 100 files. Local databases, uploaded tables, virtual environments, dependency caches and compiled assets stay outside the archive. See the [architecture](../ARCHITECTURE.md) for responsibilities and data flow.
 
 ```text
 MyoBench/
@@ -9,6 +9,8 @@ MyoBench/
 │       └── ci.yml
 ├── benchmarks/
 │   ├── genes.json
+│   ├── LNPDB-LICENSE
+│   ├── lnpdb-publications.json
 │   ├── measurements.json
 │   ├── reports.json
 │   ├── SHA256SUMS
@@ -19,14 +21,17 @@ MyoBench/
 │   │   ├── sgcb-measurements.csv
 │   │   └── sgcb-measurements.json
 │   └── schemas/
+│       ├── ClinicalReport.json
 │       ├── ExperimentRequest.json
 │       ├── Gene.json
 │       ├── ImportRequest.json
 │       └── Report.json
 ├── docs/
 │   ├── audit.png
+│   ├── clinical.png
 │   ├── openapi.json
 │   ├── overview.png
+│   ├── public.png
 │   └── TREE.md
 ├── migrations/
 │   ├── versions/
@@ -38,6 +43,7 @@ MyoBench/
 │   ├── api.py
 │   ├── catalog.py
 │   ├── cli.py
+│   ├── clinical.py
 │   ├── contracts.py
 │   ├── datasets.py
 │   ├── evaluation.py
@@ -46,6 +52,7 @@ MyoBench/
 │   ├── maintenance.py
 │   ├── mcp_server.py
 │   ├── performance.py
+│   ├── public_data.py
 │   ├── schema.py
 │   ├── service.py
 │   ├── statistics.py
@@ -60,12 +67,14 @@ MyoBench/
 │   ├── profile.py
 │   ├── setup.sh
 │   ├── stop.sh
-│   └── test.sh
+│   ├── test.sh
+│   └── verify_public.py
 ├── tests/
 │   ├── e2e/
 │   │   └── workbench.cjs
 │   ├── test_analysis.py
 │   ├── test_catalog.py
+│   ├── test_clinical_public.py
 │   ├── test_contracts.py
 │   ├── test_datasets.py
 │   ├── test_evaluation.py
@@ -82,6 +91,7 @@ MyoBench/
 │   │   ├── icon.svg
 │   │   ├── layout.tsx
 │   │   ├── lib.tsx
+│   │   ├── outcomes.tsx
 │   │   ├── page.tsx
 │   │   ├── research.tsx
 │   │   └── workspace.tsx

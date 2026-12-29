@@ -22,7 +22,7 @@ See [architecture](ARCHITECTURE.md) and [contracts](CONTRACTS.md). Calculations 
 1. Open the original versioned source and check reuse terms. Retain minimal facts, stable identifiers, URL, locator, date, original units, study population, design, endpoint definition, denominator, method, uncertainty, license and limitations. Add a source entry in [the ledger](benchmarks/sources.md).
 2. Extend the JSON snapshots in `benchmarks/` against [the schemas](myobench/schema.py). A gene needs its own record and supporting references. Preserve transcript accession versions. Include `length-<lowercase symbol>` in measurements only when every component and the reported total can be independently traced. Preserve unavailable values as null.
 3. For a study use a new immutable ID and explicit version. Account for overlap, missing outcomes, the unit of observation and original rounding. Keep alternate extractions of the same source clearly identified. Never infer missing denominators.
-4. Have an independent reviewer check the transformation, rights, citations and counts before replacing digests. From the repository root run `(cd benchmarks && shasum -a 256 *.json > SHA256SUMS)`. Update tests including any snapshot-size assertions. Integrity hashes do not replace review.
+4. Have an independent reviewer check the transformation, rights, citations and counts before replacing digests. From the repository root run `(cd benchmarks && shasum -a 256 genes.json measurements.json reports.json lnpdb-publications.json LNPDB-LICENSE > SHA256SUMS)`. Update tests including any snapshot-size assertions. Integrity hashes do not replace review.
 
 ## Adding methods and formats
 

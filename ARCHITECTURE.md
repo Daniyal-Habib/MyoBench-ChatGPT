@@ -84,3 +84,7 @@ Python 3.11–3.13, uv lock and npm lock. The machine-readable [Python manifest]
 ## Acceptance strategy
 
 Test formulas against hand references and independent libraries, including zero denominators, sparse samples, constant columns and failed assumptions. Check typed requests, duplicate versions, file handling, immutable hashes, repeatability, background transitions and restart persistence. Exercise HTTP, Typer and MCP on the same records. Verify rendered exports and browser interactions in both themes. Record elapsed time and hardware for software benchmarks separately from research. Document unavailable evidence and untested platforms.
+
+## Additional evidence types in 0.2.0
+
+The catalog validates a union of count reports and clinical summaries and separates them before any calculation. The clinical module preserves reported means, SDs and adjusted intervals. Experiment snapshots retain the source record hash, estimator settings and audited output. Generic statistics reject mixed clinical tables. The public data module validates the separate LNPDB citation projection, then computes annual reporting coverage from immutable counts. All views and exporters use these service results. The optional standalone citation verifier has no server endpoint.

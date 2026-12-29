@@ -1,5 +1,14 @@
 # MyoBench implementation checklist
 
+## Release 0.2.0
+
+- [x] Add distinct clinical summary contracts, provenance, exports and visual inspection for SGCB, FKRP and DMD.
+- [x] Preserve printed intervals and gate exploratory mean calculations. Prevent pooling and clinical outcome ranking.
+- [x] Recompute citation counts from the pinned upstream release and verify the bibliographic snapshot.
+- [x] Add annual sensitivity and Pareto views with explicit inclusion counts.
+- [x] Audit transcript annotations without inferring viral packaging or promoter feasibility.
+- [x] Run numerical, integration, CPU/MPS, browser and offline checks. Update documentation and package the release.
+
 ## Release 0.1.0
 
 - [x] Apply the revised requirement for development agents only. The application needs no AI runtime.

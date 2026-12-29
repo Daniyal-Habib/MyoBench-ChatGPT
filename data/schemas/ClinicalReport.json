@@ -1,0 +1,279 @@
+{
+  "$defs": {
+    "ClinicalRow": {
+      "additionalProperties": false,
+      "description": "A published continuous summary, never a binomial outcome.",
+      "properties": {
+        "category": {
+          "enum": [
+            "Function",
+            "Biomarker"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "estimate": {
+          "title": "Estimate",
+          "type": "number"
+        },
+        "group": {
+          "maxLength": 350,
+          "minLength": 1,
+          "title": "Group",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 350,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1,
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "locator": {
+          "maxLength": 350,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "lower": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower"
+        },
+        "measure": {
+          "maxLength": 350,
+          "minLength": 1,
+          "title": "Measure",
+          "type": "string"
+        },
+        "n": {
+          "anyOf": [
+            {
+              "maximum": 100000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "N"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "statistic": {
+          "enum": [
+            "mean",
+            "LSMD"
+          ],
+          "title": "Statistic",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "% normal",
+            "% change",
+            "%",
+            "points",
+            "s",
+            "m/s",
+            "U/L"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper"
+        },
+        "visit": {
+          "maxLength": 350,
+          "minLength": 1,
+          "title": "Visit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "category",
+        "group",
+        "visit",
+        "measure",
+        "statistic",
+        "unit",
+        "n",
+        "estimate",
+        "locator"
+      ],
+      "title": "ClinicalRow",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Curated aggregate evidence with endpoint-specific units and denominators.",
+  "properties": {
+    "assumptions": {
+      "items": {
+        "maxLength": 350,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "cohort": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Cohort",
+      "type": "string"
+    },
+    "gene": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Gene",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "const": "clinical",
+      "title": "Kind",
+      "type": "string"
+    },
+    "license": {
+      "enum": [
+        "CC-BY-4.0",
+        "CC-BY-NC-ND-4.0",
+        "Facts-only"
+      ],
+      "title": "License",
+      "type": "string"
+    },
+    "locator": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Locator",
+      "type": "string"
+    },
+    "method": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Method",
+      "type": "string"
+    },
+    "modality": {
+      "enum": [
+        "AAV",
+        "Other",
+        "RNA",
+        "AOC",
+        "LNP",
+        "Gene replacement",
+        "Exon skipping"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "rows": {
+      "items": {
+        "$ref": "#/$defs/ClinicalRow"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Rows",
+      "type": "array"
+    },
+    "source": {
+      "pattern": "^https://(pubmed\\.ncbi\\.nlm\\.nih\\.gov/\\d+/|pmc\\.ncbi\\.nlm\\.nih\\.gov/articles/PMC\\d+/)$",
+      "title": "Source",
+      "type": "string"
+    },
+    "source_meta": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Source Meta",
+      "type": "object"
+    },
+    "time": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Time",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "version": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "version",
+    "title",
+    "gene",
+    "modality",
+    "source_meta",
+    "source",
+    "locator",
+    "license",
+    "cohort",
+    "time",
+    "method",
+    "assumptions",
+    "rows"
+  ],
+  "title": "ClinicalReport",
+  "type": "object"
+}

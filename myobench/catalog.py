@@ -9,7 +9,7 @@ from typing import Any
 
 from pydantic import TypeAdapter
 
-from .schema import Gene, Report, Row
+from .schema import Gene, Report, Row, ClinicalReport
 
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "benchmarks"
@@ -40,10 +40,50 @@ def verified(name: str) -> bytes:
 
 
 genes = {x.symbol: x for x in TypeAdapter(list[Gene]).validate_json(verified("genes.json"))}
-builtins = {x.id: x for x in TypeAdapter(list[Report]).validate_json(verified("reports.json"))}
+_extracts = TypeAdapter(list[Report | ClinicalReport]).validate_json(verified("reports.json"))
+builtins = {x.id: x for x in _extracts if isinstance(x, Report)}
+clinical = {x.id: x for x in _extracts if isinstance(x, ClinicalReport)}
+PUBLIC_ID = "lnpdb-coverage"
+AUDIT_ID = "transcript-audit"
+if len({r.id for r in _extracts}) != len(_extracts):
+    raise ValueError("Repeated report identifier")
 measurements: dict[str, list[dict]] = json.loads(verified("measurements.json"))
-if any(r.gene not in genes for r in builtins.values()):
+if any(r.gene not in genes for r in _extracts):
     raise ValueError("Registry mismatch")
+
+
+def annotation_check(dataset_id: str) -> dict[str, Any]:
+    """Cross-check only fixed Ensembl annotations against their annotated transcript."""
+    records = measurements[dataset_id]
+    gene = genes[dataset_id.removeprefix("length-").upper()]
+    transcript = gene.transcripts[0]
+    spans = sorted((r["start"], r["end"]) for r in records)
+    if (
+        not records
+        or any(a <= 0 or a > b for a, b in spans)
+        or any(a[1] >= b[0] for a, b in zip(spans, spans[1:]))
+        or len({r["label"] for r in records}) != len(records)
+        or any(
+            r["transcript"] != transcript.accession
+            or r["reported_total"] != transcript.length_nt
+            or r["value"] != r["end"] - r["start"] + 1
+            or r["unit"] != "nt"
+            or r["total_unit"] != "nt"
+            for r in records
+        )
+    ):
+        raise ValueError("Inconsistent or overlapping exon annotations for " + gene.symbol)
+    total = sum(b - a + 1 for a, b in spans)
+    return dict(
+        gene=gene.symbol,
+        transcript=transcript.accession,
+        exons=len(spans),
+        reported_nt=transcript.length_nt,
+        calculated_nt=total,
+        difference_nt=total - transcript.length_nt,
+        source=records[0]["source"],
+        dataset=dataset_id,
+    )
 
 
 def catalog() -> dict[str, Report]:
@@ -51,18 +91,29 @@ def catalog() -> dict[str, Report]:
     for f in (home() / "imports").glob("*.json"):
         record = json.loads(f.read_text())
         r = Report.model_validate(record["report"])
-        if r.gene not in genes or r.id in out or digest(r.model_dump()) != record["review"]["sha256"]:
+        if (
+            r.gene not in genes
+            or r.id in out
+            or r.id in clinical
+            or r.id in {PUBLIC_ID, AUDIT_ID}
+            or digest(r.model_dump()) != record["review"]["sha256"]
+        ):
             raise ValueError("Invalid catalog entry")
         out[r.id] = r
     return out
 
 
-def review(r: Report) -> dict:
-    if r.id in builtins:
+def studies() -> dict[str, Report | ClinicalReport]:
+    """Expose both schemas while keeping event-only code paths strictly typed."""
+    return {**catalog(), **clinical}
+
+
+def review(r: Report | ClinicalReport) -> dict:
+    if r.id in builtins or r.id in clinical:
         return {
             "type": "Curated extract",
             "ledger": "benchmarks/sources.md",
-            "sha256": digest(builtins[r.id].model_dump()),
+            "sha256": digest((clinical[r.id] if r.id in clinical else builtins[r.id]).model_dump()),
         }
     f = home() / "imports" / (r.id + ".json")
     return json.loads(f.read_text())["review"] if f.exists() else {}
@@ -152,7 +203,13 @@ def register(path: Path, source: str, license: str, reviewer: str, attest: bool)
     r = read(path)
     if not attest or not reviewer.strip() or r.source != source or r.license != license:
         raise ValueError("Independent source and rights review required")
-    if r.gene not in genes or r.id in catalog() or r.id in measurements or r.id == "protein-properties":
+    if (
+        r.gene not in genes
+        or r.id in studies()
+        or r.id in {PUBLIC_ID, AUDIT_ID}
+        or r.id in measurements
+        or r.id == "protein-properties"
+    ):
         raise ValueError("Unknown gene or duplicate ID")
     if any(
         x.source == r.source and x.locator == r.locator and x.version == r.version
