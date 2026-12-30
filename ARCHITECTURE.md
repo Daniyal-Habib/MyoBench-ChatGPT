@@ -13,6 +13,7 @@ The release separates platform support, evidence and import validation, the web 
 - [The launcher](scripts/run.py) owns setup, static compilation, readiness checks, and shutdown. The Unix and PowerShell wrappers locate a bootstrap interpreter. A process lock serializes migrations across CLI, web and MCP with flock on Unix and byte-range locking on Windows.
 - [Docker Compose](docker-compose.yml) publishes the container only on host loopback. The final image runs as an unprivileged user. SQLite, previews, and immutable blobs live under the mounted `/data` volume.
 - The web [page](web/app/page.tsx) composes typed [components](web/app/components). Shared state, queries and controls live in [lib](web/app/lib.tsx). Role suggestions live in [datasetMapping](web/app/datasetMapping.ts). The server validates explicit roles using the final names after renaming.
+- [Global CSS](web/app/globals.css) imports [14 ordered stylesheets](web/app/styles). Theme variables load first and responsive rules last. The [demo CSV](examples/grid-counts.csv) enters through the same preview and validation steps as a local file. The [paired audit](myobench/model_audit.py) shares experiment persistence and export with other statistics.
 - [Device detection](myobench/performance.py) runs in a cached subprocess for the optional digits profiler. General statistics and published calculations run on CPU independently of the probe. Device measurements belong to separate software records.
 
 ## System and computational flow

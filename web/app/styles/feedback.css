@@ -1,0 +1,41 @@
+/* 13 · Feedback, loading states and footer */
+.warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  line-height: 1.75;
+  border-radius: 8px;
+  color: var(--orange);
+  background: var(--warn);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.warn svg {
+  margin-top: 2px;
+}
+.empty,
+.waiting,
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  gap: 8px;
+  padding: 26px 8px;
+}
+.foot {
+  font-size: 11px;
+  padding: 8px;
+}
+.foot svg {
+  width: 14px;
+}
+.spin {
+  animation: turn 0.9s linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

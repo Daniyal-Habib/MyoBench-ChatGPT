@@ -289,6 +289,15 @@ def _sections(exp: dict) -> Iterator[Section]:
                 )
     if not reports:
         yield "Results", columns, _fields(result)
+        if exp["kind"] == "model_audit" and result["leave_one_out_aafe"]:
+            yield (
+                "Sensitivity",
+                ["AAFE after omitting one pair", "Value"],
+                [
+                    [name, value]
+                    for name, value in zip(("Minimum", "Maximum"), result["leave_one_out_aafe"])
+                ],
+            )
         for key in ("intervals", "pairs", "components", "cards"):
             if result.get(key):
                 records = result[key]

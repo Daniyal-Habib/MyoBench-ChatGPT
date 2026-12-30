@@ -6,6 +6,9 @@
 myobench/*
 !myobench/*.py
 !benchmarks/
+!examples/
+examples/*
+!examples/grid-counts.csv
 benchmarks/*
 !benchmarks/*.json
 !benchmarks/SHA256SUMS

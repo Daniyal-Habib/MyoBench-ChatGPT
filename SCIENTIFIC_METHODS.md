@@ -122,3 +122,24 @@ One record in the analytical snapshot is one source PMID with count cᵢ. For ye
 Roles bind to final column names. Missing cells remain absent. Each column's missing percentage is 100 times its null count divided by the number of rows. Overall completeness is one minus the missing fraction of all cells. Structural gaps such as an inapplicable confidence limit still count as empty cells. These are availability diagnostics and do not measure study quality. Duplicate counts report rows beyond the first occurrence of each distinct row. Flagged row lists use one-based data rows, exclude headers and stop at 50 examples per diagnostic. Totals cover all rows.
 
 A mapped denominator, confidence bound or year triggers a conservative aggregate or repeated-visit policy. Descriptive summaries refer to rows. Standard errors across rows, inferential correlation, hypothesis tests and pooled confidence estimates are withheld. Wilson intervals for explicit event counts and denominators are calculated separately for each complete pair. A reported interval cannot establish a sampling distribution, reconstruct participants or supply a missing denominator. Verify the endpoint definition, units and independence at the source. Import metadata is an analyst declaration.
+
+## Phenotype case counts
+
+The [collagen VI extracts](https://pmc.ncbi.nlm.nih.gov/articles/PMC4520221/) preserve selected mutually exclusive counts and the shared total printed in Table 6 for each gene. Each count is an integer between zero and the series total. Their sum may be smaller than the total. Source selection, family structure and incomplete category coverage preclude treating these rows as a random population sample. No incidence, prevalence, binomial limits or t intervals are computed.
+
+## Agreement of fixed aggregate pairs
+
+The [agreement function](myobench/model_audit.py) reads at most 10,000 already aligned positive pairs from one imported evaluation series. The analyst checks the citation, pairing, endpoint, comparable scale, cohort and reuse terms. The software checks numeric types, explicit equal units, common study and cohort labels where identifiable, and complete values in [10⁻¹⁰⁰, 10¹⁰⁰] for numerical stability. It rejects unsuitable pairs. Duplicate rows remain visible and trigger a warning.
+
+For observation oᵢ and existing prediction pᵢ, let eᵢ = pᵢ − oᵢ and rᵢ = pᵢ/oᵢ. Each row receives the same weight regardless of its sample size.
+
+|Quantity|Calculation|Interpretation|
+|---|---|---|
+|MAE|mean of absolute eᵢ|Error in the original unit|
+|RMSE|√mean(eᵢ²)|Larger errors contribute more|
+|Average fold error (AFE)|exp(mean(ln rᵢ))|Geometric bias, with one indicating no net bias|
+|Absolute average fold error (AAFE)|exp(mean(abs(ln rᵢ)))|Multiplicative discrepancy, at least one|
+|Within twofold|Count with 0.5 ≤ rᵢ ≤ 2|Descriptive count alongside the number of pairs|
+|Leave-one-out range|Minimum and maximum AAFE after omitting each single row|Sensitivity for at least three pairs|
+
+The fold-error definitions follow [published PBPK evaluation equations 2 and 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC8816611/). The extreme leave-one-out values follow from dropping the largest and smallest absolute log errors. The range measures influence, with no sampling coverage claim. Shared participants, previous fitting and time dependence are often unknown. The twofold band has no clinical pass threshold here. No model fitting, interpolation, extrapolation or forecast is performed. The [software example](examples/README.md) uses exact geometry and supports descriptive analysis only.

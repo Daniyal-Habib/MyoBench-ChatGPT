@@ -1,0 +1,44 @@
+/* 09 · Status badges and progress indicators */
+.badge {
+  font:
+    550 11.5px/1.3 "Inter Variable",
+    sans-serif;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  color: var(--accent);
+  background: var(--soft);
+}
+.good,
+.LNP,
+.completed {
+  color: var(--green);
+  background: var(--mint);
+}
+.AOC,
+.failed {
+  color: var(--orange);
+  background: var(--warn);
+}
+meter {
+  width: 72px;
+  height: 6px;
+  background: var(--line);
+  border: none;
+  border-radius: 9px;
+  margin-right: 9px;
+  vertical-align: middle;
+}
+meter::-webkit-meter-bar {
+  background: var(--line);
+  border: none;
+}
+meter::-webkit-meter-optimum-value {
+  background: #29a689;
+  border-radius: 9px;
+}
+.stack meter {
+  flex: 1;
+  min-width: 60px;
+}

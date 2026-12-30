@@ -1,4 +1,5 @@
 "use client";
+import { ModelAudit } from "./ModelAudit";
 import { DatasetPicker } from "./DatasetPicker";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
@@ -19,6 +20,7 @@ import {
   Waiting,
   request,
   useApp,
+  useData,
 } from "../lib";
 import { Correlations } from "../diagnostics";
 import { Distribution, type Results } from "./Distribution";
@@ -49,12 +51,15 @@ export function StatisticalAnalysis() {
       datasets.find((x) => x.id === id) ||
       datasets.find((x) => x.id === "protein-properties") ||
       datasets[0];
+  const [audit, showAudit] = useState(false);
   const [kind, set] = useState<Kind>("summary"),
     [method, choose] = useState("auto"),
     [columns, select] = useState(
       d?.id === "lnpdb-coverage"
         ? ["records"]
-        : (d?.numeric_columns.slice(0, 1) ?? []),
+        : d?.roles?.metric && d.numeric_columns.includes(d.roles.metric)
+          ? [d.roles.metric]
+          : (d?.numeric_columns.slice(0, 1) ?? []),
     ),
     [group, groupBy] = useState(""),
     [missing, policy] = useState("omit"),
@@ -79,12 +84,45 @@ export function StatisticalAnalysis() {
   const run = useMutation({
     mutationFn: (p: typeof params) => request<Results>("statistics/" + kind, p),
   });
+  const demo = d?.category === "Software demo";
+  const auto = useData<Results>(
+    "statistics/summary",
+    params,
+    demo && !audit && kind === "summary" && columns.length > 0,
+  );
   if (!d) return <Empty>Import data to begin.</Empty>;
+  const descriptiveOnly = demo || d.id === "lnpdb-coverage";
+  const canAudit = demo || d.category === "Model evaluation";
+  if (audit && canAudit)
+    return <ModelAudit d={d} onBack={() => showAudit(false)} />;
   const result =
-    JSON.stringify(run.variables) === JSON.stringify(params) ? run.data : null;
+    JSON.stringify(run.variables) === JSON.stringify(params)
+      ? run.data
+      : demo && kind === "summary"
+        ? auto.data
+        : null;
   return (
     <>
       <Box title="Configure analysis" tools={<Source href={d.source} />}>
+        {canAudit && (
+          <section className="sample-panel">
+            <div>
+              <strong>
+                {demo
+                  ? "Software demo · Grid counts"
+                  : "Retrospective model evaluation"}
+              </strong>
+              <p>
+                {demo
+                  ? "Geometry only. The charts below use the imported CSV."
+                  : "Check fixed observed and predicted pairs for one published endpoint."}
+              </p>
+            </div>
+            <button onClick={() => showAudit(true)}>
+              Compare observed and predicted
+            </button>
+          </section>
+        )}
         <form
           className="stack"
           onSubmit={(e) => {
@@ -104,7 +142,7 @@ export function StatisticalAnalysis() {
               label="Analysis"
               options={[
                 ["summary", "Descriptive statistics"],
-                ...(d.id === "lnpdb-coverage"
+                ...(descriptiveOnly
                   ? []
                   : [
                       ["confidence", "Confidence intervals"] as [
@@ -113,7 +151,7 @@ export function StatisticalAnalysis() {
                       ],
                     ]),
                 ["correlation", "Correlation"],
-                ...(d.id === "lnpdb-coverage"
+                ...(descriptiveOnly
                   ? []
                   : [["test", "Statistical test"] as [string, string]]),
               ]}
@@ -191,7 +229,7 @@ export function StatisticalAnalysis() {
               />
             )}
           </div>
-          {!aggregate && d.id !== "lnpdb-coverage" && (
+          {!aggregate && !descriptiveOnly && (
             <label className="check">
               <input
                 type="checkbox"
@@ -218,7 +256,8 @@ export function StatisticalAnalysis() {
         </form>
         <ErrorBox error={run.error} />
       </Box>
-      {run.isPending && <Waiting />}
+      <ErrorBox error={auto.error} />
+      {(run.isPending || auto.isLoading) && <Waiting />}
       {result && (
         <>
           <Box

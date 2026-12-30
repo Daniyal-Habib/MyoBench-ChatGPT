@@ -61,6 +61,18 @@ class StatsRequest(Strict):
     independent: bool = False
 
 
+class ModelAuditRequest(Strict):
+    """Existing published pairs on one scale. One table, evaluation series and endpoint."""
+
+    dataset_id: ID
+    observed: Text
+    predicted: Text
+    unit: Text
+    endpoint: Text
+    locator: Text
+    confirmed: bool = False
+
+
 class AuditRequest(Strict):
     """Audit published component rows against one recorded total."""
 
@@ -133,7 +145,15 @@ class ExperimentRequest(Strict):
 
     name: Text
     kind: Literal[
-        "summary", "confidence", "correlation", "test", "audit", "reproduce", "compare", "pareto"
+        "summary",
+        "confidence",
+        "correlation",
+        "test",
+        "audit",
+        "model_audit",
+        "reproduce",
+        "compare",
+        "pareto",
     ]
     params: dict[str, JsonValue]
     description: str = Field(default="", max_length=2000)
@@ -176,6 +196,7 @@ ACTIONS: dict[str, type[Strict]] = {
     "correlation": StatsRequest,
     "test": StatsRequest,
     "audit": AuditRequest,
+    "model_audit": ModelAuditRequest,
     "reproduce": ReproduceRequest,
     "compare": CompareRequest,
     "pareto": ParetoRequest,

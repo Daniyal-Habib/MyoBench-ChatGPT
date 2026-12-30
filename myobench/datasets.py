@@ -19,6 +19,7 @@ from tempfile import NamedTemporaryFile
 import numpy as np
 import polars as pl
 from . import catalog
+from .sample import is_sample
 from .contracts import ColumnRole, ImportRequest
 
 MAX_BYTES = 16_000_000
@@ -432,6 +433,16 @@ def _persist(request: ImportRequest) -> Record:
             verification="Source and rights supplied by importer, unverified",
         )
     )
+    if is_sample(raw):
+        meta.update(
+            category="Software demo",
+            classification="Non-biological software demonstration",
+            verification="Matched the bundled grid-count CSV",
+            source="MyoBench examples/grid-counts.csv",
+            license="MIT",
+        )
+    elif request.category == "Software demo":
+        raise ValueError("Software demo is reserved for the bundled grid-count CSV")
     folder = _folder("blobs")
     with NamedTemporaryFile(dir=folder, delete=False) as handle:
         df.write_parquet(handle, compression="zstd")
@@ -496,7 +507,7 @@ def _reference(key: str) -> tuple[Record, pl.DataFrame]:
         classification = "Published aggregate summaries"
         created = trial.source_meta["retrieved"]
         units = {
-            "n": "participants",
+            "n": "cases" if trial.rows[0].statistic == "count" else "participants",
             "level": "fraction",
             "estimate": "per row",
             "sd": "per row",

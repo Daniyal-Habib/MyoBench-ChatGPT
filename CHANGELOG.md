@@ -2,7 +2,9 @@
 
 ## 0.3.0
 
-- Added six natural history extracts covering eight published summaries for CAPN3, DYSF, SGCG and ANO5. The [source ledger](benchmarks/sources.md) and [verification script](scripts/verify_clinical.py) identify four PMC articles. Missing endpoint counts and SDs remain unavailable.
+- Added 11 clinical and natural-history extracts with 19 summaries for CAPN3, DYSF, SGCG, ANO5, SGCA, SGCD and COL6A1/2/3. The [source ledger](benchmarks/sources.md) and [verification script](scripts/verify_clinical.py) cover six PMC articles. Endpoint denominators and SDs stay missing when unspecified. Selected phenotype counts retain one shared total per series.
+- Added a downloadable geometry CSV, prefilled import mapping and automatic distribution charts. Divided the global stylesheet into 14 ordered sections.
+- Added a retrospective agreement check for already published model output, with paired residuals, fold errors, leave-one-out sensitivity and exportable experiments.
 - Added editable column roles and import presets, validation with row numbers, missing percentages by column, and CSV and JSON quality downloads. Mapped summaries and repeated visits have limits on inference.
 - Added automatic device selection for the optional software profiler. It prefers CUDA, then MPS, then CPU. Settings shows the detected device and any fallback reason. Scientific calculations remain on CPU.
 - Split the web workspaces into smaller components. Added mobile coverage for import correction, downloads, compute status and platform-specific backup instructions.

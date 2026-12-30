@@ -1,0 +1,93 @@
+/* 06 · Overview metrics and content panels */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.metrics button,
+.box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px #1d254006;
+  min-width: 0;
+}
+.metrics button {
+  padding: 19px 17px;
+  justify-content: flex-start;
+  gap: 13px;
+  text-align: left;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 490;
+  overflow: hidden;
+}
+.metrics button > span:nth-child(2) {
+  white-space: normal;
+}
+.metrics button > svg.lucide {
+  margin-left: auto;
+  opacity: 0.55;
+  width: 14px;
+}
+.metrics b {
+  font-size: 25px;
+  line-height: 1.1;
+  font-weight: 640;
+  display: block;
+  margin-top: 6px;
+  color: var(--fg);
+  letter-spacing: -0.05em;
+}
+.tile {
+  height: 38px;
+  width: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.tile svg.lucide {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.9;
+}
+.t1 {
+  background: var(--mint);
+  color: var(--green);
+}
+.t2 {
+  background: color-mix(in srgb, #4288ee 11%, var(--panel));
+  color: #4489de;
+}
+.t3 {
+  background: var(--warn);
+  color: var(--orange);
+}
+.box {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.box header {
+  min-height: 26px;
+}
+.box header select {
+  font-size: 12px;
+  padding: 6px 10px;
+  min-height: 30px;
+  max-width: min(55%, 225px);
+}
+.overview .box {
+  gap: 12px;
+}
+.overview .box figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  flex: 1;
+}

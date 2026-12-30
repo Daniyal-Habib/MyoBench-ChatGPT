@@ -1,6 +1,6 @@
 # Repository inventory
 
-The source release contains 136 files. Local databases, uploaded tables, virtual environments, dependency caches and compiled assets stay outside the archive. See the [architecture](../ARCHITECTURE.md) for responsibilities and data flow.
+The source release contains 158 files. Local databases, uploaded tables, virtual environments, dependency caches and compiled assets stay outside the archive. See the [architecture](../ARCHITECTURE.md) for responsibilities and data flow.
 
 ```text
 MyoBench/
@@ -25,6 +25,7 @@ MyoBench/
 │       ├── ExperimentRequest.json
 │       ├── Gene.json
 │       ├── ImportRequest.json
+│       ├── ModelAuditRequest.json
 │       └── Report.json
 ├── docs/
 │   ├── audit.png
@@ -34,6 +35,9 @@ MyoBench/
 │   ├── overview.png
 │   ├── public.png
 │   └── TREE.md
+├── examples/
+│   ├── grid-counts.csv
+│   └── README.md
 ├── migrations/
 │   ├── versions/
 │   │   └── v1.py
@@ -52,8 +56,10 @@ MyoBench/
 │   ├── jobs.py
 │   ├── maintenance.py
 │   ├── mcp_server.py
+│   ├── model_audit.py
 │   ├── performance.py
 │   ├── public_data.py
+│   ├── sample.py
 │   ├── schema.py
 │   ├── service.py
 │   ├── statistics.py
@@ -77,7 +83,9 @@ MyoBench/
 │   ├── e2e/
 │   │   └── workbench.cjs
 │   ├── fixtures/
+│   │   ├── v0.2.0-intervals.json
 │   │   └── v0.2.0.json
+│   ├── test_agreement.py
 │   ├── test_analysis.py
 │   ├── test_catalog.py
 │   ├── test_clinical_public.py
@@ -109,6 +117,7 @@ MyoBench/
 │   │   │   ├── ExperimentHistory.tsx
 │   │   │   ├── GeneExplorer.tsx
 │   │   │   ├── MeasurementAuditor.tsx
+│   │   │   ├── ModelAudit.tsx
 │   │   │   ├── MolecularProperties.tsx
 │   │   │   ├── Overview.tsx
 │   │   │   ├── ParetoView.tsx
@@ -120,6 +129,21 @@ MyoBench/
 │   │   │   ├── StudySelection.tsx
 │   │   │   ├── StudyTable.tsx
 │   │   │   └── WorkspaceSettings.tsx
+│   │   ├── styles/
+│   │   │   ├── base.css
+│   │   │   ├── charts.css
+│   │   │   ├── controls.css
+│   │   │   ├── dialogs.css
+│   │   │   ├── feedback.css
+│   │   │   ├── forms.css
+│   │   │   ├── importer.css
+│   │   │   ├── layout.css
+│   │   │   ├── navigation.css
+│   │   │   ├── overview.css
+│   │   │   ├── responsive.css
+│   │   │   ├── status.css
+│   │   │   ├── tables.css
+│   │   │   └── theme.css
 │   │   ├── charts.tsx
 │   │   ├── datasetMapping.ts
 │   │   ├── diagnostics.tsx

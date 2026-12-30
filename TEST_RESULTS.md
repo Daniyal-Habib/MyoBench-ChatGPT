@@ -6,24 +6,24 @@ Local checks on 30 December 2026 used macOS on Apple Silicon (Darwin arm64), Pyt
 
 |Check|Observed result|
 |---|---|
-|Default Python installation|181 passed in 7.84 s, 3 optional Torch cases skipped, 4 warnings.|
-|Python with the optional Torch profile, `python -m pytest -q`|184 passed in 16.33 s, 4 warnings. This includes the default cases.|
-|`uv lock --check`, `ruff check myobench tests scripts`, `mypy myobench scripts/run.py scripts/checksums.py scripts/verify_clinical.py`|Lock current, lint clean, 23 source files passed type checking.|
-|`python scripts/contracts.py`, `python scripts/checksums.py`|Regenerated the five JSON schemas and OpenAPI document. All five files in the evidence manifest verified.|
-|`python scripts/verify_clinical.py --directory <xml-directory>`|All four pinned XML digests and eight selected source rows matched on both local files and a fresh explicit `--download`.|
+|Default Python installation|211 passed in 8.76 s, 3 optional Torch cases skipped, 4 warnings.|
+|Python with the optional Torch profile, `python -m pytest -q`|214 passed in 30.35 s, 4 warnings. This includes the default cases.|
+|`uv lock --check`, `ruff check myobench tests scripts`, `mypy myobench scripts/run.py scripts/checksums.py scripts/verify_clinical.py`|Lock current, lint clean, 25 source files passed type checking.|
+|`python scripts/contracts.py`, `python scripts/checksums.py`|Regenerated the six JSON schemas and OpenAPI document. All five files in the evidence manifest verified.|
+|`python scripts/verify_clinical.py --directory <xml-directory>`|All six pinned XML digests and 19 selected source rows matched on both local files and a fresh explicit `--download`.|
 |`MYOBENCH_PROFILE=1 UV_OFFLINE=1 npm_config_offline=true ./scripts/build.sh`|Next.js 16.5.3 built the static site using cached dependencies.|
 |`cd web && npm run check && npm test`|TypeScript passed and all 8 Vitest cases passed.|
-|`cd web && MYOBENCH_BROWSER=chrome npm run e2e`|9 Playwright workflows passed in 14.3 s. The mobile natural-history case also confirmed that unsupported confidence intervals are withheld. The new cases checked import correction, CSV and JSON downloads, device reporting and backup commands, including a 390-pixel viewport.|
+|`cd web && MYOBENCH_BROWSER=chrome npm run e2e`|12 Playwright workflows passed. They include CSV download and import, the agreement plot after a viewport resize, resetting the demo metadata for a new file and shared phenotype totals. The mobile natural-history case also confirmed that unsupported confidence intervals are withheld. The new cases checked import correction, CSV and JSON downloads, device reporting and backup commands, including a 390-pixel viewport.|
 |`BROWSER_CHANNEL=chrome node tests/e2e/workbench.cjs`|Passed on a separate port with temporary storage. A saved comparison survived a server restart and its PDF downloaded.|
-|Offline Bash launch and stop|With dependencies cached and automatic browser opening disabled, the static page and health check passed on an alternate loopback port. The API returned version 0.3.0, all 16 extracts and MPS in Settings. The stop script shut down the process cleanly.|
+|Offline Bash launch and stop|With dependencies cached and automatic browser opening disabled, the static page and health check passed on an alternate loopback port. The first 0.3.0 build returned all 16 then-available extracts and MPS in Settings. The stop script shut down the process cleanly.|
 
-The default workspace upgraded from 0.2.0 after fetching a missing build dependency. With 0.3.0 installed, the default launcher restarted with both package managers offline. The API served the updated schema and all 16 datasets exported quality diagnostics in both formats. The old seven records also matched the original 0.1.0 Git revision directly. All 112 original test cases are retained.
+During the initial 0.3.0 checks, the default workspace upgraded from 0.2.0 after fetching a missing build dependency. With 0.3.0 installed, the default launcher restarted with both package managers offline. The API served the updated schema and all 16 datasets exported quality diagnostics in both formats. The old seven records also matched the original 0.1.0 Git revision directly. All 112 original test cases are retained.
 
 The four Python warnings came from Starlette and Typer deprecations and an unresolved `lifespan` type annotation in Pydantic Settings. Chrome tests emitted a Node warning about color settings.
 
 ## Clinical and compatibility checks
 
-The [clinical and mapping tests](tests/test_release_v3.py) check the eight new summaries across six extracts. The [source ledger](benchmarks/sources.md) identifies the article tables. The XML check compares the printed values, available SDs and endpoint counts with the curated rows and checks PMID, DOI, source link and license. Missing endpoint counts are curator decisions recorded in the ledger. These checks cannot verify individual records or reconstruct the original analyses.
+The [clinical and mapping tests](tests/test_release_v3.py) and [additional checks](tests/test_agreement.py) cover 19 new rows across 11 extracts. On macOS the default outputs and raw source objects for all 16 earlier records matched Git revision `f9cc916`. The new case counts reject invalid denominators, fractional cases, estimates of spread and overlapping category totals above the series size. The [source ledger](benchmarks/sources.md) identifies the article tables. The XML check compares the printed values, available SDs and endpoint counts with the curated rows and checks PMID, DOI, source link and license. Missing endpoint counts are curator decisions recorded in the ledger. These checks cannot verify individual records or reconstruct the original analyses.
 
 |Extract|Check|
 |---|---|
@@ -31,14 +31,18 @@ The [clinical and mapping tests](tests/test_release_v3.py) check the eight new s
 |`dysf-fvc`|Only the two visit means with n = 162 have enough information for exploratory t intervals. With the assumption enabled, both 90% intervals agreed with statsmodels. The paired change SD remains unknown.|
 |`sgcg-fvc`|The printed percentage and respiratory subset of 48 were retained. No SD or percentage reference equation was supplied.|
 |`capn3-ck`, `dysf-ck`, `ano5-ck`|The three means and SDs in U/L come from one study. The subgroup sizes, including two participants in the ANO5 subgroup, were not used as endpoint denominators.|
+|`sgca-ck`, `sgcd-ck`|Two CK means in IU/L matched the source. Withheld intervals even with normality selected.|
+|`col6a1-phenotypes`, `col6a2-phenotypes`, `col6a3-phenotypes`|Nine category counts matched the original gene-specific series. No population intervals were calculated.|
 
-The [compatibility suite](tests/test_compatibility.py) checked the original raw records, validated inputs and default result hashes for all ten 0.2.0 extracts. All 39 operations across 36 previous API paths remain present. All 19 MCP tool input schemas matched, with read-only annotations. Mapping checks covered final names after renaming, type conflicts, units, years, interval order, missing denominators and invalid values beyond the preview. API and CLI quality CSV downloads matched byte for byte.
+For the software fixture with paired ratios ½, 1 and 2, AFE was 1 and AAFE was the cube root of 4. Removing one pair produced a range from √2 to 2. Tests also rejected missing, nonpositive and mixed-unit pairs, mixed studies and mismatched cohorts. The geometry CSV was checked against fresh enumeration, imported, analyzed and saved with PDF and CSV output.
+
+The [compatibility suite](tests/test_compatibility.py) checked the original raw records, validated inputs and default result hashes for all ten 0.2.0 extracts. All 39 operations across 36 previous API paths remain present. The expanded API has 42 operations on 39 paths. On macOS, all original default result hashes are checked exactly. Windows and Linux math libraries can differ at the last bits of SciPy binomial quantiles. Those platforms check each such bound against the archived value with an absolute tolerance of 10⁻¹² percentage points and require exact agreement for all other fields plus identical hashes on repeat runs. The archived hashes and production calculations are unchanged. All 19 MCP tool input schemas matched, with read-only annotations. Mapping checks covered final names after renaming, type conflicts, units, years, interval order, missing denominators and invalid values beyond the preview. API and CLI quality CSV downloads matched byte for byte.
 
 ## Device checks and platform limits
 
 On the non-biological scikit-learn digits fixture, CPU and MPS each produced identical repeat predictions. Both differed from the float64 reference by a maximum of 8.63 × 10⁻⁸ in absolute probability, below the 10⁻⁵ tolerance. The [runtime tests](tests/test_runtime.py) also simulated unavailable backends, a timed-out probe and a failed CUDA execution. The failed execution reran on CPU with no accelerator memory reading.
 
-No NVIDIA hardware, native Windows or Linux host, Docker runtime, hosted CI matrix or dedicated 8 GB machine was tested locally for this release. Windows paths and launcher command construction were exercised through test doubles. Responsive and keyboard checks provide partial coverage only. Historical timing measurements below were taken on earlier releases.
+Local tests used macOS. The [hosted workflow](https://github.com/Daniyal-Habib/MyoBench-ChatGPT/actions/workflows/ci.yml) runs Ubuntu, Windows, macOS and Docker checks. Browser tests run on macOS and Linux in CI. No physical NVIDIA GPU or dedicated 8 GB machine was tested. Responsive and keyboard checks provide partial coverage only. Historical timing measurements below were taken on earlier releases.
 
 ## Historical 0.2.0 verification
 

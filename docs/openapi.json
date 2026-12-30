@@ -150,6 +150,7 @@
               "correlation",
               "test",
               "audit",
+              "model_audit",
               "reproduce",
               "compare",
               "pareto"
@@ -386,6 +387,62 @@
         "type": "object"
       },
       "JsonValue": {},
+      "ModelAuditRequest": {
+        "additionalProperties": false,
+        "description": "Existing published pairs on one scale. One table, evaluation series and endpoint.",
+        "properties": {
+          "confirmed": {
+            "default": false,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "dataset_id": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+            "title": "Dataset Id",
+            "type": "string"
+          },
+          "endpoint": {
+            "maxLength": 350,
+            "minLength": 1,
+            "title": "Endpoint",
+            "type": "string"
+          },
+          "locator": {
+            "maxLength": 350,
+            "minLength": 1,
+            "title": "Locator",
+            "type": "string"
+          },
+          "observed": {
+            "maxLength": 350,
+            "minLength": 1,
+            "title": "Observed",
+            "type": "string"
+          },
+          "predicted": {
+            "maxLength": 350,
+            "minLength": 1,
+            "title": "Predicted",
+            "type": "string"
+          },
+          "unit": {
+            "maxLength": 350,
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id",
+          "observed",
+          "predicted",
+          "unit",
+          "endpoint",
+          "locator"
+        ],
+        "title": "ModelAuditRequest",
+        "type": "object"
+      },
       "ParetoRequest": {
         "additionalProperties": false,
         "description": "Allow only reporting-quality criteria and skip incomplete points.",
@@ -1256,6 +1313,25 @@
           }
         },
         "summary": "Versions"
+      }
+    },
+    "/api/v1/examples/grid-counts.csv": {
+      "get": {
+        "description": "Download the built-in non-biological demo without creating an import.",
+        "operationId": "sample_csv_api_v1_examples_grid_counts_csv_get",
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Sample Csv"
       }
     },
     "/api/v1/experiments": {
@@ -2165,6 +2241,47 @@
           }
         },
         "summary": "Correlation"
+      }
+    },
+    "/api/v1/statistics/model-audit": {
+      "post": {
+        "description": "Audit fixed, already-paired predictions and observations for one published endpoint.",
+        "operationId": "model_audit_api_v1_statistics_model_audit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Model Audit Api V1 Statistics Model Audit Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Model Audit"
       }
     },
     "/api/v1/statistics/summary": {

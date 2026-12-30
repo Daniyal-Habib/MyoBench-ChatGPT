@@ -1,0 +1,223 @@
+/* 14 · Navigation modes, responsive layouts and reduced motion */
+@media (min-width: 850px) {
+  .mini nav span,
+  .mini h3,
+  .mini aside footer span,
+  .mini aside footer i,
+  .mini .brand b {
+    display: none;
+  }
+  .mini nav > div {
+    margin-bottom: 13px;
+  }
+  .mini button.brand {
+    padding: 0 17px;
+  }
+  .mini nav button {
+    justify-content: center;
+  }
+}
+@media (max-width: 1220px) {
+  .content {
+    padding: 24px;
+  }
+  .metrics button {
+    padding: 15px 13px;
+    gap: 9px;
+  }
+  .metrics button > svg.lucide {
+    display: none;
+  }
+  .overview {
+    grid-template-columns: minmax(0, 1.7fr) minmax(250px, 1fr);
+  }
+  .shell:not(.mini) {
+    --width: 205px;
+  }
+  .box {
+    padding: 17px;
+  }
+  .flush {
+    margin: 0 -17px -17px;
+  }
+}
+@media (max-width: 1050px) {
+  .compute-indicator {
+    display: none;
+  }
+  .metrics {
+    gap: 10px;
+  }
+  .tile {
+    height: 30px;
+    width: 30px;
+  }
+  .tile svg.lucide {
+    width: 16px;
+  }
+  .metrics button {
+    font-size: 11px;
+    padding: 12px 10px;
+  }
+  .overview {
+    grid-template-columns: minmax(0, 1.6fr) minmax(230px, 1fr);
+    gap: 12px;
+  }
+  .overview .box header select {
+    max-width: 100%;
+  }
+  .content {
+    padding: 20px 16px;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .top {
+    padding: 0 16px;
+  }
+}
+@media (max-width: 849px) {
+  aside {
+    display: none;
+  }
+  .mobile aside {
+    display: flex;
+    width: 222px;
+  }
+  .scrim {
+    z-index: 19;
+    border: none;
+    border-radius: 0;
+  }
+  .scrim:hover:not(:disabled) {
+    background: #0f163665;
+  }
+  main {
+    margin: 0;
+  }
+  .top {
+    min-height: 50px;
+  }
+  .title {
+    gap: 14px;
+  }
+  .title p {
+    font-size: 12px;
+  }
+  .title button {
+    font-size: 12px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  .crumb {
+    display: none;
+  }
+}
+@media (max-width: 710px) {
+  .fields.study-fields > label {
+    flex-basis: 100%;
+  }
+  .study-fields > p {
+    margin: 0;
+  }
+  .role-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .role-fields label:last-child {
+    grid-column: span 2;
+  }
+  .role-editor {
+    padding: 12px;
+  }
+  .check input[type="checkbox"] {
+    flex-shrink: 0;
+  }
+  .box .actions > button {
+    white-space: normal;
+  }
+  .drop {
+    text-align: center;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrics b {
+    font-size: 22px;
+  }
+  .overview,
+  .inspector {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .overview .box header select {
+    width: 100%;
+  }
+  .search span,
+  kbd {
+    display: none;
+  }
+  .overview .legend {
+    gap: 4px;
+  }
+  .content {
+    padding: 18px 12px;
+    gap: 13px;
+  }
+  .top {
+    padding: 0 10px;
+  }
+  .top .actions {
+    gap: 5px;
+  }
+  .top .search {
+    border: 0;
+    background: none;
+  }
+  .forest {
+    margin: 0 -5px;
+  }
+  .forest svg {
+    min-width: 325px;
+  }
+  .box {
+    padding: 14px;
+  }
+  .flush {
+    margin: 0 -14px -14px;
+  }
+  .inspector > .box {
+    max-height: 305px;
+    overflow: auto;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .fields > label {
+    flex-basis: 140px;
+  }
+  .title p {
+    font-size: 11px;
+  }
+  .modal {
+    padding: 16px;
+  }
+  .foot {
+    font-size: 10px;
+  }
+  .tile {
+    width: 28px;
+    height: 28px;
+  }
+  .metrics button {
+    text-overflow: ellipsis;
+  }
+  .line {
+    gap: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

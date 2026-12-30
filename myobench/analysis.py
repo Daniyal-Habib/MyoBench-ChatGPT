@@ -466,8 +466,14 @@ def _run(action: str, q: StatsRequest) -> Record:
         warnings.append(
             "Missing values omitted per column or aligned pair. This may bias estimates if missingness is informative."
         )
+    demo = meta["category"] == "Software demo"
+    if demo:
+        if action not in {"summary", "correlation"}:
+            raise ValueError("The fixed geometry demo supports descriptive analysis only")
+        warnings.append("Software demo using deterministic grid counts. No clinical data.")
     curated = (
-        q.dataset_id in catalog.catalog()
+        demo
+        or q.dataset_id in catalog.catalog()
         or q.dataset_id in catalog.measurements
         or q.dataset_id in {"protein-properties", catalog.PUBLIC_ID, catalog.AUDIT_ID}
     )
@@ -514,7 +520,7 @@ def _run(action: str, q: StatsRequest) -> Record:
         warnings=warnings,
         assumptions=assumptions,
         units=units,
-        classification="Derived mathematical measurements",
+        classification=meta["classification"] if demo else "Derived mathematical measurements",
     )
     if q.dataset_id == catalog.PUBLIC_ID:
         warnings.append(

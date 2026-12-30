@@ -18,6 +18,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY myobench/ myobench/
 COPY benchmarks/ benchmarks/
+COPY examples/ examples/
 COPY migrations/ migrations/
 RUN uv sync --frozen --no-dev
 

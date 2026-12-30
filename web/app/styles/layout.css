@@ -1,0 +1,56 @@
+/* 04 · Shared flex and grid layouts */
+.line,
+.actions,
+.fields,
+.check,
+.top,
+.brand,
+.legend span,
+.foot,
+.crumb,
+figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.line,
+.top,
+figcaption {
+  justify-content: space-between;
+}
+.line,
+.actions,
+.fields {
+  flex-wrap: wrap;
+}
+.line > * {
+  min-width: 0;
+}
+.actions {
+  gap: 8px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.stack > button,
+.box > button:not(.row) {
+  align-self: flex-start;
+}
+.split,
+.overview,
+.inspector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.inspector {
+  grid-template-columns: minmax(220px, 26%) minmax(0, 1fr);
+}
+.overview {
+  grid-template-columns: minmax(0, 1.92fr) minmax(275px, 1fr);
+  align-items: stretch;
+}

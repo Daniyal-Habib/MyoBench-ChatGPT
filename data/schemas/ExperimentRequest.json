@@ -18,6 +18,7 @@
         "correlation",
         "test",
         "audit",
+        "model_audit",
         "reproduce",
         "compare",
         "pareto"

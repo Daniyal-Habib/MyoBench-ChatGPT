@@ -147,15 +147,15 @@ class Profile(Strict):
 
 
 class ClinicalRow(Strict):
-    """A published continuous summary, never a binomial outcome."""
+    """A published continuous summary or descriptive phenotype count."""
 
     label: Text
-    category: Literal["Function", "Biomarker"]
+    category: Literal["Function", "Biomarker", "Phenotype"]
     group: Text
     visit: Text
     measure: Text
-    statistic: Literal["mean", "LSMD"]
-    unit: Literal["% normal", "% change", "%", "points", "s", "m/s", "U/L"]
+    statistic: Literal["mean", "LSMD", "count"]
+    unit: Literal["% normal", "% change", "%", "points", "s", "m/s", "U/L", "IU/L", "cases"]
     n: Annotated[int, Field(ge=1, le=100_000_000)] | None
     estimate: float
     sd: Annotated[float, Field(ge=0)] | None = None
@@ -166,6 +166,20 @@ class ClinicalRow(Strict):
 
     @model_validator(mode="after")
     def check(self) -> Self:
+        if self.statistic == "count":
+            if (
+                self.category != "Phenotype"
+                or self.unit != "cases"
+                or self.n is None
+                or not self.estimate.is_integer()
+                or not 0 <= self.estimate <= self.n
+                or any(x is not None for x in (self.lower, self.upper, self.level, self.sd))
+            ):
+                raise ValueError(
+                    "Phenotype counts require whole cases within a printed total and no modeled spread"
+                )
+        elif self.unit == "cases" or self.category == "Phenotype":
+            raise ValueError("Phenotype case totals require the count statistic")
         if self.statistic == "LSMD" and self.sd is not None:
             raise ValueError("A cohort SD cannot describe an adjusted contrast")
         if self.n == 1 and self.sd is not None:
@@ -211,6 +225,11 @@ class ClinicalReport(Strict):
                 raise ValueError("Missing bibliographic field " + key)
         if "pubmed." in self.source and self.source.split("/")[-2] != self.source_meta["pmid"]:
             raise ValueError("Citation does not match PMID")
+        if any(r.statistic == "count" for r in self.rows):
+            if len({(r.statistic, r.group, r.visit, r.n) for r in self.rows}) != 1:
+                raise ValueError("Use one series and denominator per clinical count extract")
+            if sum(r.estimate for r in self.rows) > (self.rows[0].n or 0):
+                raise ValueError("Exclusive phenotype counts exceed the series total")
         units: dict[str, tuple[str, str, str]] = {}
         seen = set()
         for x in self.rows:

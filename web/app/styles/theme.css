@@ -1,0 +1,36 @@
+/* 01 · Color tokens and system themes */
+:root {
+  --fg: #1a1e2b;
+  --sub: #495167;
+  --muted: #687084;
+  --line: #e1e4ec;
+  --canvas: #f7f8fb;
+  --panel: #fff;
+  --nav: #fbfcfe;
+  --accent: #514bcd;
+  --soft: #eeedff;
+  --hover: #f4f5f9;
+  --orange: #a15a18;
+  --warn: #fff8eb;
+  --green: #15735c;
+  --mint: #e4f6ef;
+  --mono: "Geist Mono Variable", monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --fg: #ebedf7;
+  --sub: #c4c9d9;
+  --muted: #a4acc1;
+  --line: #34384a;
+  --canvas: #12141c;
+  --panel: #1b1e29;
+  --nav: #171a24;
+  --accent: #aaa8ff;
+  --soft: #302f53;
+  --hover: #262a38;
+  --orange: #ffc581;
+  --warn: #392b1e;
+  --green: #83dfbb;
+  --mint: #19392f;
+  color-scheme: dark;
+}

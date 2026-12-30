@@ -118,6 +118,11 @@ export function BenchmarkCompare() {
                   Mean intervals need a reported sample size of at least three
                   and a positive SD.
                 </p>
+              ) : study.rows[0]?.statistic === "count" ? (
+                <p>
+                  Published case counts only. No population interval is
+                  inferred.
+                </p>
               ) : (
                 <p>
                   Adjusted differences retain the published confidence levels.

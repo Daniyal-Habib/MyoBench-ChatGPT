@@ -67,6 +67,7 @@ jobs:
           docker compose up --build --wait --wait-timeout 120
           curl --fail --silent --show-error http://127.0.0.1:8000/ -o /dev/null
           curl --fail --silent --show-error http://127.0.0.1:8000/api/v1/health
+          curl --fail --silent --show-error http://127.0.0.1:8000/api/v1/examples/grid-counts.csv | cmp - examples/grid-counts.csv
           docker compose exec -T myobench test -w /data/experiments.sqlite3
       - name: Show startup diagnostics
         if: failure()

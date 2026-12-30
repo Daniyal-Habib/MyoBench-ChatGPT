@@ -4,7 +4,11 @@
 
 MyoBench works with fixed aggregate evidence and published reference annotations. It supports retrospective analysis only. It does not design treatments, rank biological candidates, make clinical recommendations or predict delivery performance. The optional MCP server gives external clients read-only tools. The workbench runs without an account, AI model, cloud service or API key.
 
-![MyoBench overview showing a confidence interval plot for SGCB and the study library](docs/overview.png)
+[Download v0.3.0](https://github.com/Daniyal-Habib/MyoBench-ChatGPT/releases/tag/v0.3.0) · [Try the example CSV](examples/grid-counts.csv) · [Browse sources](benchmarks/sources.md) · [Read the methods](SCIENTIFIC_METHODS.md)
+
+| [Workbench overview](docs/overview.png) | [Natural history](docs/natural-history.png) |
+|---|---|
+| ![SGCB event rates and the study library](docs/overview.png) | ![Two visits in the same dysferlinopathy cohort](docs/natural-history.png) |
 
 ## Quickstart
 
@@ -19,6 +23,8 @@ Run one command from the repository root. Native installations need Node.js 22 o
 |Docker Desktop or Engine with Compose v2| `docker compose up --build` | `docker compose down` |
 
 Open **[the workbench](http://127.0.0.1:8000/)** or [interactive API documentation](http://127.0.0.1:8000/docs). The native launcher prepares the environment, migrates SQLite, checks reference files, builds the static client and checks both HTTP surfaces before opening a browser. Control-C stops the foreground server. If port 8000 is busy, set `MYOBENCH_PORT` in both native terminals. On Linux, install the distribution's Python venv package if needed. If PowerShell script execution is restricted, use `py -3 scripts/run.py`.
+
+**First run** — Choose **Import dataset → Try sample dataset** to preview [12 rows of geometry data](examples/README.md). Review or edit the suggested roles, then choose **Import sample & view charts**. The histogram opens automatically. No clinical measurements are involved.
 
 ### Native setup and offline use
 
@@ -65,13 +71,13 @@ See [verification results](TEST_RESULTS.md) for the hosts and devices actually t
 
 ### Evidence inventory
 
-The default catalog contains 13 gene records, 13 transcript accounting tables, one protein property table and 16 extracts from 12 publications, plus an annotation audit and citation coverage table. DMPK adds related-disease context to the 12 requested genes. AAV extracts cover SGCB and DMD. The AOC study concerns myotonic dystrophy type 1 and includes placebo participants. The LNP extract describes sample sizes in a DMD mouse study. It cannot establish an event rate. None of these source extracts supplies disjoint, held-out model predictions. Model calculations require suitable published inputs.
+The default catalog contains 13 gene records, 13 transcript accounting tables, one protein property table and 21 extracts from 14 publications, plus an annotation audit and citation coverage table. DMPK adds related-disease context to the 12 requested genes. AAV extracts cover SGCB and DMD. The AOC study concerns myotonic dystrophy type 1 and includes placebo participants. The LNP extract describes sample sizes in a DMD mouse study. It cannot establish an event rate. None of these source extracts supplies disjoint, held-out model predictions. Model calculations require suitable published inputs.
 
 The [source ledger](benchmarks/sources.md) lists original publications and rights. Source review applies to these selected rows at the recorded retrieval date. Recheck subsequent corrections yourself. The [methods guide](SCIENTIFIC_METHODS.md) explains formulas, denominators, uncertainty and the distinction between experimental observations, published predictions and mathematical results.
 
 ## Clinical outcomes
 
-Choose **Benchmarks** or **Uncertainty** and select a clinical study. Nine clinical extracts include 55 cohort and visit summaries. A single publication can have both an adverse event extract and a clinical extract.
+Choose **Benchmarks** or **Uncertainty** and select a clinical study. Fourteen clinical extracts include 66 summaries across cohorts, visits and case series. A single publication can have both an adverse event extract and a clinical extract.
 
 |Study ID|Included observations|Interpretation|
 |---|---|---|
@@ -82,10 +88,10 @@ Choose **Benchmarks** or **Uncertainty** and select a clinical study. Nine clini
 |[dysf-fvc](https://pmc.ncbi.nlm.nih.gov/articles/PMC9311426/)|DYSF baseline and year 3 FVC|Same 162 participants at each visit. The paired change SD is unavailable.|
 |[sgcg-fvc](https://pmc.ncbi.nlm.nih.gov/articles/PMC11431404/)|SGCG respiratory assessment|The FVC percentage has no printed SD.|
 |[capn3-ck, dysf-ck, ano5-ck](https://pmc.ncbi.nlm.nih.gov/articles/PMC12386104/)|Three separate serum CK summaries in U/L from one study|No CK-specific denominator. Results stay separate by genotype.|
+|[sgca-ck, sgcd-ck](https://pmc.ncbi.nlm.nih.gov/articles/PMC13255415/)|Two pediatric CK means in IU/L from Table 1|The study reports ranges. Neither an endpoint-specific sample size nor an SD is available.|
+|[col6a1-phenotypes, col6a2-phenotypes, col6a3-phenotypes](https://pmc.ncbi.nlm.nih.gov/articles/PMC4520221/)|Nine phenotype counts from Table 6|Each gene has a separate series total. The selected categories cover only part of that series. No prevalence estimate is calculated.|
 
-![MyoBench showing two visits from one dysferlinopathy study](docs/natural-history.png)
-
-The [source ledger](benchmarks/sources.md) records licenses, table locations and SGCA exclusions. The reviewed SGCA medians and modeled annual slopes do not fit the current schema. To check the eight new observations against versioned full-text XML, run `python scripts/verify_clinical.py --download`. The verifier checks the four source file hashes, article identifiers, license links, means, SDs and endpoint counts. To work offline, supply `--directory PATH` instead with the four XML files named by numeric PMC ID, for example `9311426.xml`. Use `python scripts/checksums.py` to verify all bundled data locally.
+The [source ledger](benchmarks/sources.md) records reuse terms, table locations and exclusions. To check the 19 observations added in this release, run `python scripts/verify_clinical.py --download`. The verifier checks six pinned XML digests, article identifiers, license declarations where applicable, values and denominators. For offline verification, use `--directory PATH` with the six XML files named by numeric PMC ID, for example `9311426.xml`. Use `python scripts/checksums.py` to verify the bundled evidence files locally.
 
 Choose an endpoint, then select a dot or table cell for the source location and original units. The chart and the table show the selected endpoint. Saving the experiment retains the entire extract. An SD measures spread. Only enable exploratory mean intervals when the stated assumptions are defensible. The engine never applies an event-rate formula to expression, changes, timed tests or adjusted differences.
 
@@ -129,6 +135,23 @@ Use **Import dataset** to select or drop CSV, TSV, JSON, JSONL, XLSX or Parquet.
 * **Reports** combines up to eight completed records into a PDF or HTML document with selectable detail, rate bars and software appendix. Analyses remain separate. **Exports** offers one saved analysis as PDF, HTML, Markdown, JSON or CSV. Use JSON for full precision and machine reuse. Flattened CSV uses JSON Pointer paths. Each chart's download menu offers SVG and PNG.
 
 General table imports record user-supplied provenance. They cannot authenticate a source or validate rights. Use the separate reviewed benchmark path below to add a study to the benchmark catalog.
+
+### Check a published model against measurements
+
+This workflow supports retrospective review of a published pharmacokinetic or PBPK validation table. The built-in studies do not supply such pairs. Try the geometry demo to check the arithmetic.
+
+1. Import a table containing one matched positive observation and one already published prediction per row. Use **Model evaluation** as the category. Record the source, rights and version. Keep each study, model, cohort and endpoint in a separate file.
+2. Set both columns to **number** and enter the same unit for each. Verify the row alignment, common scale and source table.
+3. Choose **Analyze → Compare observed and predicted**. Select both columns, specify the endpoint and source locator, confirm the match and choose **Calculate agreement**.
+4. Inspect residuals, absolute and squared errors, fold errors and sensitivity to omitting one pair. Save the experiment to keep the input hashes, parameters, environment and results.
+
+The same [agreement check](data/schemas/ModelAuditRequest.json) runs through `POST /api/v1/statistics/model-audit` or the CLI. With the bundled demo imported, replace `ID` with its dataset ID.
+
+```sh
+myobench --json stats model-audit ID observed predicted --unit cells --endpoint "Grid count" --locator "examples/grid-counts.csv"
+```
+
+For research tables, supply the actual endpoint, names, unit and locator and add `--confirmed` after checking the pairs. [The methods guide](SCIENTIFIC_METHODS.md#agreement-of-fixed-aggregate-pairs) explains the limitations. The app does not simulate drug distribution, fit a model or generate predictions.
 
 ### Map columns and export a quality report
 

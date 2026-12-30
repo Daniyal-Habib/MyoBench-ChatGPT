@@ -1,0 +1,111 @@
+/* 03 · Controls, links and focus states */
+button,
+.btn,
+input,
+select,
+textarea {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 11px;
+  min-height: 35px;
+  color: var(--fg);
+  max-width: 100%;
+  font: inherit;
+  line-height: 1.35;
+  min-width: 0;
+}
+select {
+  padding-right: 22px;
+  cursor: pointer;
+}
+input::placeholder {
+  color: var(--muted);
+}
+input[type="checkbox"] {
+  min-height: 0;
+  width: 14px;
+  height: 14px;
+  accent-color: #5753d9;
+}
+button,
+a,
+.btn,
+summary {
+  cursor: pointer;
+  transition:
+    background 0.13s,
+    border-color 0.13s,
+    color 0.13s;
+}
+button,
+.btn,
+.link,
+.check,
+summary {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  font-weight: 520;
+  white-space: nowrap;
+}
+button:hover:not(:disabled),
+.btn:hover,
+.row:hover {
+  background: var(--hover);
+  border-color: color-mix(in srgb, var(--line) 50%, var(--muted));
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+button.primary {
+  background: #5752d8;
+  color: white;
+  border-color: #504bc7;
+  box-shadow: 0 1px 2px #1612671a;
+  padding-inline: 14px;
+}
+button.primary:hover:not(:disabled) {
+  background: #4a43c8;
+}
+button.icon {
+  border: 0;
+  padding: 6px;
+  background: transparent;
+  color: var(--muted);
+  min-height: 28px;
+}
+button.plain,
+.link,
+summary {
+  padding: 0;
+  border: 0;
+  background: none;
+  min-height: 0;
+}
+.plain:hover:not(:disabled),
+.link:hover:not(:disabled),
+summary:hover {
+  background: transparent;
+  color: var(--accent);
+}
+.link {
+  color: var(--accent);
+  font-size: 12.5px;
+}
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+svg.lucide {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

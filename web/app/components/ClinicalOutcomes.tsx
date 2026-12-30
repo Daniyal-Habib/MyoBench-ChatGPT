@@ -210,6 +210,51 @@ export function ClinicalOutcomes({
   setLabel: (label: string) => void;
 }) {
   const { inspect } = useApp();
+  if (r.rows[0].statistic === "count") {
+    const total = r.rows[0].n;
+    return (
+      <Box
+        title={r.source.title}
+        tools={<Source text="Publication" href={r.source.source} />}
+      >
+        <p>{r.source.cohort}</p>
+        <Facts
+          data={{ series_total: total, selected_categories: r.rows.length }}
+        />
+        <div className="stack">
+          {r.rows.map((row) => (
+            <button
+              key={row.label}
+              className="plain row line"
+              onClick={() =>
+                inspect(row.label, {
+                  row,
+                  source: r.source.source,
+                  publication: r.source.source_meta,
+                })
+              }
+            >
+              <span>{row.label}</span>
+              <meter
+                min={0}
+                max={total ?? undefined}
+                value={row.estimate}
+                aria-label={row.label}
+              />
+              <strong>
+                {row.estimate} of {total}
+              </strong>
+            </button>
+          ))}
+        </div>
+        <small>
+          {r.source.locator}. Select a category for the published observation.
+        </small>
+        <Notes items={r.warnings} />
+        <Raw title="Case counts and provenance" data={r} />
+      </Box>
+    );
+  }
   const names = Array.from(new Set(r.rows.map((v) => v.label)));
   const label = selected && names.includes(selected) ? selected : names[0];
   const rows = r.rows.filter((v) => v.label === label);

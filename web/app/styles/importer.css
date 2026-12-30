@@ -1,0 +1,71 @@
+/* 12 · Dataset importer and column mapping */
+.drop {
+  padding: 22px;
+  align-items: center;
+  background: var(--canvas);
+  border: 1px dashed var(--muted);
+  border-radius: 9px;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.mapping-table {
+  max-height: min(40vh, 360px);
+}
+.mapping-table td input {
+  min-width: 100px;
+}
+.mapping-table td select {
+  min-width: 96px;
+}
+.role-editor {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.role-editor legend {
+  padding-inline: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.role-editor p {
+  color: var(--sub);
+  font-size: 12px;
+}
+.role-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.role-fields label {
+  min-width: 0;
+}
+.role-fields label:first-child {
+  grid-column: span 2;
+}
+
+/* Demo entry point and matched-pair analysis */
+.sample-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.sample-panel p {
+  color: var(--sub);
+  margin-top: 4px;
+  max-width: 54ch;
+}
+.sample-panel a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

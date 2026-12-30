@@ -2,12 +2,13 @@
   "$defs": {
     "ClinicalRow": {
       "additionalProperties": false,
-      "description": "A published continuous summary, never a binomial outcome.",
+      "description": "A published continuous summary or descriptive phenotype count.",
       "properties": {
         "category": {
           "enum": [
             "Function",
-            "Biomarker"
+            "Biomarker",
+            "Phenotype"
           ],
           "title": "Category",
           "type": "string"
@@ -95,7 +96,8 @@
         "statistic": {
           "enum": [
             "mean",
-            "LSMD"
+            "LSMD",
+            "count"
           ],
           "title": "Statistic",
           "type": "string"
@@ -108,7 +110,9 @@
             "points",
             "s",
             "m/s",
-            "U/L"
+            "U/L",
+            "IU/L",
+            "cases"
           ],
           "title": "Unit",
           "type": "string"

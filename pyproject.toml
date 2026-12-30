@@ -19,6 +19,7 @@ build-backend="hatchling.build"
 packages=["myobench"]
 [tool.hatch.build.targets.wheel.force-include]
 "benchmarks"="benchmarks"
+"examples"="examples"
 "migrations"="migrations"
 [dependency-groups]
 dev=["pytest==8.4.1","ruff==0.12.10","mypy==1.17.1"]

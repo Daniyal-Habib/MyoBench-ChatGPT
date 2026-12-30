@@ -1,0 +1,56 @@
+{
+  "additionalProperties": false,
+  "description": "Existing published pairs on one scale. One table, evaluation series and endpoint.",
+  "properties": {
+    "confirmed": {
+      "default": false,
+      "title": "Confirmed",
+      "type": "boolean"
+    },
+    "dataset_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "endpoint": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Endpoint",
+      "type": "string"
+    },
+    "locator": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Locator",
+      "type": "string"
+    },
+    "observed": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Observed",
+      "type": "string"
+    },
+    "predicted": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Predicted",
+      "type": "string"
+    },
+    "unit": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Unit",
+      "type": "string"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "observed",
+    "predicted",
+    "unit",
+    "endpoint",
+    "locator"
+  ],
+  "title": "ModelAuditRequest",
+  "type": "object"
+}

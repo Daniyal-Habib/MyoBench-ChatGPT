@@ -1,4 +1,4 @@
-"""Audit published continuous summaries with no individual-level reconstruction."""
+"""Audit published clinical summaries with no individual-level reconstruction."""
 
 import math
 from typing import Any
@@ -18,6 +18,9 @@ def clinical_result(report: ClinicalReport, level: float, assume_normal: bool = 
     if digest(source) != record["sha256"]:
         raise ValueError("Source hash mismatch")
     rows: list[dict[str, Any]] = []
+    counts = report.rows[0].statistic == "count"
+    if counts and assume_normal:
+        raise ValueError("A clinical case series does not support a normal mean interval")
     warnings = list(report.assumptions)
     for r in report.rows:
         missing = [k for k in ("n", "sd" if r.statistic == "mean" else "level") if getattr(r, k) is None]
@@ -30,7 +33,10 @@ def clinical_result(report: ClinicalReport, level: float, assume_normal: bool = 
                 reasons.append(
                     "Point estimate outside the printed limits. Recheck the original interval."
                 )
-        if r.statistic == "LSMD":
+        if counts:
+            missing = []
+            reasons.append("Selected cases from one series. No population interval estimated.")
+        elif r.statistic == "LSMD":
             reasons.append("Adjusted contrast. The fitted model and its covariance are unavailable.")
         elif r.n is None or r.sd is None:
             reasons.append("Missing endpoint n or SD. A mean interval cannot be estimated.")
@@ -69,10 +75,14 @@ def clinical_result(report: ClinicalReport, level: float, assume_normal: bool = 
             "Analyst-assumed independent, approximately normal participant values within each visit. Unadjusted t limits use rounded summaries and can cross physical bounds."
         )
     warnings.append(
-        "Continuous endpoints only. Source means and adjusted differences cannot be reproduced from the available summaries. No event rates, pooling or efficacy inference."
+        "Published phenotype counts only. Selected categories share the same total. No pooling or inference."
+        if counts
+        else "Continuous endpoints only. Source means and adjusted differences cannot be reproduced from the available summaries. No event rates, pooling or efficacy inference."
     )
     missing_n = sum(r.n is None for r in report.rows)
     formula = "Published summaries retained at the reported visit and in the source unit."
+    if counts:
+        formula = "Reported case counts and series total retained. No estimates calculated."
     if any(x["reported_ci"] for x in rows):
         formula += " Reported CI width = upper − lower. Check whether the published interval contains its estimate."
     if any(x["calculated_ci"] for x in rows):

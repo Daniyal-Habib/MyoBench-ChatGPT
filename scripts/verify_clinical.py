@@ -1,4 +1,4 @@
-"""Check the v0.3 extracts against four fixed, versioned PMC article XML files.
+"""Check the v0.3 extracts against six fixed, versioned PMC article XML files.
 
 Run explicitly with --download, or use --directory containing the files named
 <PMC number>.xml (digits only). The web service never invokes this script.
@@ -16,6 +16,8 @@ from defusedxml import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTICLES = {
+    "13255415": ("Tab1", "4f46ecd6205a0f0e6a2edd5fdaf7068d24d640ebaed3fbd2e8f403551064e9c6"),
+    "4520221": ("T6", "03202eeb0cb20d57c5794d1f01630ae2ff106417aa80f8a2fee9eae53f886c59"),
     "4818744": ("acn3287-tbl-0003", "f02245e2ddb7f749bb9cecb142ca3a8c8dcc72be856032a674a22f1de565539e"),
     "9311426": ("mus27524-tbl-0003", "f8143b116a6ca7347052c44a452e8437cdf61dfd829d9ed8e6e0ee3b02fc89c5"),
     "11431404": (
@@ -76,7 +78,9 @@ def verify(pmc: str, xml: bytes, reports: dict[str, Any]) -> int:
         if "creativecommons.org/licenses/" in attr
     }
 
-    def check(key: str, index: int, values: tuple[float, float | None], n: int | None) -> None:
+    def check(
+        key: str, index: int, values: tuple[float, float | None], n: int | None, statistic: str = "mean"
+    ) -> None:
         report = reports[key]
         row = report["rows"][index]
         meta = report["source_meta"]
@@ -84,13 +88,34 @@ def verify(pmc: str, xml: bytes, reports: dict[str, Any]) -> int:
             report["source"] != f"https://pmc.ncbi.nlm.nih.gov/articles/PMC{pmc}/"
             or meta["pmid"] != pmid
             or meta["doi"] != doi
-            or report["license"].removeprefix("CC-") not in license_urls
-            or row["statistic"] != "mean"
+            or (
+                report["license"] != "Facts-only"
+                if pmc == "4520221"
+                else report["license"].removeprefix("CC-") not in license_urls
+            )
+            or row["statistic"] != statistic
             or (row["estimate"], row.get("sd"), row["n"]) != (*values, n)
         ):
             raise ValueError(f"Source or observation mismatch in {key} row {index + 1}")
 
     # Cell positions are meaningful only within the checked XML revisions.
+    if pmc == "13255415":
+        cells = list(table.iter("tr"))[6]
+        for col, gene, subtype in [(3, "sgca", "R3"), (4, "sgcd", "R6")]:
+            key = gene + "-ck"
+            if subtype not in matrix[0][col] or reports[key]["rows"][0]["unit"] != "IU/L":
+                raise ValueError("Incorrect CK group or unit")
+            # The first paragraph is the mean. The second is the reported range.
+            check(key, 0, (float(cells[col].findtext("p")), None), None)
+        return 2
+    if pmc == "4520221":
+        for series in matrix[1:4]:
+            key = series[0].lower() + "-phenotypes"
+            for i, label in enumerate(("Typical Ullrich", "Intermediate", "Bethlem")):
+                if reports[key]["rows"][i]["label"] != label:
+                    raise ValueError("Phenotype row mismatch")
+                check(key, i, (int(series[i + 2]), None), int(series[-1]), "count")
+        return 9
     if pmc == "4818744":
         for i in range(2):
             check("capn3-spirometry", i, mean_sd(matrix[24 + i][1]), None)

@@ -286,7 +286,7 @@ export function Donut({
     <div className="donut">
       <div className="middle">
         <b>{n}</b>
-        <small>Studies</small>
+        <small>Extracts</small>
       </div>
       <ResponsiveContainer width="100%" height={158}>
         <PieChart>

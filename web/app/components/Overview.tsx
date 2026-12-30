@@ -125,7 +125,7 @@ export function Overview() {
             </button>
           }
         >
-          <Figure title="Studies by modality" source="Local study registry">
+          <Figure title="Extracts by modality" source="Local study registry">
             <Donut values={values} />
             <div className="counts">
               {values.map((v, i) => (

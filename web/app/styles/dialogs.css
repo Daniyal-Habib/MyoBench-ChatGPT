@@ -1,0 +1,62 @@
+/* 11 · Expandable records and dialogs */
+details {
+  color: var(--sub);
+  font-size: 12px;
+}
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] > summary svg.lucide-chevron-right {
+  transform: rotate(90deg);
+}
+pre {
+  padding: 16px;
+  background: var(--canvas);
+  border-radius: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 60vh;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.overlay,
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: #0f163665;
+  z-index: 49;
+  backdrop-filter: blur(3px);
+}
+.modal {
+  position: fixed;
+  top: 9vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  max-height: 82vh;
+  overflow: auto;
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 22px;
+  width: min(710px, 94vw);
+  box-shadow: 0 18px 68px #0e0f2761;
+}
+.modal > .line:first-child,
+.modal input.wide {
+  margin-bottom: 16px;
+}
+.wide {
+  width: 100%;
+}
+
+.backup-guide > .stack {
+  margin-top: 12px;
+}
+.backup-guide pre {
+  margin-top: 6px;
+  user-select: all;
+}

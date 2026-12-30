@@ -203,6 +203,30 @@ def confidence(
     )
 
 
+@command(stats, "model-audit")
+def model_audit(
+    ctx: typer.Context,
+    dataset_id: str,
+    observed: str,
+    predicted: str,
+    unit: str = typer.Option(...),
+    endpoint: str = typer.Option(...),
+    locator: str = typer.Option(...),
+    confirmed: bool = False,
+) -> dict:
+    """Check existing aggregate pairs. Confirm one published series, scale and endpoint."""
+    return call(
+        "model_audit",
+        dataset_id=dataset_id,
+        observed=observed,
+        predicted=predicted,
+        unit=unit,
+        endpoint=endpoint,
+        locator=locator,
+        confirmed=confirmed,
+    )
+
+
 @command(stats, "audit")
 def audit(ctx: typer.Context, dataset_id: str, unit: str | None = None) -> dict:
     return call("audit", dataset_id=dataset_id, unit=unit)

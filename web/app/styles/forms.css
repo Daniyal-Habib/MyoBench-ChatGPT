@@ -1,0 +1,76 @@
+/* 10 · Forms, key figures and record lists */
+.fields {
+  align-items: flex-end;
+  gap: 14px;
+}
+.fields > label {
+  flex: 1 1 154px;
+  min-width: 0;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 520;
+}
+label input,
+label select,
+textarea {
+  font-size: 13px;
+  font-weight: 425;
+}
+.check {
+  justify-content: flex-start;
+  gap: 8px;
+  flex-direction: row;
+  align-items: center;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  white-space: normal;
+  cursor: pointer;
+}
+.check:has(:checked) {
+  background: var(--soft);
+  color: var(--accent);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  border-radius: 8px;
+  background: var(--canvas);
+  padding: 14px;
+  gap: 14px;
+}
+.facts dt {
+  font:
+    12px "Inter Variable",
+    sans-serif;
+  color: var(--muted);
+  text-transform: capitalize;
+  margin-bottom: 5px;
+}
+.facts dd {
+  font-family: var(--mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.plain.row {
+  width: 100%;
+  min-height: 36px;
+  border-radius: 6px;
+  padding: 6px 8px;
+  white-space: normal;
+  text-align: left;
+}
+.plain.row:hover {
+  background: var(--hover);
+}
+.box:has(> .row) {
+  row-gap: 6px;
+}
+.row small {
+  margin-left: auto;
+}

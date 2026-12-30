@@ -33,11 +33,11 @@ Typer commands start, doctor, genes list/show, datasets list/import/inspect/vali
 * POST /reports/compose accepts an ordered array experiment_ids (1–8 completed experiments), a name, format (pdf or html), and boolean flags charts, tables and software. It binds independent records into one file without pooling measurements.
 * See [OpenAPI](docs/openapi.json) and [the generated schemas](data/schemas/). Regenerate with `python scripts/contracts.py` in the installed environment.
 
-## Continuous summaries and publication coverage
+## Clinical summaries and publication coverage
 
 - The [clinical schema](data/schemas/ClinicalReport.json) uses kind=clinical and one row per endpoint, group and visit. For these studies /benchmarks/reproduce returns reported_ci, reported_width, calculated_ci, calculated_level, missing and warnings per row. Only the explicit assume_normal flag enables exploratory t estimates for eligible means. Method applies to binomial reports only. Cross-study tests and pooling are withheld for clinical summaries.
 - For /benchmarks/pareto send {"report_ids":["lnpdb-coverage"],"dimensions":["publications","largest_share"]}. Annual cards contain publications, records, largest_share and remaining_min/max. This path shares the experiment runner and is also available as the read-only MCP tool publication_coverage and the CLI command benchmarks coverage.
-- Versioned built-in tables include transcript-audit and lnpdb-coverage. The standalone `scripts/verify_public.py` tool can request the pinned LNPDB file. The separate `scripts/verify_clinical.py` checks four pinned PMC XML snapshots on explicit request. No API action accepts an arbitrary network location.
+- Versioned built-in tables include transcript-audit and lnpdb-coverage. The standalone `scripts/verify_public.py` tool can request the pinned LNPDB file. The separate `scripts/verify_clinical.py` checks six pinned PMC XML snapshots on explicit request. No API action accepts an arbitrary network location.
 
 ## Additive interfaces in 0.3.0
 
@@ -54,6 +54,9 @@ The v1 prefix and all older operations are retained. Use [the import schema](dat
 
 |Interface|Behavior|
 |---|---|
+|GET `/examples/grid-counts.csv`|Download a non-biological demo CSV. Use the regular preview and import calls. The exact file is identified as Software demo.|
+|POST `/statistics/model-audit`|Use [ModelAuditRequest](data/schemas/ModelAuditRequest.json) with two positive numeric columns in a single common unit. Research tables require the Model evaluation category and explicit confirmation. Returns matched pairs, MAE, RMSE, AFE, AAFE, within-twofold count, omission sensitivity, provenance and warnings. Save using experiment kind `model_audit`.|
+|POST `/benchmarks/reproduce`|Clinical rows now allow serum CK in IU/L and descriptive phenotype counts with statistic `count` and unit `cases`. A series total is shared across categories. The normality flag is invalid for those counts.|
 |GET `/datasets/{dataset_id}/quality`|Includes source, version, hashes, role assignments, warnings, duplicate count, missing cells, and per-column `missing_percent` on a 0–100 scale. Completeness remains a fraction.|
 |GET `/datasets/{dataset_id}/quality/export?format=csv`|Downloads one row per column. Use `format=json` for the complete quality response including warnings.|
 |GET or POST `/settings`|The response adds `compute` with the automatic profiler device, CUDA/MPS and PyTorch availability and an optional fallback reason. These are detected at runtime and excluded from settings writes.|

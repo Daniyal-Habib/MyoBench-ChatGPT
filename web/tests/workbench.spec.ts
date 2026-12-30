@@ -387,3 +387,100 @@ test("natural history reports withhold unsupported intervals on mobile", async (
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(390);
 });
+
+test("try the bundled CSV, rename a column and audit fixed pairs", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Import dataset" }).click();
+  const download = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download CSV" }).click();
+  expect((await download).suggestedFilename()).toMatch(/grid-counts\.csv$/);
+  await page.getByRole("button", { name: "Try sample dataset" }).click();
+  await expect(page.getByLabel("Metric", { exact: true })).toHaveValue(
+    "observed",
+  );
+  await page.getByLabel("Column observed", { exact: true }).fill("counted");
+  await page
+    .getByRole("button", { name: "Import sample & view charts" })
+    .click();
+  await expect(page.getByLabel("Distribution plot").first()).toBeVisible();
+  await expect(page.getByLabel("counted", { exact: true })).toBeChecked();
+  await page
+    .getByRole("button", { name: "Compare observed and predicted" })
+    .click();
+  await page.getByRole("button", { name: "Calculate agreement" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Agreement results" }),
+  ).toBeVisible();
+  await expect(page.getByText("12 / 12", { exact: true })).toBeVisible();
+  await page.getByLabel("Display", { exact: true }).selectOption("predicted");
+  await expect(
+    page.getByRole("figure", { name: "Paired observations" }),
+  ).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const chart = page
+    .getByRole("figure", { name: "Paired observations" })
+    .locator(".plot svg.recharts-surface");
+  await expect(chart).toBeVisible();
+  await expect
+    .poll(() => chart.evaluate((el) => el.getBoundingClientRect().right))
+    .toBeLessThanOrEqual(390);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+});
+
+test("phenotype series retain shared totals and never offer mean intervals", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: /Open LGMD R5 · Respiratory assessment/ })
+    .click();
+  const study = page.getByLabel("Published study", { exact: true });
+  for (const [id, value] of [
+    ["col6a1-phenotypes", "17 of 64"],
+    ["col6a2-phenotypes", "9 of 18"],
+    ["col6a3-phenotypes", "6 of 21"],
+  ]) {
+    await study.selectOption(id);
+    await expect(page.getByText(value, { exact: true })).toBeVisible();
+    await expect(page.locator("meter")).toHaveCount(3);
+    await expect(
+      page.getByLabel(/Assume independent participants/),
+    ).toHaveCount(0);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(390);
+  }
+  await study.selectOption("sgca-ck");
+  await expect(
+    page.getByRole("group", { name: /Serum CK · mean/ }),
+  ).toContainText("No CI");
+});
+
+test("switching from the demo to a local file clears attribution and review", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Import dataset" }).click();
+  await page.getByRole("button", { name: "Try sample dataset" }).click();
+  await expect(
+    page.getByRole("button", { name: "Import sample & view charts" }),
+  ).toBeVisible();
+  await page.locator("input[type=file]").setInputFiles({
+    name: "switch.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from("x,y\n1,2\n3,4\n"),
+  });
+  await expect(page.getByLabel("Dataset name")).toHaveValue("switch");
+  await expect(page.getByLabel("Source URL or identifier")).toHaveValue("");
+  await expect(page.getByLabel("License")).toHaveValue("");
+  await expect(page.getByLabel("Metric", { exact: true })).toHaveValue("");
+  await expect(page.getByLabel(/I checked reuse/)).not.toBeChecked();
+  await expect(
+    page.getByRole("button", { name: "Import sample & view charts" }),
+  ).toHaveCount(0);
+});

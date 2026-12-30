@@ -141,6 +141,22 @@ def study(report_id: ID) -> dict:
     return call("study", report_id=report_id)
 
 
+@router.get(
+    "/examples/grid-counts.csv",
+    response_class=Response,
+    responses={200: {"content": {"text/csv": {"schema": {"type": "string"}}}}},
+)
+def sample_csv() -> Response:
+    """Download the built-in non-biological demo without creating an import."""
+    from .sample import sample_bytes
+
+    return Response(
+        sample_bytes(),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="myobench-demo-grid-counts.csv"'},
+    )
+
+
 @router.get("/datasets")
 def datasets() -> list:
     return call("datasets")
@@ -254,6 +270,12 @@ def export_dataset(
 @router.post("/measurements/audit")
 def audit(body: c.AuditRequest) -> dict:
     return call("audit", **body.model_dump())
+
+
+@router.post("/statistics/model-audit")
+def model_audit(body: c.ModelAuditRequest) -> dict:
+    """Audit fixed, already-paired predictions and observations for one published endpoint."""
+    return call("model_audit", **body.model_dump())
 
 
 @router.post("/statistics/summary")

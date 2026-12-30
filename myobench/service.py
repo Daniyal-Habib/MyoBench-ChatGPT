@@ -4,7 +4,7 @@ from typing import Any, Literal, overload
 
 from . import jobs, storage
 from .catalog import PUBLIC_ID, catalog, clinical, studies, digest, genes, review
-from .contracts import ACTIONS, ImportRequest, ReproduceRequest
+from .contracts import ACTIONS, ImportRequest, ModelAuditRequest, ReproduceRequest
 from .evaluation import compare, evaluate
 from .schema import Config
 from .statistics import pareto
@@ -100,6 +100,7 @@ def call(
         "test",
         "correlation",
         "audit",
+        "model_audit",
         "reproduce",
         "reliability",
         "compare",
@@ -137,6 +138,10 @@ def call(action: str, /, **params: Any) -> dict | list:
         if not study:
             raise ValueError("Unknown study")
         return study.model_dump()
+    if action == "model_audit":
+        from .model_audit import audit_model
+
+        return audit_model(ModelAuditRequest.model_validate(params))
     if action in ACTIONS:
         params = ACTIONS[action].model_validate(params).model_dump()
     if action == "reliability":
@@ -160,7 +165,7 @@ def call(action: str, /, **params: Any) -> dict | list:
                         left=i,
                         right=j,
                         blocked_by=[
-                            "Continuous endpoints require matched units, estimands, visits and independent cohorts. Source summaries only."
+                            "Clinical summaries require matched units, estimands, visits and independent cohorts. Source summaries only."
                         ],
                         tests=[],
                         interpretation="Side by side only. No pooled analysis.",

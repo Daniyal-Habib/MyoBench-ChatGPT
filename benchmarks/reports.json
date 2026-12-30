@@ -1552,5 +1552,292 @@
       "species": "human",
       "design": "Retrospective cohort"
     }
+  },
+  {
+    "version": "1.0",
+    "kind": "clinical",
+    "modality": "Other",
+    "source_meta": {
+      "title": "Clinical, demographic and genetic features of pediatric limb-girdle muscular dystrophy in the Çukurova region",
+      "authors": "Güner Özcanyüz D et al.",
+      "year": "2026",
+      "pmid": "42036705",
+      "doi": "10.1186/s13052-026-02270-1",
+      "retrieved": "2026-12-30",
+      "journal": "Italian Journal of Pediatrics",
+      "species": "human",
+      "design": "Retrospective pediatric cohort"
+    },
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13255415/",
+    "id": "sgca-ck",
+    "gene": "SGCA",
+    "title": "LGMD R3 · Pediatric serum CK",
+    "locator": "Table 1, CK (IU/L), Mean, LGMD-R3 column",
+    "cohort": "Çukurova pediatric LGMD-R3 subgroup, six participants in column header",
+    "time": "Retrospective clinical review. CK sampling visit unspecified.",
+    "method": "Serum creatine kinase, printed mean in IU/L",
+    "license": "CC-BY-NC-ND-4.0",
+    "assumptions": [
+      "The subgroup size does not specify the CK denominator. Neither an SD nor a confidence interval is reported. The printed minimum and maximum are not confidence limits.",
+      "The pediatric referral cohort cannot establish population averages. No comparison across subtypes."
+    ],
+    "rows": [
+      {
+        "label": "Serum CK",
+        "category": "Biomarker",
+        "group": "SGCA",
+        "visit": "Record review",
+        "measure": "Serum creatine kinase activity",
+        "statistic": "mean",
+        "unit": "IU/L",
+        "n": null,
+        "estimate": 9166,
+        "locator": "Table 1, CK (IU/L), Mean, LGMD-R3 column"
+      }
+    ]
+  },
+  {
+    "version": "1.0",
+    "kind": "clinical",
+    "modality": "Other",
+    "source_meta": {
+      "title": "Clinical, demographic and genetic features of pediatric limb-girdle muscular dystrophy in the Çukurova region",
+      "authors": "Güner Özcanyüz D et al.",
+      "year": "2026",
+      "pmid": "42036705",
+      "doi": "10.1186/s13052-026-02270-1",
+      "retrieved": "2026-12-30",
+      "journal": "Italian Journal of Pediatrics",
+      "species": "human",
+      "design": "Retrospective pediatric cohort"
+    },
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13255415/",
+    "id": "sgcd-ck",
+    "gene": "SGCD",
+    "title": "LGMD R6 · Pediatric serum CK",
+    "locator": "Table 1, CK (IU/L), Mean, LGMD-R6 column",
+    "cohort": "Çukurova pediatric LGMD-R6 subgroup, six participants in column header",
+    "time": "Retrospective clinical review. CK sampling visit unspecified.",
+    "method": "Serum creatine kinase, printed mean in IU/L",
+    "license": "CC-BY-NC-ND-4.0",
+    "assumptions": [
+      "The subgroup size does not specify the CK denominator. Neither an SD nor a confidence interval is reported. The printed minimum and maximum are not confidence limits.",
+      "The pediatric referral cohort cannot establish population averages. No comparison across subtypes."
+    ],
+    "rows": [
+      {
+        "label": "Serum CK",
+        "category": "Biomarker",
+        "group": "SGCD",
+        "visit": "Record review",
+        "measure": "Serum creatine kinase activity",
+        "statistic": "mean",
+        "unit": "IU/L",
+        "n": null,
+        "estimate": 5708,
+        "locator": "Table 1, CK (IU/L), Mean, LGMD-R6 column"
+      }
+    ]
+  },
+  {
+    "version": "1.0",
+    "kind": "clinical",
+    "modality": "Other",
+    "source_meta": {
+      "title": "Position of glycine substitutions in the triple helix of COL6A1, COL6A2, and COL6A3 is correlated with severity and mode of inheritance in collagen VI myopathies",
+      "authors": "Butterfield RJ et al.",
+      "year": "2013",
+      "pmid": "24038877",
+      "doi": "10.1002/humu.22429",
+      "retrieved": "2026-12-30",
+      "journal": "Human mutation",
+      "species": "human",
+      "design": "Selected clinical series and previously published cases"
+    },
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4520221/",
+    "id": "col6a1-phenotypes",
+    "title": "COL6A1 · Clinical phenotypes",
+    "gene": "COL6A1",
+    "locator": "Table 6, COL6A1 row, UCMD, INT, BM and Total columns",
+    "license": "Facts-only",
+    "cohort": "Selected COL6A1 cases with clinical classification in a collagen VI glycine-substitution series",
+    "time": "Published classification, no common visit",
+    "method": "Reported phenotype counts within one gene, with the printed row total",
+    "assumptions": [
+      "Selected phenotype categories only. Totals include other categories. A dash elsewhere in the source is not a zero.",
+      "Ascertainment and shared families can bias these counts. No population prevalence, independent sampling or prognosis can be inferred."
+    ],
+    "rows": [
+      {
+        "label": "Typical Ullrich",
+        "category": "Phenotype",
+        "group": "COL6A1",
+        "visit": "Case series",
+        "measure": "Cases classified as Typical Ullrich (UCMD)",
+        "statistic": "count",
+        "unit": "cases",
+        "n": 64,
+        "estimate": 17,
+        "locator": "Table 6, COL6A1 row, UCMD column"
+      },
+      {
+        "label": "Intermediate",
+        "category": "Phenotype",
+        "group": "COL6A1",
+        "visit": "Case series",
+        "measure": "Cases classified as Intermediate (INT)",
+        "statistic": "count",
+        "unit": "cases",
+        "n": 64,
+        "estimate": 30,
+        "locator": "Table 6, COL6A1 row, INT column"
+      },
+      {
+        "label": "Bethlem",
+        "category": "Phenotype",
+        "group": "COL6A1",
+        "visit": "Case series",
+        "measure": "Cases classified as Bethlem (BM)",
+        "statistic": "count",
+        "unit": "cases",
+        "n": 64,
+        "estimate": 10,
+        "locator": "Table 6, COL6A1 row, BM column"
+      }
+    ]
+  },
+  {
+    "version": "1.0",
+    "kind": "clinical",
+    "modality": "Other",
+    "source_meta": {
+      "title": "Position of glycine substitutions in the triple helix of COL6A1, COL6A2, and COL6A3 is correlated with severity and mode of inheritance in collagen VI myopathies",
+      "authors": "Butterfield RJ et al.",
+      "year": "2013",
+      "pmid": "24038877",
+      "doi": "10.1002/humu.22429",
+      "retrieved": "2026-12-30",
+      "journal": "Human mutation",
+      "species": "human",
+      "design": "Selected clinical series and previously published cases"
+    },
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4520221/",
+    "id": "col6a2-phenotypes",
+    "title": "COL6A2 · Clinical phenotypes",
+    "gene": "COL6A2",
+    "locator": "Table 6, COL6A2 row, UCMD, INT, BM and Total columns",
+    "license": "Facts-only",
+    "cohort": "Selected COL6A2 cases with clinical classification in a collagen VI glycine-substitution series",
+    "time": "Published classification, no common visit",
+    "method": "Reported phenotype counts within one gene, with the printed row total",
+    "assumptions": [
+      "Selected phenotype categories only. Totals include other categories. A dash elsewhere in the source is not a zero.",
+      "Ascertainment and shared families can bias these counts. No population prevalence, independent sampling or prognosis can be inferred."
+    ],
+    "rows": [
+      {
+        "label": "Typical Ullrich",
+        "category": "Phenotype",
+        "group": "COL6A2",
+        "visit": "Case series",
+        "measure": "Cases classified as Typical Ullrich (UCMD)",
+        "statistic": "count",
+        "unit": "cases",
+        "n": 18,
+        "estimate": 9,
+        "locator": "Table 6, COL6A2 row, UCMD column"
+      },
+      {
+        "label": "Intermediate",
+        "category": "Phenotype",
+        "group": "COL6A2",
+        "visit": "Case series",
+        "measure": "Cases classified as Intermediate (INT)",
+        "statistic": "count",
+        "unit": "cases",
+        "n": 18,
+        "estimate": 6,
+        "locator": "Table 6, COL6A2 row, INT column"
+      },
+      {
+        "label": "Bethlem",
+        "category": "Phenotype",
+        "group": "COL6A2",
+        "visit": "Case series",
+        "measure": "Cases classified as Bethlem (BM)",
+        "statistic": "count",
+        "unit": "cases",
+        "n": 18,
+        "estimate": 2,
+        "locator": "Table 6, COL6A2 row, BM column"
+      }
+    ]
+  },
+  {
+    "version": "1.0",
+    "kind": "clinical",
+    "modality": "Other",
+    "source_meta": {
+      "title": "Position of glycine substitutions in the triple helix of COL6A1, COL6A2, and COL6A3 is correlated with severity and mode of inheritance in collagen VI myopathies",
+      "authors": "Butterfield RJ et al.",
+      "year": "2013",
+      "pmid": "24038877",
+      "doi": "10.1002/humu.22429",
+      "retrieved": "2026-12-30",
+      "journal": "Human mutation",
+      "species": "human",
+      "design": "Selected clinical series and previously published cases"
+    },
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4520221/",
+    "id": "col6a3-phenotypes",
+    "title": "COL6A3 · Clinical phenotypes",
+    "gene": "COL6A3",
+    "locator": "Table 6, COL6A3 row, UCMD, INT, BM and Total columns",
+    "license": "Facts-only",
+    "cohort": "Selected COL6A3 cases with clinical classification in a collagen VI glycine-substitution series",
+    "time": "Published classification, no common visit",
+    "method": "Reported phenotype counts within one gene, with the printed row total",
+    "assumptions": [
+      "Selected phenotype categories only. Totals include other categories. A dash elsewhere in the source is not a zero.",
+      "Ascertainment and shared families can bias these counts. No population prevalence, independent sampling or prognosis can be inferred."
+    ],
+    "rows": [
+      {
+        "label": "Typical Ullrich",
+        "category": "Phenotype",
+        "group": "COL6A3",
+        "visit": "Case series",
+        "measure": "Cases classified as Typical Ullrich (UCMD)",
+        "statistic": "count",
+        "unit": "cases",
+        "n": 21,
+        "estimate": 6,
+        "locator": "Table 6, COL6A3 row, UCMD column"
+      },
+      {
+        "label": "Intermediate",
+        "category": "Phenotype",
+        "group": "COL6A3",
+        "visit": "Case series",
+        "measure": "Cases classified as Intermediate (INT)",
+        "statistic": "count",
+        "unit": "cases",
+        "n": 21,
+        "estimate": 5,
+        "locator": "Table 6, COL6A3 row, INT column"
+      },
+      {
+        "label": "Bethlem",
+        "category": "Phenotype",
+        "group": "COL6A3",
+        "visit": "Case series",
+        "measure": "Cases classified as Bethlem (BM)",
+        "statistic": "count",
+        "unit": "cases",
+        "n": 21,
+        "estimate": 7,
+        "locator": "Table 6, COL6A3 row, BM column"
+      }
+    ]
   }
 ]
