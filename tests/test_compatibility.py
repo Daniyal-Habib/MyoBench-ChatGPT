@@ -4,6 +4,8 @@ import asyncio
 import csv
 import io
 import json
+import sys
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -32,7 +34,22 @@ def test_frozen_report(key):
     assert digest(studies()[key].model_dump()) == original["input"]
     result = call("reproduce", report_id=key)
     assert result["sha256"] == original["input"]
-    assert digest(result) == original["output"]
+    if sys.platform == "darwin" or result.get("kind") == "clinical":
+        assert digest(result) == original["output"]
+    else:
+        # SciPy quantiles depend on libm. Compare only these limits numerically and
+        # require the exact original hash for every other field, including all flags.
+        intervals = json.loads((Path(__file__).parent / "fixtures/v0.2.0-intervals.json").read_bytes())
+        reference = deepcopy(result)
+        for row in reference["rows"]:
+            if row["ci"] is None:
+                continue
+            expected = intervals[f"{row['events']}/{row['n']}"]
+            for name, bounds in zip(("ci", "sensitivity"), expected, strict=True):
+                assert row[name] == pytest.approx(bounds, abs=1e-12, rel=0)
+                row[name] = bounds
+        assert digest(reference) == original["output"]
+        assert digest(result) == digest(call("reproduce", report_id=key))
 
 
 def test_v2_routes_and_mcp_contracts():
