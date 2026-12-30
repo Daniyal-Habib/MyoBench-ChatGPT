@@ -4,7 +4,7 @@ from typing import Any, Literal, overload
 
 from . import jobs, storage
 from .catalog import PUBLIC_ID, catalog, clinical, studies, digest, genes, review
-from .contracts import ACTIONS, ImportRequest
+from .contracts import ACTIONS, ImportRequest, ReproduceRequest
 from .evaluation import compare, evaluate
 from .schema import Config
 from .statistics import pareto
@@ -70,6 +70,15 @@ def reproduce(
     )
 
 
+def reliability(report_id: str) -> dict:
+    """Audit one fixed report without deriving missing endpoints or pooling groups."""
+    result = reproduce(report_id)
+    summary = {k: result[k] for k in ("id", "summary", "warnings", "source", "sha256")}
+    if result.get("kind") == "clinical":
+        summary["endpoints"] = result["rows"]
+    return summary
+
+
 @overload
 def call(
     action: Literal["genes", "studies", "datasets", "versions", "experiments", "events", "batch"],
@@ -92,6 +101,7 @@ def call(
         "correlation",
         "audit",
         "reproduce",
+        "reliability",
         "compare",
         "pareto",
         "settings",
@@ -129,6 +139,8 @@ def call(action: str, /, **params: Any) -> dict | list:
         return study.model_dump()
     if action in ACTIONS:
         params = ACTIONS[action].model_validate(params).model_dump()
+    if action == "reliability":
+        return reliability(ReproduceRequest.model_validate(params).report_id)
     if action == "reproduce":
         return reproduce(**params)
     if action in ("compare", "pareto"):
@@ -211,6 +223,29 @@ def call(action: str, /, **params: Any) -> dict | list:
 
         if action == "import":
             params = ImportRequest.model_validate(params).model_dump()
+        if action == "quality":
+            key = params["dataset_id"]
+            profile = datasets.call("quality", dataset_id=key)
+            assert isinstance(profile, dict)
+            meta = datasets.dataset(key)
+            # Older persisted quality records predate the role and percentage fields.
+            for column in profile["columns"].values():
+                column["missing_percent"] = 100 * column["missing"] / profile["row_count"]
+            return profile | {
+                "dataset_id": key,
+                "name": meta["name"],
+                "version": meta["version"],
+                "source": meta["source"],
+                "license": meta["license"],
+                "sha256": meta["sha256"],
+                "analytical_sha256": meta.get("analytical_sha256"),
+                "classification": meta["classification"],
+                "verification": meta.get("verification"),
+                "roles": meta.get("roles", {}),
+                "preset": meta.get("preset", "custom"),
+                "units": meta.get("units", {}),
+                "numeric_columns": meta["numeric_columns"],
+            }
         return datasets.call(action, **params)
     if action in ("summary", "confidence", "correlation", "test", "audit"):
         from . import analysis

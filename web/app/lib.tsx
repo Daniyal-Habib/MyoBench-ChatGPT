@@ -1,4 +1,5 @@
 "use client";
+import type { MappingPreset, ColumnRoles } from "./datasetMapping";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
@@ -14,6 +15,11 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 export type Rec = Record<string, unknown>;
 export type DataRow = Record<string, string | number | null | boolean>;
+export interface Rows {
+  columns: string[];
+  rows: DataRow[];
+  total: number;
+}
 export interface Gene {
   symbol: string;
   subtype: string;
@@ -47,6 +53,8 @@ export interface Gene {
   }[];
 }
 export interface Dataset {
+  preset?: MappingPreset;
+  roles?: ColumnRoles;
   id: string;
   name: string;
   category: string;
@@ -109,6 +117,8 @@ export interface Benchmark {
   model: { curve?: { predicted: number; observed: number }[] };
 }
 export interface Quality {
+  preset?: MappingPreset;
+  roles?: ColumnRoles;
   row_count: number;
   column_count: number;
   missing: number;
@@ -132,7 +142,19 @@ export interface Experiment {
   error: string | null;
   archived: boolean;
 }
-export interface Settings {
+export interface ComputeInfo {
+  device: "cpu" | "cuda" | "mps";
+  cuda_available: boolean;
+  mps_available: boolean;
+  torch_available: boolean;
+  fallback_reason: string | null;
+}
+export interface Settings extends Preferences {
+  compute: ComputeInfo;
+  storage: string;
+  version: string;
+}
+export interface Preferences {
   level: number;
   theme: "light" | "dark" | "system";
   precision: number;

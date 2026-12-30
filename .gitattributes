@@ -1,0 +1,5 @@
+# Keep reference bytes and source hashes identical on Windows, macOS and Linux.
+* text=auto eol=lf
+benchmarks/** text eol=lf
+*.png binary
+*.ps1 text eol=crlf

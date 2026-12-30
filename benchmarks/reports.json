@@ -1262,5 +1262,295 @@
       "species": "human",
       "design": "clinical trial, phase iii; research support, non-u.s. gov't; research-article; multicenter study; randomized controlled trial; journal article"
     }
+  },
+  {
+    "id": "capn3-spirometry",
+    "title": "LGMD R1 · Baseline spirometry",
+    "version": "1.0",
+    "kind": "clinical",
+    "locator": "Table 3, All column under mutations, respiratory rows",
+    "cohort": "LGMD2A natural history cohort, all study centers",
+    "time": "At inclusion",
+    "method": "Standardized spirometry, percent predicted",
+    "assumptions": [
+      "The table lists 85 people overall without respiratory endpoint counts. Missing n prevents deriving intervals.",
+      "Both measures describe the same study population and cannot be treated as independent."
+    ],
+    "rows": [
+      {
+        "label": "FVC",
+        "group": "All",
+        "visit": "Inclusion",
+        "unit": "%",
+        "n": null,
+        "estimate": 78.4,
+        "sd": 21.4,
+        "locator": "Table 3, All column under mutations, respiratory rows",
+        "measure": "Forced vital capacity as percent predicted",
+        "category": "Function",
+        "statistic": "mean"
+      },
+      {
+        "label": "FEV1",
+        "group": "All",
+        "visit": "Inclusion",
+        "unit": "%",
+        "n": null,
+        "estimate": 86.1,
+        "sd": 22.9,
+        "locator": "Table 3, All column under mutations, respiratory rows",
+        "measure": "Forced expiratory volume in one second as percent predicted",
+        "category": "Function",
+        "statistic": "mean"
+      }
+    ],
+    "gene": "CAPN3",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4818744/",
+    "license": "CC-BY-NC-ND-4.0",
+    "modality": "Other",
+    "source_meta": {
+      "title": "Natural history of LGMD2A for delineating outcome measures in clinical trials",
+      "authors": "Richard I et al.",
+      "year": "2016",
+      "pmid": "27081656",
+      "doi": "10.1002/acn3.287",
+      "retrieved": "2026-12-30",
+      "journal": "Ann Clin Transl Neurol",
+      "species": "human",
+      "design": "Multicenter natural history study"
+    }
+  },
+  {
+    "id": "dysf-fvc",
+    "title": "LGMD R2 · Paired spirometry visits",
+    "version": "1.0",
+    "kind": "clinical",
+    "locator": "Table 3, Respiratory, % predicted FVC",
+    "cohort": "International Clinical Outcome Study for dysferlinopathy, tested at both visits",
+    "time": "Baseline and year 3",
+    "method": "Spirometry, forced vital capacity as percent predicted",
+    "assumptions": [
+      "The same 162 participants contribute to both visits. No paired change interval can be derived from these marginal SDs alone.",
+      "The paired subset excludes participants with incomplete follow-up. The cohort spans dysferlinopathy presentations."
+    ],
+    "rows": [
+      {
+        "label": "FVC",
+        "group": "Paired subset",
+        "visit": "Baseline",
+        "unit": "%",
+        "n": 162,
+        "estimate": 90,
+        "sd": 18,
+        "locator": "Table 3, Respiratory, % predicted FVC",
+        "measure": "Forced vital capacity as percent predicted",
+        "category": "Function",
+        "statistic": "mean"
+      },
+      {
+        "label": "FVC",
+        "group": "Paired subset",
+        "visit": "Year 3",
+        "unit": "%",
+        "n": 162,
+        "estimate": 88,
+        "sd": 19,
+        "locator": "Table 3, Respiratory, % predicted FVC",
+        "measure": "Forced vital capacity as percent predicted",
+        "category": "Function",
+        "statistic": "mean"
+      }
+    ],
+    "gene": "DYSF",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9311426/",
+    "license": "CC-BY-NC-ND-4.0",
+    "modality": "Other",
+    "source_meta": {
+      "title": "Cardiac and pulmonary findings in dysferlinopathy: A 3-year, longitudinal study",
+      "authors": "Moore U et al.",
+      "year": "2022",
+      "pmid": "35179231",
+      "doi": "10.1002/mus.27524",
+      "retrieved": "2026-12-30",
+      "journal": "Muscle Nerve",
+      "species": "human",
+      "design": "Longitudinal observational study"
+    }
+  },
+  {
+    "id": "sgcg-fvc",
+    "title": "LGMD R5 · Respiratory assessment",
+    "version": "1.0",
+    "kind": "clinical",
+    "locator": "Table 3, Respiratory functions",
+    "cohort": "Bulgarian LGMD 2C/R5 cohort, respiratory subset",
+    "time": "Study assessment, visit timing unspecified",
+    "method": "Forced vital capacity percentage as printed",
+    "assumptions": [
+      "The 48 participants are the respiratory assessment subset. No dispersion or interval was supplied for this mean.",
+      "The table does not specify the percentage reference equation. Do not equate with other FVC scales or generalize beyond this cohort."
+    ],
+    "rows": [
+      {
+        "label": "FVC",
+        "group": "Respiratory subset",
+        "visit": "Study assessment",
+        "unit": "%",
+        "n": 48,
+        "estimate": 70,
+        "sd": null,
+        "locator": "Table 3, Respiratory functions",
+        "measure": "Forced vital capacity, reported percent",
+        "category": "Function",
+        "statistic": "mean"
+      }
+    ],
+    "gene": "SGCG",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11431404/",
+    "license": "CC-BY-4.0",
+    "modality": "Other",
+    "source_meta": {
+      "title": "Phenotypic Variability of LGMD 2C/R5 in a Genetically Homogenous Group of Bulgarian Muslim Roma",
+      "authors": "Taneva A et al.",
+      "year": "2024",
+      "pmid": "39336735",
+      "doi": "10.3390/genes15091144",
+      "retrieved": "2026-12-30",
+      "journal": "Genes (Basel)",
+      "species": "human",
+      "design": "Observational cohort"
+    }
+  },
+  {
+    "id": "capn3-ck",
+    "title": "LGMD R1 · Serum CK in western Sicily",
+    "version": "1.0",
+    "kind": "clinical",
+    "locator": "Table 2, Level of CK (U/L), CAPN3 column",
+    "cohort": "Western Sicily LGMD cohort, published CAPN3 subgroup",
+    "time": "Retrospective records, CK sampling time unspecified",
+    "method": "Serum creatine kinase, subgroup mean and SD",
+    "assumptions": [
+      "Table 2 gives the subgroup size but no CK-specific denominator. No interval is derived.",
+      "Use the authors’ subgroup labels. Clinical and molecular diagnoses vary in certainty. CK sampling conditions may differ."
+    ],
+    "rows": [
+      {
+        "label": "Serum CK",
+        "group": "CAPN3",
+        "visit": "Record review",
+        "unit": "U/L",
+        "n": null,
+        "estimate": 1907.8,
+        "sd": 2076.5,
+        "locator": "Table 2, Level of CK (U/L), CAPN3 column",
+        "measure": "Serum creatine kinase activity",
+        "category": "Biomarker",
+        "statistic": "mean"
+      }
+    ],
+    "gene": "CAPN3",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12386104/",
+    "license": "CC-BY-4.0",
+    "modality": "Other",
+    "source_meta": {
+      "title": "Genetic and Clinical Spectrum of Limb–Girdle Muscular Dystrophies in Western Sicily",
+      "authors": "Rini N et al.",
+      "year": "2025",
+      "pmid": "40870035",
+      "doi": "10.3390/genes16080987",
+      "retrieved": "2026-12-30",
+      "journal": "Genes (Basel)",
+      "species": "human",
+      "design": "Retrospective cohort"
+    }
+  },
+  {
+    "id": "dysf-ck",
+    "title": "LGMD R2 · Serum CK in western Sicily",
+    "version": "1.0",
+    "kind": "clinical",
+    "locator": "Table 2, Level of CK (U/L), DYSF column",
+    "cohort": "Western Sicily LGMD cohort, published DYSF subgroup",
+    "time": "Retrospective records, CK sampling time unspecified",
+    "method": "Serum creatine kinase, subgroup mean and SD",
+    "assumptions": [
+      "Table 2 gives the subgroup size but no CK-specific denominator. No interval is derived.",
+      "Use the authors’ subgroup labels. Clinical and molecular diagnoses vary in certainty. CK sampling conditions may differ."
+    ],
+    "rows": [
+      {
+        "label": "Serum CK",
+        "group": "DYSF",
+        "visit": "Record review",
+        "unit": "U/L",
+        "n": null,
+        "estimate": 4000,
+        "sd": 1414.2,
+        "locator": "Table 2, Level of CK (U/L), DYSF column",
+        "measure": "Serum creatine kinase activity",
+        "category": "Biomarker",
+        "statistic": "mean"
+      }
+    ],
+    "gene": "DYSF",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12386104/",
+    "license": "CC-BY-4.0",
+    "modality": "Other",
+    "source_meta": {
+      "title": "Genetic and Clinical Spectrum of Limb–Girdle Muscular Dystrophies in Western Sicily",
+      "authors": "Rini N et al.",
+      "year": "2025",
+      "pmid": "40870035",
+      "doi": "10.3390/genes16080987",
+      "retrieved": "2026-12-30",
+      "journal": "Genes (Basel)",
+      "species": "human",
+      "design": "Retrospective cohort"
+    }
+  },
+  {
+    "id": "ano5-ck",
+    "title": "LGMD R12 · Serum CK in western Sicily",
+    "version": "1.0",
+    "kind": "clinical",
+    "locator": "Table 2, Level of CK (U/L), ANO5 column",
+    "cohort": "Western Sicily LGMD cohort, published ANO5 subgroup",
+    "time": "Retrospective records, CK sampling time unspecified",
+    "method": "Serum creatine kinase, subgroup mean and SD",
+    "assumptions": [
+      "The subgroup contains only two people. The CK-specific denominator is unavailable. Withhold intervals and do not generalize.",
+      "Use the authors’ subgroup labels. Clinical and molecular diagnoses vary in certainty. CK sampling conditions may differ."
+    ],
+    "rows": [
+      {
+        "label": "Serum CK",
+        "group": "ANO5",
+        "visit": "Record review",
+        "unit": "U/L",
+        "n": null,
+        "estimate": 2649,
+        "sd": 496.4,
+        "locator": "Table 2, Level of CK (U/L), ANO5 column",
+        "measure": "Serum creatine kinase activity",
+        "category": "Biomarker",
+        "statistic": "mean"
+      }
+    ],
+    "gene": "ANO5",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12386104/",
+    "license": "CC-BY-4.0",
+    "modality": "Other",
+    "source_meta": {
+      "title": "Genetic and Clinical Spectrum of Limb–Girdle Muscular Dystrophies in Western Sicily",
+      "authors": "Rini N et al.",
+      "year": "2025",
+      "pmid": "40870035",
+      "doi": "10.3390/genes16080987",
+      "retrieved": "2026-12-30",
+      "journal": "Genes (Basel)",
+      "species": "human",
+      "design": "Retrospective cohort"
+    }
   }
 ]

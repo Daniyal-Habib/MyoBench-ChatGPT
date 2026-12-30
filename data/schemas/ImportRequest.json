@@ -60,6 +60,47 @@
       "default": null,
       "title": "Parent Id"
     },
+    "preset": {
+      "default": "custom",
+      "description": "Starting layout for role assignment. Only explicit roles apply.",
+      "enum": [
+        "custom",
+        "estimate_ci",
+        "counts",
+        "longitudinal"
+      ],
+      "title": "Preset",
+      "type": "string"
+    },
+    "roles": {
+      "additionalProperties": {
+        "maxLength": 350,
+        "minLength": 1,
+        "type": "string"
+      },
+      "description": "Role to final column name after renaming. Each role needs its own column.",
+      "examples": [
+        {
+          "lower": "low",
+          "metric": "estimate",
+          "unit": "scale",
+          "upper": "high"
+        }
+      ],
+      "propertyNames": {
+        "enum": [
+          "metric",
+          "denominator",
+          "lower",
+          "upper",
+          "group",
+          "year",
+          "unit"
+        ]
+      },
+      "title": "Roles",
+      "type": "object"
+    },
     "source": {
       "maxLength": 350,
       "minLength": 1,

@@ -56,7 +56,7 @@ def inspect_dataset(dataset_id: ID) -> dict[str, Any]:
 
 @mcp.tool(annotations=read)
 def get_dataset_quality(dataset_id: ID) -> dict[str, Any]:
-    """Inspect omissions, duplicates and distribution summaries."""
+    """Read a versioned quality audit including mapped roles, units, missing percentages and duplicates."""
     return call("quality", dataset_id=dataset_id)
 
 
@@ -126,9 +126,8 @@ def compare_benchmark_reports(report_ids: Reports) -> dict[str, Any]:
 
 @mcp.tool(annotations=read)
 def analyze_benchmark_reliability(report_id: ID) -> dict[str, Any]:
-    """Inspect reproduction status, omissions and limitations."""
-    out = reproduce_benchmark(report_id)
-    return {k: out[k] for k in ("id", "summary", "warnings", "source")}
+    """Inspect omissions, source hash and limitations, with visit-level clinical summaries when available."""
+    return call("reliability", report_id=report_id)
 
 
 @mcp.tool(annotations=read)

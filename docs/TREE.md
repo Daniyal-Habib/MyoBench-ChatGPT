@@ -1,6 +1,6 @@
 # Repository inventory
 
-The source release contains 100 files. Local databases, uploaded tables, virtual environments, dependency caches and compiled assets stay outside the archive. See the [architecture](../ARCHITECTURE.md) for responsibilities and data flow.
+The source release contains 136 files. Local databases, uploaded tables, virtual environments, dependency caches and compiled assets stay outside the archive. See the [architecture](../ARCHITECTURE.md) for responsibilities and data flow.
 
 ```text
 MyoBench/
@@ -29,6 +29,7 @@ MyoBench/
 ├── docs/
 │   ├── audit.png
 │   ├── clinical.png
+│   ├── natural-history.png
 │   ├── openapi.json
 │   ├── overview.png
 │   ├── public.png
@@ -60,41 +61,73 @@ MyoBench/
 │   └── verification.py
 ├── scripts/
 │   ├── build.sh
+│   ├── checksums.py
 │   ├── common.sh
 │   ├── contracts.py
 │   ├── dev.sh
 │   ├── doctor.sh
 │   ├── profile.py
+│   ├── run.py
 │   ├── setup.sh
 │   ├── stop.sh
 │   ├── test.sh
+│   ├── verify_clinical.py
 │   └── verify_public.py
 ├── tests/
 │   ├── e2e/
 │   │   └── workbench.cjs
+│   ├── fixtures/
+│   │   └── v0.2.0.json
 │   ├── test_analysis.py
 │   ├── test_catalog.py
 │   ├── test_clinical_public.py
+│   ├── test_compatibility.py
 │   ├── test_contracts.py
 │   ├── test_datasets.py
 │   ├── test_evaluation.py
 │   ├── test_interfaces.py
 │   ├── test_jobs.py
 │   ├── test_performance.py
+│   ├── test_release_v3.py
+│   ├── test_runtime.py
 │   └── test_statistics.py
 ├── web/
 │   ├── app/
-│   │   ├── builder.tsx
+│   │   ├── components/
+│   │   │   ├── BackupGuide.tsx
+│   │   │   ├── BenchmarkCompare.tsx
+│   │   │   ├── BenchmarkWorkspace.tsx
+│   │   │   ├── ClinicalOutcomes.tsx
+│   │   │   ├── ColumnRolesEditor.tsx
+│   │   │   ├── ComputeStatus.tsx
+│   │   │   ├── DataQuality.tsx
+│   │   │   ├── DatasetExplorer.tsx
+│   │   │   ├── DatasetGrid.tsx
+│   │   │   ├── DatasetImporter.tsx
+│   │   │   ├── DatasetPicker.tsx
+│   │   │   ├── Distribution.tsx
+│   │   │   ├── ExperimentHistory.tsx
+│   │   │   ├── GeneExplorer.tsx
+│   │   │   ├── MeasurementAuditor.tsx
+│   │   │   ├── MolecularProperties.tsx
+│   │   │   ├── Overview.tsx
+│   │   │   ├── ParetoView.tsx
+│   │   │   ├── PublicCoverage.tsx
+│   │   │   ├── RateOutcomes.tsx
+│   │   │   ├── ReportBuilder.tsx
+│   │   │   ├── StatisticalAnalysis.tsx
+│   │   │   ├── StudyLibrary.tsx
+│   │   │   ├── StudySelection.tsx
+│   │   │   ├── StudyTable.tsx
+│   │   │   └── WorkspaceSettings.tsx
 │   │   ├── charts.tsx
+│   │   ├── datasetMapping.ts
 │   │   ├── diagnostics.tsx
 │   │   ├── globals.css
 │   │   ├── icon.svg
 │   │   ├── layout.tsx
 │   │   ├── lib.tsx
-│   │   ├── outcomes.tsx
-│   │   ├── page.tsx
-│   │   ├── research.tsx
-│   │   └── workspace.tsx
+│   │   └── page.tsx
 │   ├── tests/
 │   │   ├── ui.test.ts
 │   │   └── workbench.spec.ts
@@ -105,17 +138,22 @@ MyoBench/
 │   ├── playwright.config.ts
 │   ├── postcss.config.mjs
 │   └── tsconfig.json
+├── .dockerignore
+├── .gitattributes
 ├── .gitignore
 ├── ARCHITECTURE.md
 ├── CHANGELOG.md
 ├── CONTRACTS.md
 ├── CONTRIBUTING.md
 ├── DECISIONS.md
+├── docker-compose.yml
+├── Dockerfile
 ├── IMPLEMENTATION_PLAN.md
 ├── LICENSE
 ├── PROGRESS.md
 ├── pyproject.toml
 ├── README.md
+├── run.ps1
 ├── run.sh
 ├── SCIENTIFIC_METHODS.md
 ├── TEST_RESULTS.md

@@ -12,6 +12,10 @@ Columns = Annotated[list[Text], Field(min_length=1, max_length=32)]
 Reports = Annotated[list[ID], Field(min_length=1, max_length=24)]
 
 
+ColumnRole = Literal["metric", "denominator", "lower", "upper", "group", "year", "unit"]
+MappingPreset = Literal["custom", "estimate_ci", "counts", "longitudinal"]
+
+
 class ImportRequest(Strict):
     """Apply a column mapping to a staged file without altering the original."""
 
@@ -26,6 +30,21 @@ class ImportRequest(Strict):
     types: dict[Text, Literal["number", "text"]] = Field(default_factory=dict)
     metadata: dict[Text, Text] = Field(default_factory=dict)
     parent_id: ID | None = None
+    preset: MappingPreset = Field(
+        default="custom", description="Starting layout for role assignment. Only explicit roles apply."
+    )
+    roles: dict[ColumnRole, Text] = Field(
+        default_factory=dict,
+        description="Role to final column name after renaming. Each role needs its own column.",
+        examples=[{"metric": "estimate", "lower": "low", "upper": "high", "unit": "scale"}],
+    )
+
+    @model_validator(mode="after")
+    def separate_roles(self) -> Self:
+        """Do not let one value stand in for multiple measurements."""
+        if len(set(self.roles.values())) != len(self.roles):
+            raise ValueError("Assign each role to a distinct column after renaming")
+        return self
 
 
 class StatsRequest(Strict):

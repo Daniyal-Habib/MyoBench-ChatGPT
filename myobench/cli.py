@@ -1,7 +1,7 @@
 """Typer command-line interface. Put --json before the command for machine-readable output."""
 
 import json
-import os
+import subprocess
 import sys
 import time
 from contextlib import nullcontext
@@ -14,7 +14,7 @@ from rich.console import Console
 
 from .catalog import ROOT, dump, register
 from .contracts import ExperimentRequest
-from .exports import render
+from .exports import render, render_quality
 from .service import call
 
 app = typer.Typer(no_args_is_help=True, pretty_exceptions_enable=False)
@@ -70,8 +70,11 @@ def command(group: typer.Typer, name: str) -> Callable:
 
 @command(app, "start")
 def start(ctx: typer.Context) -> None:
-    """Start the local app with the same checks as ./run.sh."""
-    os.execv(str(ROOT / "run.sh"), [str(ROOT / "run.sh")])
+    """Start the local application from a source checkout on any supported OS."""
+    launcher = ROOT / "scripts" / "run.py"
+    if not launcher.is_file():
+        raise ValueError("Start the web app from a MyoBench source checkout")
+    raise typer.Exit(subprocess.call([sys.executable, str(launcher)], cwd=ROOT))
 
 
 @command(app, "doctor")
@@ -118,6 +121,22 @@ def validate(ctx: typer.Context, dataset_id: str) -> dict:
     return call("quality", dataset_id=dataset_id)
 
 
+@command(datasets, "quality")
+def quality(
+    ctx: typer.Context, dataset_id: str, format: str = "json", output: Path | None = None
+) -> dict:
+    """Inspect the dataset quality audit or export it to a new JSON or CSV file."""
+    audit = call("quality", dataset_id=dataset_id)
+    if output is None and format == "json":
+        return audit
+    if output is None:
+        raise ValueError("Specify --output to save a CSV quality report")
+    data = render_quality(audit, format)
+    with output.open("xb") as f:
+        f.write(data)
+    return {"path": str(output), "bytes": len(data)}
+
+
 @command(datasets, "import")
 def load(
     ctx: typer.Context,
@@ -130,6 +149,9 @@ def load(
     mapping: str = "{}",
     units: str = "{}",
     parent_id: str | None = None,
+    types: str = typer.Option("{}", help="JSON mapping of final column names to number or text."),
+    roles: str = typer.Option("{}", help="JSON mapping of roles to final column names."),
+    preset: str = typer.Option("custom", help="custom, estimate_ci, counts or longitudinal."),
 ) -> dict:
     """Import a local aggregate table with explicit provenance and optional JSON maps."""
     if path.stat().st_size > 16_000_000:
@@ -146,6 +168,9 @@ def load(
         mapping=json.loads(mapping),
         units=json.loads(units),
         parent_id=parent_id,
+        types=json.loads(types),
+        roles=json.loads(roles),
+        preset=preset,
     )
 
 
@@ -181,6 +206,12 @@ def confidence(
 @command(stats, "audit")
 def audit(ctx: typer.Context, dataset_id: str, unit: str | None = None) -> dict:
     return call("audit", dataset_id=dataset_id, unit=unit)
+
+
+@command(benchmarks, "reliability")
+def reliability(ctx: typer.Context, report_id: str) -> dict:
+    """Read the source-linked audit and any published endpoint summaries by visit."""
+    return call("reliability", report_id=report_id)
 
 
 @command(benchmarks, "reproduce")

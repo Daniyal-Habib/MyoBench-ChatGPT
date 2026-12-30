@@ -9,6 +9,7 @@ from pathlib import Path
 from threading import Lock
 from typing import Any
 
+from . import __version__
 from .catalog import dump, digest
 from .contracts import Composition
 
@@ -38,6 +39,48 @@ def csv_line(values: Iterable[Any]) -> str:
 
     csv.writer(out).writerow(map(cell, values))
     return out.getvalue()
+
+
+def render_quality(audit: dict, format: str) -> bytes:
+    """Export an immutable dataset's quality profile without exporting observation rows."""
+    if format == "json":
+        return dump(audit).encode("utf-8")
+    if format != "csv":
+        raise ValueError("Quality export requires csv or json")
+    common = (
+        "dataset_id",
+        "name",
+        "version",
+        "sha256",
+        "analytical_sha256",
+        "source",
+        "license",
+        "classification",
+        "verification",
+        "preset",
+        "row_count",
+        "column_count",
+        "duplicates",
+        "completeness",
+    )
+    fields = ("count", "missing", "missing_percent", "unique", "constant", "outliers")
+    lines = [csv_line([*common, "column", "role", "unit", "type", *fields, "missing_rows_first_50"])]
+    roles = {column: role for role, column in audit["roles"].items()}
+    for name, item in audit["columns"].items():
+        lines.append(
+            csv_line(
+                [
+                    *(audit[k] for k in common),
+                    name,
+                    roles.get(name),
+                    audit["units"].get(name),
+                    "number" if name in audit["numeric_columns"] else "text",
+                    *(item.get(k) for k in fields),
+                    dump(item.get("missing_rows", [])),
+                ]
+            )
+        )
+    return "".join(lines).encode("utf-8")
 
 
 def _flat(value: Any, path: str = "") -> Iterator[tuple[str, Any]]:
@@ -302,7 +345,7 @@ def _markdown(exp: dict) -> bytes:
             html.escape(_show(value).replace("\n", " ").replace("\r", " ")),
         )
 
-    lines = ["# " + quote(exp["name"]), "", "MyoBench 0.2.0 • Retrospective analysis"]
+    lines = ["# " + quote(exp["name"]), "", f"MyoBench {__version__} • Retrospective analysis"]
     for title, head, rows in _sections(exp):
         if rows:
             lines += [
@@ -321,7 +364,9 @@ def _html(exp: dict) -> bytes:
         return html.escape(_show(value))
 
     parts = [
-        '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MyoBench</title><style>body{margin:auto;max-width:940px;padding:4%;color:#1a293c;font:14px/1.45 system-ui}small{color:#146451}h2{color:#146451;break-after:avoid}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:7px;border-bottom:1px solid #ddd;overflow-wrap:anywhere}th{background:#edf4f2}tr{break-inside:avoid}meter{width:88px;margin-left:8px;accent-color:#146451}</style><body><small>MYOBENCH / 0.2.0 &nbsp; RETROSPECTIVE ANALYSIS</small><h1>'
+        '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MyoBench</title><style>body{margin:auto;max-width:940px;padding:4%;color:#1a293c;font:14px/1.45 system-ui}small{color:#146451}h2{color:#146451;break-after:avoid}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:7px;border-bottom:1px solid #ddd;overflow-wrap:anywhere}th{background:#edf4f2}tr{break-inside:avoid}meter{width:88px;margin-left:8px;accent-color:#146451}</style><body><small>MYOBENCH / '
+        + __version__
+        + " &nbsp; RETROSPECTIVE ANALYSIS</small><h1>"
         + quote(exp["name"])
         + "</h1>"
     ]
@@ -409,7 +454,7 @@ def _pdf(exp: dict) -> bytes:
         canvas.setFont("MBB", 9)
         canvas.drawString(48, A4[1] - 38, "MYOBENCH    /    RETROSPECTIVE ANALYSIS")
         canvas.setFont("MB", 8)
-        canvas.drawString(48, 30, "MyoBench 0.2.0    /    " + exp["id"])
+        canvas.drawString(48, 30, f"MyoBench {__version__}    /    " + exp["id"])
         canvas.drawRightString(A4[0] - 48, 30, f"Page {doc.page}")
 
     story = [para(exp["name"], 16, True)]

@@ -89,7 +89,7 @@ def annotation_check(dataset_id: str) -> dict[str, Any]:
 def catalog() -> dict[str, Report]:
     out = builtins.copy()
     for f in (home() / "imports").glob("*.json"):
-        record = json.loads(f.read_text())
+        record = json.loads(f.read_bytes())
         r = Report.model_validate(record["report"])
         if (
             r.gene not in genes
@@ -116,7 +116,7 @@ def review(r: Report | ClinicalReport) -> dict:
             "sha256": digest((clinical[r.id] if r.id in clinical else builtins[r.id]).model_dump()),
         }
     f = home() / "imports" / (r.id + ".json")
-    return json.loads(f.read_text())["review"] if f.exists() else {}
+    return json.loads(f.read_bytes())["review"] if f.exists() else {}
 
 
 def from_table(records: list[dict]) -> Report:
@@ -242,7 +242,7 @@ def register(path: Path, source: str, license: str, reviewer: str, attest: bool)
     folder.mkdir(exist_ok=True)
     from tempfile import NamedTemporaryFile
 
-    with NamedTemporaryFile(mode="w", dir=folder, delete=False) as tmp:
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder, delete=False) as tmp:
         tmp.write(dump(record))
     try:
         os.link(tmp.name, folder / (r.id + ".json"))

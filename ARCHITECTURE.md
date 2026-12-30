@@ -4,15 +4,16 @@ Local retrospective review only. The five engineering roles refer to development
 
 ## Layout and ownership
 
-See the [full repository tree](docs/TREE.md), [HTTP schema](docs/openapi.json) and [data contracts](data/schemas). The workbench is a single installable Python library, a static web client and first-party adapters. The five engineering roles worked against the same contracts.
+See the [full repository tree](docs/TREE.md), [HTTP schema](docs/openapi.json) and [data contracts](data/schemas). The workbench is a single installable Python library, a static web client and first-party adapters.
 
-1. Architecture owns typed request bodies, diagrams and contract tests. Lead owns repository integration, registry, benchmark arithmetic, persistence, migrations, settings and local startup.
-2. Scientific engineering owns datasets, general analysis, measurement auditing and reference tests.
-3. Integration owns HTTP, CLI, MCP, export formatting and interface tests.
-4. Product engineering owns the Next client, usability, accessibility, charts and UI tests.
-5. QA independently validates fresh install, scientific correctness, security boundaries, browser workflows, documentation, packaging and release limitations.
+The release separates platform support, evidence and import validation, the web client, and QA. These responsibilities belong to contributors. Offline execution uses ordinary typed Python functions. Importing a numerical module never starts an HTTP server.
 
-The architect established the interfaces first. The scientific, integration and frontend teams then worked concurrently. The lead integrated the services, reviewed results and coordinated the independent review. Numerical imports never start an HTTP server.
+### Platform and client boundaries in 0.3.0
+
+- [The launcher](scripts/run.py) owns setup, static compilation, readiness checks, and shutdown. The Unix and PowerShell wrappers locate a bootstrap interpreter. A process lock serializes migrations across CLI, web and MCP with flock on Unix and byte-range locking on Windows.
+- [Docker Compose](docker-compose.yml) publishes the container only on host loopback. The final image runs as an unprivileged user. SQLite, previews, and immutable blobs live under the mounted `/data` volume.
+- The web [page](web/app/page.tsx) composes typed [components](web/app/components). Shared state, queries and controls live in [lib](web/app/lib.tsx). Role suggestions live in [datasetMapping](web/app/datasetMapping.ts). The server validates explicit roles using the final names after renaming.
+- [Device detection](myobench/performance.py) runs in a cached subprocess for the optional digits profiler. General statistics and published calculations run on CPU independently of the probe. Device measurements belong to separate software records.
 
 ## System and computational flow
 

@@ -1,6 +1,5 @@
 """SQLite lifecycle, schema upgrades, and reproducibility manifest."""
 
-import fcntl
 import hashlib
 import os
 import platform
@@ -18,6 +17,7 @@ from alembic.command import upgrade
 from alembic.config import Config
 from sqlalchemy import URL, create_engine
 
+from . import __version__
 from .catalog import ROOT, studies, digest, genes, home
 
 
@@ -39,10 +39,26 @@ def db() -> Iterator[sqlite3.Connection]:
         conn.close()
 
 
+@contextmanager
+def _migration_lock(path: Path) -> Iterator[None]:
+    """Serialize migrations across CLI, web and MCP. Closing releases both lock types."""
+    with (path / ".migration.lock").open("a+b") as lock:
+        if sys.platform == "win32":
+            import msvcrt
+
+            # Windows permits locking a range past EOF. LK_LOCK retries for ten seconds.
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
 @lru_cache(maxsize=12)
 def _initialize(path: Path, pid: int) -> None:
-    with (path / ".migration.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with _migration_lock(path):
         engine = create_engine(URL.create("sqlite", database=str(path / "experiments.sqlite3")))
         cfg = Config()
         cfg.set_main_option("script_location", str(ROOT / "migrations").replace("%", "%%"))
@@ -92,6 +108,6 @@ def environment() -> dict:
         packages={x.name: x.version for x in distributions()},
         files={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.exists()},
         schema=1,
-        engine="0.2.0",
+        engine=__version__,
         precision="IEEE 754 float64",
     )

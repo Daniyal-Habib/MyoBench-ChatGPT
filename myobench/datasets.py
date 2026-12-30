@@ -19,7 +19,7 @@ from tempfile import NamedTemporaryFile
 import numpy as np
 import polars as pl
 from . import catalog
-from .contracts import ImportRequest
+from .contracts import ColumnRole, ImportRequest
 
 MAX_BYTES = 16_000_000
 MAX_ROWS = 100_000
@@ -189,6 +189,12 @@ def _parse(data: bytes, ext: str) -> tuple[pl.DataFrame, Record]:
         raise ValueError("Invalid or unsupported table format") from exc
 
 
+def _check_rows(invalid: pl.Series, message: str) -> None:
+    """Reference the first ten failing data rows, excluding the header."""
+    if invalid.any():
+        raise ValueError(f"{message} at rows {(invalid.arg_true()[:10] + 1).to_list()}")
+
+
 def _typed(frame: pl.DataFrame, types: Mapping[str, str]) -> pl.DataFrame:
     result = {}
     for name in frame.columns:
@@ -198,12 +204,9 @@ def _typed(frame: pl.DataFrame, types: Mapping[str, str]) -> pl.DataFrame:
             continue
         x = s.str.strip_chars().cast(pl.Float64, strict=False)
         invalid = x.is_null() & s.is_not_null()
-        if (~x.is_finite()).any():
-            raise ValueError(f"{name}: non-finite number")
-        if invalid.any() and types.get(name) == "number":
-            raise ValueError(
-                f"{name}: invalid numbers at rows {[(int(i) + 1) for i in invalid.arg_true()[:10]]}"
-            )
+        _check_rows(~x.is_finite(), f"{name}: non-finite number")
+        if types.get(name) == "number":
+            _check_rows(invalid, f"{name}: invalid numbers. Use plain numeric values without units")
         preserve_ids = s.str.contains(r"^[+-]?(0[0-9]+|[0-9]{16,})$").any()
         result[name] = (
             s
@@ -213,15 +216,90 @@ def _typed(frame: pl.DataFrame, types: Mapping[str, str]) -> pl.DataFrame:
     return pl.DataFrame(result)
 
 
+def _mapped(frame: pl.DataFrame, request: ImportRequest) -> pl.DataFrame:
+    """Enforce only explicitly selected roles, regardless of the initial UI preset."""
+    roles = request.roles
+    types: dict[str, str] = dict(request.types)
+    for role, name in roles.items():
+        if name not in frame.columns:
+            raise ValueError(f"{role}: unknown column {name!r}. Use its name after renaming.")
+        if role == "group":
+            # Retain leading zeroes in identifiers unless a numeric type was selected.
+            types.setdefault(name, "text")
+            continue
+        expected = "text" if role == "unit" else "number"
+        if types.setdefault(name, expected) != expected:
+            raise ValueError(f"{name}: {role} requires type {expected}")
+
+    typed = _typed(frame, types)
+    limits: dict[ColumnRole, int] = {"denominator": 2**53 - 1, "year": 9999}
+    for role, limit in limits.items():
+        if role in roles:
+            name = roles[role]
+            values = typed[name]
+            _check_rows(
+                (values != values.floor()) | (values < 1) | (values > limit),
+                f"{name}: {role} requires a positive integer from 1 to {limit}",
+            )
+    if request.preset == "counts" and "metric" in roles:
+        name = roles["metric"]
+        counts = typed[name]
+        _check_rows(
+            (counts < 0) | (counts != counts.floor()) | (counts > 2**53 - 1),
+            f"{name}: event counts must be nonnegative whole numbers within exact integer range",
+        )
+        if "denominator" in roles:
+            denominator = roles["denominator"]
+            _check_rows(
+                counts > typed[denominator], f"{name}: event count exceeds denominator {denominator}"
+            )
+    if "lower" in roles and "upper" in roles:
+        low, high = roles["lower"], roles["upper"]
+        _check_rows(typed[low] > typed[high], f"{low}: lower bound exceeds upper bound {high}")
+
+    # A confidence interval may legitimately exclude the point estimate. Only
+    # compare its dimensions and the order of the two supplied limits here.
+    expected_unit = None
+    measures: tuple[ColumnRole, ...] = ("metric", "lower", "upper")
+    for role in measures:
+        if role in roles and (declared := request.units.get(roles[role])):
+            if expected_unit and declared != expected_unit:
+                raise ValueError(
+                    f"{roles[role]}: unit {declared!r} conflicts with {expected_unit!r}. "
+                    "Metric and interval units must match exactly."
+                )
+            expected_unit = declared
+    if "unit" in roles:
+        name = roles["unit"]
+        labels = typed[name].str.strip_chars()
+        if expected_unit is None and labels.null_count() < len(labels):
+            expected_unit = str(labels.drop_nulls().first())
+        if expected_unit is not None:
+            _check_rows(
+                labels != expected_unit,
+                f"{name}: inconsistent units. Expected {expected_unit!r}. Split or convert units",
+            )
+        typed = typed.with_columns(labels)
+    return typed
+
+
 def _numeric(frame: pl.DataFrame) -> list[str]:
     return [c for c, t in frame.schema.items() if t.is_numeric()]
 
 
-def quality(frame: pl.DataFrame, *, summarize: bool = True) -> Record:
+def quality(frame: pl.DataFrame, *, summarize: bool = True, unit_column: str | None = None) -> Record:
     """Profile all rows, retaining missingness and one-based flagged row references."""
     cols = {}
     warnings = []
     total_missing = 0
+    for field in frame.columns:
+        if field == unit_column or field.casefold() in {"unit", "units"}:
+            units = frame[field].drop_nulls()
+            if units.n_unique() > 1 or len(units) != frame.height:
+                summarize = False
+                warnings.append(
+                    f"{field}: mixed or missing units. Numeric summaries withheld until verified."
+                )
     for name in frame.columns:
         s = frame[name]
         v = s.drop_nulls()
@@ -234,6 +312,7 @@ def quality(frame: pl.DataFrame, *, summarize: bool = True) -> Record:
         item = dict(
             count=count,
             missing=missing,
+            missing_percent=100 * missing / frame.height,
             unique=n_unique,
             constant=n_unique == 1,
             missing_rows=(s.is_null().arg_true()[:50] + 1).to_list(),
@@ -268,10 +347,6 @@ def quality(frame: pl.DataFrame, *, summarize: bool = True) -> Record:
                 item["mixed_type_rows"] = (bad.arg_true()[:50] + 1).to_list()
                 warnings.append(
                     f"{name}: mixed numbers and text. Check mapping before numerical analysis."
-                )
-            if name.lower() in {"unit", "units"} and n_unique > 1:
-                warnings.append(
-                    f"{name}: multiple declared units. Convert before comparing measurements."
                 )
         cols[name] = item
     dup = frame.is_duplicated()
@@ -329,11 +404,13 @@ def _persist(request: ImportRequest) -> Record:
     if set(request.mapping) - set(df.columns):
         raise ValueError("Unknown source column")
     cols = _columns([request.mapping.get(c, c) for c in df.columns])
-    if (set(request.units) | set(request.types)) - set(cols):
-        raise ValueError("Unknown mapped column")
+    unknown = (set(request.units) | set(request.types)) - set(cols)
+    if unknown:
+        raise ValueError(f"Unknown mapped column(s) {sorted(unknown)}. Use names after renaming.")
     df.columns = cols
-    df = _typed(df, request.types)
-    report = quality(df)
+    df = _mapped(df, request)
+    report = quality(df, unit_column=request.roles.get("unit"))
+    report.update(roles=request.roles, preset=request.preset)
     uid = uuid.uuid4().hex
     family = uid
     if request.parent_id:

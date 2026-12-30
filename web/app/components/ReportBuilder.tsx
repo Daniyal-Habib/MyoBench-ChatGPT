@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { FileDown } from "lucide-react";
-import { Box, base, Select, download, useApp, day } from "./lib";
+import { Box, Select, base, day, download, useApp } from "../lib";
+
 export function ReportBuilder() {
   const records = useApp().experiments.filter(
     (x) => x.status === "completed" && !x.archived,

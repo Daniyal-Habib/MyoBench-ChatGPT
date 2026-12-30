@@ -1,4 +1,4 @@
-# MyoBench
+# MyoBench 0.3.0
 
 **A local workbench for reproducible muscular dystrophy research.** Inspect a reported number, open its source, check the arithmetic and save the calculation with its assumptions and software environment.
 
@@ -6,27 +6,51 @@ MyoBench works with fixed aggregate evidence and published reference annotations
 
 ![MyoBench overview showing a confidence interval plot for SGCB and the study library](docs/overview.png)
 
-## Start on macOS
+## Quickstart
 
-Use an Apple Silicon Mac with Node.js 22 or newer, npm, curl and either uv or Python 3 with venv. The engine supports Python 3.11–3.13. When uv is missing, setup installs it in the repository's .tools folder. The first run needs network access for locked packages and, if necessary, a compatible Python. Allow several GB for installation and build caches. The target is 8 GB RAM or more, with 16 GB recommended. See [measured results](TEST_RESULTS.md) for what has been tested.
+Run one command from the repository root. Native installations need Node.js 22 or newer with npm, plus either Python 3.11–3.13 with venv or uv. Installation uses the checked-in lockfiles. The first run and some upgrades need network access to install packages. When uv is missing, the helper installs it under `.tools`. Allow several GB for dependencies and build caches.
 
-From the repository directory, run
+|Platform|Start|Stop from another terminal|
+|---|---|---|
+|macOS| `./run.sh` | `./run.sh stop` |
+|Linux with Bash| `./run.sh` | `./run.sh stop` |
+|Windows PowerShell| `.\run.ps1` | `.\run.ps1 stop` |
+|Any supported Python| `python scripts/run.py` | `python scripts/run.py stop` |
+|Docker Desktop or Engine with Compose v2| `docker compose up --build` | `docker compose down` |
+
+Open **[the workbench](http://127.0.0.1:8000/)** or [interactive API documentation](http://127.0.0.1:8000/docs). The native launcher prepares the environment, migrates SQLite, checks reference files, builds the static client and checks both HTTP surfaces before opening a browser. Control-C stops the foreground server. If port 8000 is busy, set `MYOBENCH_PORT` in both native terminals. On Linux, install the distribution's Python venv package if needed. If PowerShell script execution is restricted, use `py -3 scripts/run.py`.
+
+### Native setup and offline use
+
+Append `doctor`, `setup`, `build`, `test`, `dev` or `stop` to any native launcher. `dev` starts the same static app without opening a browser. With the current release installed, use these commands to test offline operation and activate the environment for the CLI examples.
+
+**macOS and Linux**
 
 ```sh
-./run.sh
+UV_OFFLINE=1 npm_config_offline=true ./run.sh dev
+# In another terminal at the repository root
+source .venv/bin/activate
+myobench doctor
 ```
 
-The script checks tools, creates a local virtual environment, syncs uv.lock, migrates SQLite, verifies reference files, installs the npm lock, compiles the Next.js client, checks both HTTP surfaces and opens the browser. The static client and API use **one local origin** at [127.0.0.1:8000](http://127.0.0.1:8000/). Interactive [API documentation](http://127.0.0.1:8000/docs) is served locally. Press Control-C in that terminal or use `./scripts/stop.sh` from another terminal. If the port is occupied, use `MYOBENCH_PORT=8001 ./run.sh` and set the same variable for the stop command.
+**Windows PowerShell**
 
-```sh
-./scripts/doctor.sh                     # inspect local prerequisites
-./scripts/setup.sh                      # install without starting
-./scripts/build.sh                      # rebuild the UI
-./scripts/dev.sh                        # start without opening a browser
-source .venv/bin/activate               # enable CLI and Python examples below
+```powershell
+$env:UV_OFFLINE = "1"
+$env:npm_config_offline = "true"
+.\run.ps1 dev
+# In another PowerShell window at the repository root
+.\.venv\Scripts\Activate.ps1
+myobench doctor
 ```
 
-After installation, the application uses local resources. To verify offline startup with the existing environment and unchanged lockfiles, use `UV_OFFLINE=1 npm_config_offline=true MYOBENCH_OPEN=0 ./run.sh`. Explicit publication links open external sources in your browser.
+If activation is unavailable, invoke `.\.venv\Scripts\myobench.exe` directly. An upgrade that needs a missing build dependency requires setup with network access before offline operation. Publication links and the optional source verification downloads require a network connection. Local analyses, search, exports and MCP work offline.
+
+### Docker
+
+The [Compose file](docker-compose.yml) publishes only `127.0.0.1:8000`. The image runs as a non-root user with `MYOBENCH_HOME=/data` on the persistent `myobench-data` volume. Native and Docker workspaces are separate. Use `docker compose up --no-build` to reuse a built image and `docker compose exec myobench myobench doctor` to inspect it. The default image uses CPU. Ordinary `docker compose down` retains data. Adding `-v` deletes the volume.
+
+See [verification results](TEST_RESULTS.md) for the hosts and devices actually tested.
 
 ## Reproduce a published result
 
@@ -41,25 +65,33 @@ After installation, the application uses local resources. To verify offline star
 
 ### Evidence inventory
 
-The default catalog contains 13 gene records, 13 transcript accounting tables, one protein property table and ten extracts from eight publications, plus an annotation audit and citation coverage table. DMPK adds related-disease context to the 12 requested genes. AAV extracts cover SGCB and DMD. The AOC study concerns myotonic dystrophy type 1 and includes placebo participants. The LNP extract describes sample sizes in a DMD mouse study. It cannot establish an event rate. None of these source extracts supplies disjoint, held-out model predictions. Model calculations require suitable published inputs.
+The default catalog contains 13 gene records, 13 transcript accounting tables, one protein property table and 16 extracts from 12 publications, plus an annotation audit and citation coverage table. DMPK adds related-disease context to the 12 requested genes. AAV extracts cover SGCB and DMD. The AOC study concerns myotonic dystrophy type 1 and includes placebo participants. The LNP extract describes sample sizes in a DMD mouse study. It cannot establish an event rate. None of these source extracts supplies disjoint, held-out model predictions. Model calculations require suitable published inputs.
 
 The [source ledger](benchmarks/sources.md) lists original publications and rights. Source review applies to these selected rows at the recorded retrieval date. Recheck subsequent corrections yourself. The [methods guide](SCIENTIFIC_METHODS.md) explains formulas, denominators, uncertainty and the distinction between experimental observations, published predictions and mathematical results.
 
 ## Clinical outcomes
 
-Choose **Benchmarks** or **Uncertainty** and select a clinical study. The three additional extracts include 47 cohort and visit summaries. A single publication can have both an adverse event extract and a clinical extract.
+Choose **Benchmarks** or **Uncertainty** and select a clinical study. Nine clinical extracts include 55 cohort and visit summaries. A single publication can have both an adverse event extract and a clinical extract.
 
 |Study ID|Included observations|Interpretation|
 |---|---|---|
 |[sgcb-outcomes](https://doi.org/10.1038/s41591-023-02730-9)|38 SGCB, creatine kinase (CK), NSAD and timed function summaries|Means and SDs by cohort and visit. Cohort 2 has fewer participants at later visits.|
 |[fortify](https://pubmed.ncbi.nlm.nih.gov/43164410/)|7 FKRP trial contrasts including CK, NSAD and walking velocity|Adjusted differences with published 95% or 99% limits. Endpoint sample sizes are unavailable in the abstract.|
 |[embark-expression](https://doi.org/10.1038/s41591-024-03304-z)|2 micro-dystrophin biopsy summaries|EMBARK in DMD. The sample consists of 17 treated and 14 placebo participants.|
+|[capn3-spirometry](https://pmc.ncbi.nlm.nih.gov/articles/PMC4818744/)|CAPN3 forced vital capacity (FVC) and FEV1 at inclusion|Mean and SD as percent predicted. Endpoint denominators unavailable.|
+|[dysf-fvc](https://pmc.ncbi.nlm.nih.gov/articles/PMC9311426/)|DYSF baseline and year 3 FVC|Same 162 participants at each visit. The paired change SD is unavailable.|
+|[sgcg-fvc](https://pmc.ncbi.nlm.nih.gov/articles/PMC11431404/)|SGCG respiratory assessment|The FVC percentage has no printed SD.|
+|[capn3-ck, dysf-ck, ano5-ck](https://pmc.ncbi.nlm.nih.gov/articles/PMC12386104/)|Three separate serum CK summaries in U/L from one study|No CK-specific denominator. Results stay separate by genotype.|
+
+![MyoBench showing two visits from one dysferlinopathy study](docs/natural-history.png)
+
+The [source ledger](benchmarks/sources.md) records licenses, table locations and SGCA exclusions. The reviewed SGCA medians and modeled annual slopes do not fit the current schema. To check the eight new observations against versioned full-text XML, run `python scripts/verify_clinical.py --download`. The verifier checks the four source file hashes, article identifiers, license links, means, SDs and endpoint counts. To work offline, supply `--directory PATH` instead with the four XML files named by numeric PMC ID, for example `9311426.xml`. Use `python scripts/checksums.py` to verify all bundled data locally.
 
 Choose an endpoint, then select a dot or table cell for the source location and original units. The chart and the table show the selected endpoint. Saving the experiment retains the entire extract. An SD measures spread. Only enable exploratory mean intervals when the stated assumptions are defensible. The engine never applies an event-rate formula to expression, changes, timed tests or adjusted differences.
 
 ![SGCB NSAD values with actual follow-up denominators](docs/clinical.png)
 
-The three clinical extracts follow [ClinicalReport](data/schemas/ClinicalReport.json). They are curated snapshots. The reviewed CLI importer continues to accept count-based reports. The general import screen supports flat tables.
+Clinical extracts follow [ClinicalReport](data/schemas/ClinicalReport.json). They are curated snapshots. The reviewed CLI importer continues to accept count-based reports. The general import screen supports flat tables.
 
 ## Check reference lengths
 
@@ -98,6 +130,24 @@ Use **Import dataset** to select or drop CSV, TSV, JSON, JSONL, XLSX or Parquet.
 
 General table imports record user-supplied provenance. They cannot authenticate a source or validate rights. Use the separate reviewed benchmark path below to add a study to the benchmark catalog.
 
+### Map columns and export a quality report
+
+Choose **Estimate and confidence interval**, **Counts and denominators**, **Longitudinal observations** or **Custom**. Review every suggested role. The app follows renames and leaves unassigned roles empty. Each role uses a separate column. A mapped count must be a whole number between zero and its denominator. Years and denominators require positive whole numbers. Bounds must be ordered and use the same unit as the metric. Validation identifies the first affected data rows, including errors beyond the preview.
+
+Open **Datasets** or **Data Quality** and choose **CSV** for a row per column or **JSON** for the full diagnostic record. Missing percentages use all rows. Blank measurements remain missing. Downloading quality diagnostics excludes the original observation rows. Source and license information still appear in the export.
+
+For a local count table with headers `events`, `total` and `cohort`, this shell example uses the source and reuse terms you have reviewed.
+
+```sh
+myobench datasets import "$FILE" --source "$SOURCE_URL" --license "$RIGHTS" \
+  --mapping '{"total":"n"}' --preset counts \
+  --roles '{"metric":"events","denominator":"n","group":"cohort"}'
+myobench datasets quality ID --format csv --output quality.csv
+myobench --json datasets quality ID
+```
+
+Replace `ID` with the returned dataset ID. In the API, use `GET /api/v1/datasets/{dataset_id}/quality/export?format=json`. See [the shared contracts](CONTRACTS.md) for supported options. Mapped aggregate summaries and repeated visits are ineligible for cross-row inference. The counts preset allows a separate Wilson interval on each complete event and denominator pair.
+
 ## Python and CLI
 
 After activating the environment, these commands run against the same workspace as the browser.
@@ -114,6 +164,7 @@ myobench stats summary protein-properties mass_da
 myobench stats confidence sgcb-r4 events n --method wilson
 myobench benchmarks reproduce sgcb-r4 --method exact --level 0.95
 myobench benchmarks compare sgcb-r4 embark
+myobench --json benchmarks reliability dysf-fvc
 myobench experiments create "Review SGCB" reproduce '{"report_id":"sgcb-r4"}'
 myobench experiments list
 ```
@@ -179,6 +230,8 @@ For optional MCP, use a client supporting local stdio processes. Replace the abs
 }
 ```
 
+On Windows use the full path to `.venv\Scripts\myobench.exe` with escaped backslashes in JSON. Use `get_dataset_quality(dataset_id)` to inspect roles and omissions and `analyze_benchmark_reliability(report_id)` to inspect the source hash and any clinical endpoint summaries.
+
 The [19 MCP tools](myobench/mcp_server.py) read existing data and run bounded computations. They cannot run arbitrary code, issue SQL, import local paths or change experiments. An external client can see the information it requests. Consider that client's data policy before connecting it. Use a separate MYOBENCH_HOME for a restricted evidence collection.
 
 ## Storage, backup and privacy
@@ -193,17 +246,28 @@ python -m myobench.maintenance restore ../myobench-backup ../myobench-restored
 MYOBENCH_HOME="$(cd ../myobench-restored && pwd)" ./run.sh
 ```
 
+In PowerShell, use the same Python commands after activation, then set `$env:MYOBENCH_HOME = (Resolve-Path ..\myobench-restored).Path` and run `.\run.ps1`. **Settings → Backup and export** shows the current data directory and platform-specific commands.
+
+For Docker, stop the service and use a temporary container with a mounted backup destination outside the workspace. In a POSIX shell, run the following from the project directory.
+
+```sh
+docker compose stop
+mkdir -p ../myobench-backups
+# The container user (UID 10001) must have write access to this directory.
+docker compose run --rm --no-deps -v "$(cd ../myobench-backups && pwd):/backup" myobench python -m myobench.maintenance backup /backup/snapshot
+```
+
 Restore verifies checksums and refuses an existing destination. Only restore trusted backups. Unconfirmed previews and package caches are excluded. To discard staged previews, use `python -m myobench.maintenance clear-previews`. Backups contain data in clear text.
 
 ## Testing, performance and limitations
 
-* Run `./scripts/test.sh` for Python, TypeScript and Vitest. Run `./scripts/build.sh` before browser tests. With Chrome installed use `(cd web && MYOBENCH_BROWSER=chrome npm run e2e)` and `BROWSER_CHANNEL=chrome node tests/e2e/workbench.cjs`. For Playwright Chromium install the browser locally and omit the channel variables.
-* `python scripts/profile.py` measures a disposable software fixture. For the optional digits workload install with `MYOBENCH_PROFILE=1 ./scripts/setup.sh`. Use `python -c 'from myobench.performance import profile, Profile; print(profile(Profile(device="auto")))' `. Keep MYOBENCH_PROFILE=1 on subsequent setup and startup calls to retain Torch. Numerical biology uses CPU float64. GPU utilization is unavailable on this setup.
+* Run `python scripts/run.py test` for Python, TypeScript and Vitest. Run `python scripts/run.py build` before browser tests. With Chrome installed use `(cd web && MYOBENCH_BROWSER=chrome npm run e2e)` and `BROWSER_CHANNEL=chrome node tests/e2e/workbench.cjs`. For Playwright Chromium install the browser locally and omit the channel variables.
+* `python scripts/profile.py` measures a disposable software fixture. For the optional digits workload install with `MYOBENCH_PROFILE=1 ./scripts/setup.sh`. Use `python -c 'from myobench.performance import profile, Profile; print(profile(Profile(device="auto")))' `. Keep MYOBENCH_PROFILE=1 on subsequent setup and startup calls to retain Torch. In PowerShell, set `$env:MYOBENCH_PROFILE="1"` before running `.\run.ps1 setup`. The profiler tries CUDA, then MPS, then CPU. An accelerator needs a compatible PyTorch build, hardware and drivers. Settings shows the detected profiler backend and fallback reason. The clinical and statistical engine always uses CPU float64. GPU utilization remains unavailable.
 * Imports are capped at 16 MB, 100,000 rows, 128 columns and one million cells. Use single-sheet, value-only XLSX. The table uses server-side pages of 40 rows. With over 16 columns, the browser renders columns near the viewport. Enable **Render all columns** for uninterrupted keyboard and screen reader access. Parsing and some numerical operations materialize the bounded table. Settings limit background concurrency and paginated DuckDB query memory. No process-wide memory ceiling is imposed. Cancelling an active job discards its result after the current numerical call returns.
 * General imports and numerical previews do not automatically create experiments. Save an experiment to preserve a calculation and its environment. The PDF renderer limits each section to 500 rows and long cells to 900 characters. Full results are in JSON and CSV.
 * The registry is a snapshot. Coding lengths, organ involvement and research status are unavailable where the sources were not extracted. No external registry is silently refreshed. There is no continuous clinical endpoint meta-analysis or automatic pooling of heterogeneous studies.
 
-If setup fails, check available disk space, supported Node and Python versions with `./scripts/doctor.sh`, and the network on first installation. If the UI is stale, rebuild with `./scripts/build.sh` and restart. For a failed job inspect the saved error, inputs and assumptions. If a dataset hash changes, recover the original workspace from a known backup.
+If setup fails, check available disk space, supported Node and Python versions with `python scripts/run.py doctor`, and the network on first installation. If the UI is stale, rebuild with `python scripts/run.py build` and restart. For a failed job inspect the saved error, inputs and assumptions. If a dataset hash changes, recover the original workspace from a known backup.
 
 ## Project resources
 

@@ -15,7 +15,8 @@ async function start() {
   if (await fetch(url + "/api/v1/health").catch(() => null))
     throw Error("Set QA_PORT to a free local port");
   server = spawn(
-    process.env.PYTHON || ".venv/bin/python",
+    process.env.PYTHON ||
+      (process.platform === "win32" ? ".venv/Scripts/python.exe" : ".venv/bin/python"),
     [
       "-m",
       "uvicorn",

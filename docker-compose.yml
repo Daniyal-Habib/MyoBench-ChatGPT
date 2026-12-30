@@ -1,0 +1,17 @@
+services:
+  myobench:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MYOBENCH_HOME: /data
+    volumes:
+      - myobench-data:/data
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  myobench-data:

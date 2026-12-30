@@ -288,6 +288,47 @@
             ],
             "title": "Parent Id"
           },
+          "preset": {
+            "default": "custom",
+            "description": "Starting layout for role assignment. Only explicit roles apply.",
+            "enum": [
+              "custom",
+              "estimate_ci",
+              "counts",
+              "longitudinal"
+            ],
+            "title": "Preset",
+            "type": "string"
+          },
+          "roles": {
+            "additionalProperties": {
+              "maxLength": 350,
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "Role to final column name after renaming. Each role needs its own column.",
+            "examples": [
+              {
+                "lower": "low",
+                "metric": "estimate",
+                "unit": "scale",
+                "upper": "high"
+              }
+            ],
+            "propertyNames": {
+              "enum": [
+                "metric",
+                "denominator",
+                "lower",
+                "upper",
+                "group",
+                "year",
+                "unit"
+              ]
+            },
+            "title": "Roles",
+            "type": "object"
+          },
           "source": {
             "maxLength": 350,
             "minLength": 1,
@@ -629,7 +670,7 @@
   "info": {
     "description": "Offline retrospective measurements. Source excerpts and imported values are not treatment recommendations.",
     "title": "MyoBench local API",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -777,6 +818,7 @@
     },
     "/api/v1/datasets/import": {
       "post": {
+        "description": "Import an immutable version. Assign roles and units using the final column names.",
         "operationId": "import_table_api_v1_datasets_import_post",
         "requestBody": {
           "content": {
@@ -978,6 +1020,7 @@
     },
     "/api/v1/datasets/{dataset_id}/quality": {
       "get": {
+        "description": "Inspect column roles, omissions and duplicates for one immutable version.",
         "operationId": "quality_api_v1_datasets__dataset_id__quality_get",
         "parameters": [
           {
@@ -1016,6 +1059,66 @@
           }
         },
         "summary": "Quality"
+      }
+    },
+    "/api/v1/datasets/{dataset_id}/quality/export": {
+      "get": {
+        "description": "Download a quality audit with source, hashes, units and missingness. No data rows.",
+        "operationId": "export_quality_api_v1_datasets__dataset_id__quality_export_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataset_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+              "title": "Dataset Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "csv",
+              "enum": [
+                "csv",
+                "json"
+              ],
+              "title": "Format",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Per-column CSV or the full quality record as JSON"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Quality"
       }
     },
     "/api/v1/datasets/{dataset_id}/rows": {

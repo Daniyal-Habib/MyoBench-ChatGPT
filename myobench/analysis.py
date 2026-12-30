@@ -436,6 +436,19 @@ def _run(action: str, q: StatsRequest) -> Record:
     if q.group and action != "test":
         raise ValueError("Grouping is supported for statistical tests")
     units = {name: meta["units"].get(name) for name in q.columns}
+    roles: dict[str, str] = meta.get("roles", {})
+    measures = {roles[k] for k in ("metric", "lower", "upper") if k in roles}
+    unit_field = roles.get("unit")
+    if unit_field and measures.intersection(q.columns):
+        for name in measures.intersection(q.columns):
+            # Do not infer the unit of an unlabelled measurement from another row.
+            labels = df[unit_field].filter(df[name].is_not_null())
+            if labels.null_count() or labels.n_unique() > 1:
+                raise ValueError(
+                    f"{name}: mixed or missing units in {unit_field}. Review the source table."
+                )
+            if len(labels):
+                units[name] = labels[0]
     if action == "test" and len(set(units.values())) > 1:
         raise ValueError("Convert measurements to matching units before testing")
     if (
@@ -458,7 +471,25 @@ def _run(action: str, q: StatsRequest) -> Record:
         or q.dataset_id in catalog.measurements
         or q.dataset_id in {"protein-properties", catalog.PUBLIC_ID, catalog.AUDIT_ID}
     )
-    infer = q.independent and not curated
+    aggregate = bool(roles.keys() & {"lower", "upper", "denominator", "year"})
+    if aggregate:
+        warnings.append(
+            "Mapped summaries or repeated visits. Row descriptions do not estimate a pooled "
+            "participant outcome. Cross-row inference and standard errors withheld."
+        )
+        if action == "confidence" and method == "wilson" and len(q.columns) == 2:
+            if (
+                q.columns != [roles.get("metric"), roles.get("denominator")]
+                or meta.get("preset") != "counts"
+            ):
+                raise ValueError(
+                    "Wilson intervals require the counts preset and a mapped event count and denominator, in order."
+                )
+        elif action in {"test", "confidence"}:
+            raise ValueError(
+                "Cannot infer independent samples from aggregate summaries or repeated visits."
+            )
+    infer = q.independent and not (curated or aggregate)
     if action in {"confidence", "test", "correlation"}:
         if infer:
             assumptions.append(

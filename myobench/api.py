@@ -19,7 +19,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import contracts as c
-from . import exports, storage
+from . import __version__, exports, storage
 from .catalog import ROOT, dump
 from .schema import ID
 from .service import call
@@ -35,7 +35,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(
     title="MyoBench local API",
-    version="0.2.0",
+    version=__version__,
     description="Offline retrospective measurements. Source excerpts and imported values are not treatment recommendations.",
     lifespan=lifespan,
     docs_url=None,
@@ -157,6 +157,7 @@ def preview(file: UploadFile) -> dict:
 
 @router.post("/datasets/import", status_code=201)
 def import_table(body: c.ImportRequest) -> dict:
+    """Import an immutable version. Assign roles and units using the final column names."""
     return call("import", **body.model_dump())
 
 
@@ -181,7 +182,30 @@ def rows(
 
 @router.get("/datasets/{dataset_id}/quality")
 def quality(dataset_id: ID) -> dict:
+    """Inspect column roles, omissions and duplicates for one immutable version."""
     return call("quality", dataset_id=dataset_id)
+
+
+@router.get(
+    "/datasets/{dataset_id}/quality/export",
+    response_class=Response,
+    responses={
+        200: {
+            "description": "Per-column CSV or the full quality record as JSON",
+            "content": {
+                "text/csv": {"schema": {"type": "string"}},
+                "application/json": {"schema": {"type": "object"}},
+            },
+        }
+    },
+)
+def export_quality(dataset_id: ID, format: Literal["csv", "json"] = "csv") -> Response:
+    """Download a quality audit with source, hashes, units and missingness. No data rows."""
+    return Response(
+        exports.render_quality(quality(dataset_id), format),
+        media_type=exports.MIME[format],
+        headers={"Content-Disposition": f'attachment; filename="{dataset_id}-quality.{format}"'},
+    )
 
 
 @router.get("/datasets/{dataset_id}/versions")

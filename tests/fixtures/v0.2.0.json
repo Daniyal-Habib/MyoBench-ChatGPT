@@ -1,0 +1,493 @@
+{
+  "paths": {
+    "/api/v1/benchmarks/compare": [
+      "post"
+    ],
+    "/api/v1/benchmarks/pareto": [
+      "post"
+    ],
+    "/api/v1/benchmarks/reproduce": [
+      "post"
+    ],
+    "/api/v1/datasets": [
+      "get"
+    ],
+    "/api/v1/datasets/import": [
+      "post"
+    ],
+    "/api/v1/datasets/preview": [
+      "post"
+    ],
+    "/api/v1/datasets/{dataset_id}": [
+      "get"
+    ],
+    "/api/v1/datasets/{dataset_id}/export": [
+      "get"
+    ],
+    "/api/v1/datasets/{dataset_id}/quality": [
+      "get"
+    ],
+    "/api/v1/datasets/{dataset_id}/rows": [
+      "get"
+    ],
+    "/api/v1/datasets/{dataset_id}/versions": [
+      "get"
+    ],
+    "/api/v1/experiments": [
+      "get",
+      "post"
+    ],
+    "/api/v1/experiments/batch": [
+      "post"
+    ],
+    "/api/v1/experiments/{experiment_id}": [
+      "delete",
+      "get"
+    ],
+    "/api/v1/experiments/{experiment_id}/archive": [
+      "post"
+    ],
+    "/api/v1/experiments/{experiment_id}/cancel": [
+      "post"
+    ],
+    "/api/v1/experiments/{experiment_id}/duplicate": [
+      "post"
+    ],
+    "/api/v1/experiments/{experiment_id}/rename": [
+      "post"
+    ],
+    "/api/v1/experiments/{experiment_id}/run": [
+      "post"
+    ],
+    "/api/v1/genes": [
+      "get"
+    ],
+    "/api/v1/genes/{symbol}": [
+      "get"
+    ],
+    "/api/v1/genes/{symbol}/references": [
+      "get"
+    ],
+    "/api/v1/health": [
+      "get"
+    ],
+    "/api/v1/jobs/{experiment_id}": [
+      "get"
+    ],
+    "/api/v1/jobs/{experiment_id}/events": [
+      "get"
+    ],
+    "/api/v1/measurements/audit": [
+      "post"
+    ],
+    "/api/v1/reports/compose": [
+      "post"
+    ],
+    "/api/v1/reports/generate": [
+      "post"
+    ],
+    "/api/v1/reports/{experiment_id}": [
+      "get"
+    ],
+    "/api/v1/settings": [
+      "get",
+      "post"
+    ],
+    "/api/v1/statistics/confidence": [
+      "post"
+    ],
+    "/api/v1/statistics/correlation": [
+      "post"
+    ],
+    "/api/v1/statistics/summary": [
+      "post"
+    ],
+    "/api/v1/statistics/test": [
+      "post"
+    ],
+    "/api/v1/studies": [
+      "get"
+    ],
+    "/api/v1/studies/{report_id}": [
+      "get"
+    ]
+  },
+  "reports": {
+    "ciffreo": {
+      "input": "ad95bf34c35f49b7d4d18159691cc5a37528b2c422743b8596f1c756e8983c43",
+      "output": "574ec0256596146bfdb8b47172ed2ca34b747f68d836cf59e16fa26f66b10705",
+      "raw": "5c9ef502946e73b5834e994350daa2d6abcc953471928bf97cdb021ba57d2625"
+    },
+    "embark": {
+      "input": "4e46813b448911f0a6b49fb601742fb77d3939cd703476661a8b1c88f549a06c",
+      "output": "8920a9304ad2a3d9d4ac685036b500bc910ce091054ab47ec09afb1a23aa79cf",
+      "raw": "66b8685e140b1aba39e41cd4303ae16bf1664b916df00e86c53514b89cfbf7be"
+    },
+    "embark-expression": {
+      "input": "c80c82bc4a8f7f02ae9b3c887d4cce0864710dd12515e9508a116d0b779934ac",
+      "output": "7f71f44038fd0a375cd3b9490275cdd04a844bf2b3d125ec7359cff429869a12",
+      "raw": "82f969340b444c96a72873b3f459d9bf9da08490dff4a5314b3862c035c320e3"
+    },
+    "fortify": {
+      "input": "19c73bf19dcd22b0139a6978445c231e1674ec2a1471234c3beaa85fa9e3d4f9",
+      "output": "3f851c94936dfd0201a5b0e55e4e27ee36e0976822c5f38cd2ee83d4016aba84",
+      "raw": "33fb3e2b61e25d2da841efb1962a8445a6d75f3abf8e4a20964a9d6dbcd490fa"
+    },
+    "kenjo": {
+      "input": "62ee293d1a6873ed0b8f5fe263f3c5f5f044357c4cca2f53896a2a0b0f9fc514",
+      "output": "dba2a6131308cfb310f145cc71464d5f43a2a8877f75ab7b4853f2421c6dc936",
+      "raw": "3b3cc983c8b12a1a2108ab817bfa12a4ad62cf341b90593c8c8ba3265f5a2d9f"
+    },
+    "marina": {
+      "input": "c90b5d1e54bf1ad9060ce8cbcaaccf0f7ec9baa9f0e2b86e299cb1d949fb9b11",
+      "output": "d6c57c010ab6397eb4b9b97fd5fe17c58b807a3d9ed0a8d44d890f02b617fb3e",
+      "raw": "46e21fbf6c7cb926413d5bf89e6db9397aa447b0327b3de8a62babe5f17a473d"
+    },
+    "mini-dmd": {
+      "input": "50b774edf21c82bb777ef96c30fadffbf8e72037882e74a1e6e55fecdd6657f6",
+      "output": "fca7c7aa0517ad2eeb9a1c0478bca7af565ddc54a11641a8a3f13d81b2832f1f",
+      "raw": "c9e98e476a1b81125b49a44eb683fdd2b681514bb00de8c574a61bcc6141e9f2"
+    },
+    "sgcb-outcomes": {
+      "input": "ac85f24d465d6ccc476c00b9cfee9b4d0076cd57f4c7a466dbc6bb5bb9ee1714",
+      "output": "fdae5bec4fe490067bc74c9fba299a1cbf2fd1d1ecdea0c2a1ad182990d7a7c8",
+      "raw": "f77026b704d0aedee2969bd370071e9c91f6e18f9c24a4b8cad2150d807df0df"
+    },
+    "sgcb-r4": {
+      "input": "4117e541586d6a72c29df9d869cd2bf1e7a2e7348b335fa2cc4af26d509ac24d",
+      "output": "bddb01871b94b87381d10645aa4be021707d1d9f105644c919015685b87663b7",
+      "raw": "13c9105b0ec463d7d64249f252640326d75b15c7ecd7f764849f4907f0c5b08f"
+    },
+    "study-102": {
+      "input": "3774790f21a450b6709ebb2ed6cceb542785aae1bcee453cad95b91b70bb0cf5",
+      "output": "1d026a0e2028f90d4da7f25a90e2dc860db39ed0effa8e37cd8f01fb2da55fa5",
+      "raw": "183f28bc2e1d7d4acd3092f789e1951b1989daf7bf404d20b5b5f73eec0cb739"
+    }
+  },
+  "tools": {
+    "analyze_benchmark_reliability": {
+      "properties": {
+        "report_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+          "title": "Report Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "report_id"
+      ],
+      "title": "analyze_benchmark_reliabilityArguments",
+      "type": "object"
+    },
+    "audit_reported_measurements": {
+      "properties": {
+        "record_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+          "title": "Record Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id"
+      ],
+      "title": "audit_reported_measurementsArguments",
+      "type": "object"
+    },
+    "calculate_confidence_intervals": {
+      "properties": {
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "dataset_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "denominator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Denominator"
+        },
+        "independent": {
+          "default": false,
+          "title": "Independent",
+          "type": "boolean"
+        },
+        "level": {
+          "default": 0.95,
+          "maximum": 0.999,
+          "minimum": 0.8,
+          "title": "Level",
+          "type": "number"
+        },
+        "method": {
+          "default": "t",
+          "title": "Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "column"
+      ],
+      "title": "calculate_confidence_intervalsArguments",
+      "type": "object"
+    },
+    "calculate_correlation": {
+      "properties": {
+        "columns": {
+          "items": {
+            "maxLength": 350,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "dataset_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "independent": {
+          "default": false,
+          "title": "Independent",
+          "type": "boolean"
+        },
+        "method": {
+          "default": "pearson",
+          "title": "Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "columns"
+      ],
+      "title": "calculate_correlationArguments",
+      "type": "object"
+    },
+    "calculate_summary_statistics": {
+      "properties": {
+        "columns": {
+          "items": {
+            "maxLength": 350,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "dataset_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+          "title": "Dataset Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "columns"
+      ],
+      "title": "calculate_summary_statisticsArguments",
+      "type": "object"
+    },
+    "compare_benchmark_reports": {
+      "properties": {
+        "report_ids": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+            "type": "string"
+          },
+          "maxItems": 24,
+          "minItems": 1,
+          "title": "Report Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "report_ids"
+      ],
+      "title": "compare_benchmark_reportsArguments",
+      "type": "object"
+    },
+    "get_dataset_provenance": {
+      "properties": {
+        "dataset_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+          "title": "Dataset Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_id"
+      ],
+      "title": "get_dataset_provenanceArguments",
+      "type": "object"
+    },
+    "get_dataset_quality": {
+      "properties": {
+        "dataset_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+          "title": "Dataset Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_id"
+      ],
+      "title": "get_dataset_qualityArguments",
+      "type": "object"
+    },
+    "get_experiment_results": {
+      "properties": {
+        "experiment_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+          "title": "Experiment Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "experiment_id"
+      ],
+      "title": "get_experiment_resultsArguments",
+      "type": "object"
+    },
+    "get_gene_reference": {
+      "properties": {
+        "symbol": {
+          "title": "Symbol",
+          "type": "string"
+        }
+      },
+      "required": [
+        "symbol"
+      ],
+      "title": "get_gene_referenceArguments",
+      "type": "object"
+    },
+    "get_scientific_references": {
+      "properties": {
+        "record_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+          "title": "Record Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id"
+      ],
+      "title": "get_scientific_referencesArguments",
+      "type": "object"
+    },
+    "get_study": {
+      "properties": {
+        "study_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+          "title": "Study Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "study_id"
+      ],
+      "title": "get_studyArguments",
+      "type": "object"
+    },
+    "inspect_dataset": {
+      "properties": {
+        "dataset_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+          "title": "Dataset Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_id"
+      ],
+      "title": "inspect_datasetArguments",
+      "type": "object"
+    },
+    "list_datasets": {
+      "properties": {},
+      "title": "list_datasetsArguments",
+      "type": "object"
+    },
+    "list_experiments": {
+      "properties": {},
+      "title": "list_experimentsArguments",
+      "type": "object"
+    },
+    "list_genes": {
+      "properties": {},
+      "title": "list_genesArguments",
+      "type": "object"
+    },
+    "list_studies": {
+      "properties": {},
+      "title": "list_studiesArguments",
+      "type": "object"
+    },
+    "publication_coverage": {
+      "properties": {
+        "objective": {
+          "default": "publications",
+          "enum": [
+            "records",
+            "publications"
+          ],
+          "title": "Objective",
+          "type": "string"
+        }
+      },
+      "title": "publication_coverageArguments",
+      "type": "object"
+    },
+    "reproduce_benchmark": {
+      "properties": {
+        "assume_normal": {
+          "default": false,
+          "title": "Assume Normal",
+          "type": "boolean"
+        },
+        "level": {
+          "default": 0.95,
+          "maximum": 0.999,
+          "minimum": 0.8,
+          "title": "Level",
+          "type": "number"
+        },
+        "method": {
+          "default": "wilson",
+          "enum": [
+            "wilson",
+            "exact"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "report_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+          "title": "Report Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "report_id"
+      ],
+      "title": "reproduce_benchmarkArguments",
+      "type": "object"
+    }
+  }
+}

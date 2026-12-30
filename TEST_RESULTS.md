@@ -1,4 +1,46 @@
-# MyoBench 0.2.0 verification
+# MyoBench 0.3.0 verification
+
+Local checks on 30 December 2026 used macOS on Apple Silicon (Darwin arm64), Python 3.12.5, uv 0.14.0, Node.js 25.9.0, npm 11.12.1 and headless Chrome. The release uses [locked Python packages](uv.lock) and [locked web packages](web/package-lock.json).
+
+## Release checks
+
+|Check|Observed result|
+|---|---|
+|Default Python installation|181 passed in 7.84 s, 3 optional Torch cases skipped, 4 warnings.|
+|Python with the optional Torch profile, `python -m pytest -q`|184 passed in 16.33 s, 4 warnings. This includes the default cases.|
+|`uv lock --check`, `ruff check myobench tests scripts`, `mypy myobench scripts/run.py scripts/checksums.py scripts/verify_clinical.py`|Lock current, lint clean, 23 source files passed type checking.|
+|`python scripts/contracts.py`, `python scripts/checksums.py`|Regenerated the five JSON schemas and OpenAPI document. All five files in the evidence manifest verified.|
+|`python scripts/verify_clinical.py --directory <xml-directory>`|All four pinned XML digests and eight selected source rows matched on both local files and a fresh explicit `--download`.|
+|`MYOBENCH_PROFILE=1 UV_OFFLINE=1 npm_config_offline=true ./scripts/build.sh`|Next.js 16.5.3 built the static site using cached dependencies.|
+|`cd web && npm run check && npm test`|TypeScript passed and all 8 Vitest cases passed.|
+|`cd web && MYOBENCH_BROWSER=chrome npm run e2e`|9 Playwright workflows passed in 14.3 s. The mobile natural-history case also confirmed that unsupported confidence intervals are withheld. The new cases checked import correction, CSV and JSON downloads, device reporting and backup commands, including a 390-pixel viewport.|
+|`BROWSER_CHANNEL=chrome node tests/e2e/workbench.cjs`|Passed on a separate port with temporary storage. A saved comparison survived a server restart and its PDF downloaded.|
+|Offline Bash launch and stop|With dependencies cached and automatic browser opening disabled, the static page and health check passed on an alternate loopback port. The API returned version 0.3.0, all 16 extracts and MPS in Settings. The stop script shut down the process cleanly.|
+
+The default workspace upgraded from 0.2.0 after fetching a missing build dependency. With 0.3.0 installed, the default launcher restarted with both package managers offline. The API served the updated schema and all 16 datasets exported quality diagnostics in both formats. The old seven records also matched the original 0.1.0 Git revision directly. All 112 original test cases are retained.
+
+The four Python warnings came from Starlette and Typer deprecations and an unresolved `lifespan` type annotation in Pydantic Settings. Chrome tests emitted a Node warning about color settings.
+
+## Clinical and compatibility checks
+
+The [clinical and mapping tests](tests/test_release_v3.py) check the eight new summaries across six extracts. The [source ledger](benchmarks/sources.md) identifies the article tables. The XML check compares the printed values, available SDs and endpoint counts with the curated rows and checks PMID, DOI, source link and license. Missing endpoint counts are curator decisions recorded in the ledger. These checks cannot verify individual records or reconstruct the original analyses.
+
+|Extract|Check|
+|---|---|
+|`capn3-spirometry`|Both percent-predicted measurements retain their SDs. No endpoint denominator was given, so no interval was calculated.|
+|`dysf-fvc`|Only the two visit means with n = 162 have enough information for exploratory t intervals. With the assumption enabled, both 90% intervals agreed with statsmodels. The paired change SD remains unknown.|
+|`sgcg-fvc`|The printed percentage and respiratory subset of 48 were retained. No SD or percentage reference equation was supplied.|
+|`capn3-ck`, `dysf-ck`, `ano5-ck`|The three means and SDs in U/L come from one study. The subgroup sizes, including two participants in the ANO5 subgroup, were not used as endpoint denominators.|
+
+The [compatibility suite](tests/test_compatibility.py) checked the original raw records, validated inputs and default result hashes for all ten 0.2.0 extracts. All 39 operations across 36 previous API paths remain present. All 19 MCP tool input schemas matched, with read-only annotations. Mapping checks covered final names after renaming, type conflicts, units, years, interval order, missing denominators and invalid values beyond the preview. API and CLI quality CSV downloads matched byte for byte.
+
+## Device checks and platform limits
+
+On the non-biological scikit-learn digits fixture, CPU and MPS each produced identical repeat predictions. Both differed from the float64 reference by a maximum of 8.63 × 10⁻⁸ in absolute probability, below the 10⁻⁵ tolerance. The [runtime tests](tests/test_runtime.py) also simulated unavailable backends, a timed-out probe and a failed CUDA execution. The failed execution reran on CPU with no accelerator memory reading.
+
+No NVIDIA hardware, native Windows or Linux host, Docker runtime, hosted CI matrix or dedicated 8 GB machine was tested locally for this release. Windows paths and launcher command construction were exercised through test doubles. Responsive and keyboard checks provide partial coverage only. Historical timing measurements below were taken on earlier releases.
+
+## Historical 0.2.0 verification
 
 On the same Apple Silicon host and software versions described below, the release passed 112 pytest cases with the optional Torch profile, including CPU and MPS (11.41 s). A default installation passed 110 cases with the two optional device cases skipped. TypeScript, three Vitest cases, the production build, Ruff, mypy across 20 modules and the lock check passed. Six Playwright workflows passed in Chrome (12.2 s), including clinical source drill-down, a 390-pixel viewport check, LNPDB leave-one-out sensitivity, annual frontier selection, publication counts and transcript navigation. The independent browser workflow passed a server restart and PDF download. Existing upstream warnings remain.
 

@@ -1,5 +1,14 @@
 # MyoBench implementation checklist
 
+## Release 0.3.0
+
+- [x] Freeze the ten previous input and default result hashes, API methods and MCP input schemas.
+- [x] Share launch logic across native platforms and prepare Docker and CI checks.
+- [x] Connect device detection to Settings and isolate profiling from scientific calculations.
+- [x] Check eight clinical summaries against four pinned PMC articles and regenerate the reference manifest.
+- [x] Verify role assignments, import error correction, quality downloads and responsive views in Chrome.
+- [x] Run the local release suite and record tested platforms and remaining gaps in [the verification record](TEST_RESULTS.md).
+
 ## Release 0.2.0
 
 - [x] Add distinct clinical summary contracts, provenance, exports and visual inspection for SGCB, FKRP and DMD.

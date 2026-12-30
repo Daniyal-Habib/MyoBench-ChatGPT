@@ -239,3 +239,151 @@ test("publication sensitivity, annual frontier, summary and transcript audit", a
     "length-fkrp",
   );
 });
+
+test("map a renamed column, fix a server validation error and export quality at 390px", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByLabel("Toggle theme").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Import dataset" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.locator("input[type=file]").setInputFiles({
+    name: "quality-demo.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      "events,n,year,group,invalid\n2,10,2021,A,0\n3,14,2022,B,0\n",
+    ),
+  });
+  const role = (name: string) =>
+    dialog.getByRole("combobox", { name, exact: true });
+  await expect(role("Mapping preset")).toHaveValue("custom");
+  await role("Mapping preset").selectOption("counts");
+  await expect(role("Metric")).toHaveValue("events");
+  await expect(role("Denominator")).toHaveValue("n");
+  await expect(role("Year")).toHaveValue("year");
+  await expect(role("Group").locator('option[value="events"]')).toBeDisabled();
+  await dialog.getByLabel("Column events", { exact: true }).fill("recorded");
+  await expect(role("Metric").locator("option:checked")).toHaveText("recorded");
+  await role("Denominator").selectOption("invalid");
+  await role("Group").selectOption("");
+  await dialog
+    .getByLabel("Source URL or identifier")
+    .fill("https://example.org/software-quality");
+  await dialog.getByLabel("License").fill("CC0-1.0");
+  await dialog.getByLabel(/I checked reuse/).check();
+  expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  );
+  const submit = dialog.getByRole("button", { name: "Confirm import" });
+  const rejected = page.waitForResponse((response) =>
+    response.url().endsWith("/datasets/import"),
+  );
+  await submit.click();
+  const failure = await rejected;
+  expect(failure.status()).toBe(422);
+  await expect(dialog.getByRole("alert")).toHaveText(
+    (await failure.json()).detail,
+  );
+  await role("Denominator").selectOption("n");
+  const sent = page.waitForRequest((req) =>
+    req.url().endsWith("/datasets/import"),
+  );
+  await submit.click();
+  const body = (await sent).postDataJSON();
+  expect(body.preset).toBe("counts");
+  expect(body.roles).toEqual({
+    metric: "recorded",
+    denominator: "n",
+    year: "year",
+  });
+  expect(body.types.recorded).toBe("number");
+  await expect(
+    page.getByRole("heading", { name: /Column roles · Counts/ }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  for (const format of ["CSV", "JSON"]) {
+    const [file] = await Promise.all([
+      page.waitForEvent("download"),
+      page
+        .getByRole("link", { name: "Download quality report as " + format })
+        .click(),
+    ]);
+    expect(await file.failure()).toBeNull();
+    expect(file.suggestedFilename()).toContain(
+      "-quality." + format.toLowerCase(),
+    );
+  }
+});
+
+test("show the automatic profiler separately from CPU calculations and switch backup platforms", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const settings = await (await page.request.get("/api/v1/settings")).json();
+  const profiler = "Profiler · " + settings.compute.device.toUpperCase();
+  await page.getByRole("button", { name: profiler }).click();
+  const backend = page
+    .locator("article")
+    .filter({ has: page.getByRole("heading", { name: "Compute backend" }) });
+  await expect(backend).toContainText(profiler);
+  await expect(backend).toContainText("float64");
+  if (settings.compute.fallback_reason)
+    await expect(backend).toContainText(settings.compute.fallback_reason);
+  const saveRequest = page.waitForRequest(
+    (req) => req.url().endsWith("/settings") && req.method() === "POST",
+  );
+  await page.getByRole("button", { name: "Save settings" }).click();
+  expect((await saveRequest).postDataJSON()).not.toHaveProperty("compute");
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByText("Backup and restore commands").click();
+  const guide = page.locator(".backup-guide");
+  await expect(guide).toContainText(
+    ".venv/bin/python -m myobench.maintenance backup",
+  );
+  await page.getByLabel("Terminal").selectOption("windows");
+  await expect(guide).toContainText(
+    ".venv\\Scripts\\python.exe -m myobench.maintenance restore",
+  );
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  await page.getByRole("button", { name: "Open exports" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Export options" }),
+  ).toBeVisible();
+});
+
+test("natural history reports withhold unsupported intervals on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: /Open LGMD R5 · Respiratory assessment/ })
+    .click();
+  const check = page.getByLabel(/Assume independent participants/);
+  const study = page.getByLabel("Published study", { exact: true });
+  await expect(page.getByRole("group", { name: /FVC · mean/ })).toContainText(
+    "No CI",
+  );
+  await expect(check).toHaveCount(0);
+  await expect(study).toHaveValue("sgcg-fvc");
+  await study.selectOption("dysf-fvc");
+  await check.check();
+  await expect(page.getByRole("group", { name: /FVC · mean/ })).toContainText(
+    "estimated CI",
+  );
+  await study.selectOption("ano5-ck");
+  await expect(check).toHaveCount(0);
+  await expect(
+    page.getByRole("group", { name: /Serum CK · mean/ }),
+  ).toContainText("No CI");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+});

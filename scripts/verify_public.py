@@ -84,7 +84,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.csv and (not args.csv.is_file() or args.csv.stat().st_size != SIZE):
         parser.error("Use the pinned CSV in its original encoding")
-    snapshot = json.loads(SNAPSHOT.read_text())
+    snapshot = json.loads(SNAPSHOT.read_bytes())
     years = {r["pmid"]: r["year"] for r in snapshot["rows"] if r["year"] is not None}
     rebuilt = project(args.csv.read_bytes() if args.csv else download(), years)
     if snapshot != rebuilt:

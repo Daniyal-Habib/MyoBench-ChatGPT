@@ -6,479 +6,106 @@ import {
   useQuery,
 } from "@tanstack/react-query";
 import {
-  Home,
-  Dna,
-  Scale,
-  BookOpen,
-  Database,
   Atom,
-  ListChecks,
-  ChartNoAxesCombined,
-  Target,
-  Columns2,
-  ScanLine,
-  FlaskConical,
-  FileText,
-  Download,
-  Library,
   BookMarked,
-  Settings2,
-  PanelLeft,
-  Search,
-  Moon,
-  Sun,
-  ArrowRight,
-  Upload,
-  Plus,
-  ChevronRight,
-  HardDrive,
-  ShieldCheck,
-  Command,
+  BookOpen,
+  ChartNoAxesCombined,
   ChartScatter,
+  ChevronRight,
+  Columns2,
+  Command,
+  Database,
+  Dna,
+  Download,
+  FileText,
+  FlaskConical,
+  HardDrive,
+  Home,
+  Library,
+  ListChecks,
+  Moon,
+  PanelLeft,
+  Plus,
+  Scale,
+  ScanLine,
+  Search,
+  Settings2,
+  ShieldCheck,
+  Sun,
+  Target,
+  Upload,
 } from "lucide-react";
 import {
   App,
-  Box,
   ErrorBox,
   Modal,
   Waiting,
-  useData,
   request,
-  Raw,
-  Empty,
-  useApp,
-  type Study,
-  type Experiment,
   type Dataset,
+  type Experiment,
   type Gene,
   type Settings,
-  type Benchmark,
-  Source,
-  pct,
-  day,
+  type Study,
+  useData,
 } from "./lib";
-import { StudyDates } from "./diagnostics";
-import { Donut, Forest, palette, Figure } from "./charts";
-import { Explorer, ImportFile, Stats, Audit } from "./workspace";
-import { Benchmarks, Genes, Jobs, Config } from "./research";
+import { DatasetExplorer } from "./components/DatasetExplorer";
+import { DatasetImporter } from "./components/DatasetImporter";
+import { StatisticalAnalysis } from "./components/StatisticalAnalysis";
+import { MeasurementAuditor } from "./components/MeasurementAuditor";
+import { ExperimentHistory } from "./components/ExperimentHistory";
+import { GeneExplorer } from "./components/GeneExplorer";
+import { WorkspaceSettings } from "./components/WorkspaceSettings";
+import { StudyLibrary } from "./components/StudyLibrary";
+import { Overview } from "./components/Overview";
+import { BenchmarkWorkspace } from "./components/BenchmarkWorkspace";
+import { ComputeIndicator } from "./components/ComputeStatus";
+
 const groups = [
   [
     "Workspace",
     [
-      ["Overview", Home],
-      ["Gene Explorer", Dna],
-      ["Measurement Auditor", Scale],
-      ["Research Studies", BookOpen],
+      ["Overview", Home, Overview],
+      ["Gene Explorer", Dna, GeneExplorer],
+      ["Measurement Auditor", Scale, MeasurementAuditor],
+      ["Research Studies", BookOpen, StudyLibrary],
     ],
   ],
   [
     "Data",
     [
-      ["Datasets", Database],
-      ["Molecular Properties", Atom],
-      ["Data Quality", ListChecks],
+      ["Datasets", Database, DatasetExplorer],
+      ["Molecular Properties", Atom, DatasetExplorer],
+      ["Data Quality", ListChecks, DatasetExplorer],
     ],
   ],
   [
     "Analysis",
     [
-      ["Statistical Analysis", ChartNoAxesCombined],
-      ["Benchmarks", Target],
-      ["Comparisons", Columns2],
-      ["Pareto Analysis", ChartScatter],
-      ["Uncertainty", ScanLine],
-      ["Experiments", FlaskConical],
+      ["Statistical Analysis", ChartNoAxesCombined, StatisticalAnalysis],
+      ["Benchmarks", Target, BenchmarkWorkspace],
+      ["Comparisons", Columns2, BenchmarkWorkspace],
+      ["Pareto Analysis", ChartScatter, BenchmarkWorkspace],
+      ["Uncertainty", ScanLine, BenchmarkWorkspace],
+      ["Experiments", FlaskConical, ExperimentHistory],
     ],
   ],
   [
     "Output",
     [
-      ["Reports", FileText],
-      ["Exports", Download],
+      ["Reports", FileText, ExperimentHistory],
+      ["Exports", Download, ExperimentHistory],
     ],
   ],
   [
     "System",
     [
-      ["Data Sources", Library],
-      ["Methodology", BookMarked],
-      ["Settings", Settings2],
+      ["Data Sources", Library, StudyLibrary],
+      ["Methodology", BookMarked, WorkspaceSettings],
+      ["Settings", Settings2, WorkspaceSettings],
     ],
   ],
 ] as const;
 const pages = groups.flatMap((x) => [...x[1]]);
-function Overview() {
-  const { genes, datasets, experiments, studies, go, settings } = useApp();
-  const [selected, set] = useState("sgcb-r4");
-  const rates = studies.filter((s) => !s.kind);
-  const result = useData<Benchmark>("benchmarks/reproduce", {
-    report_id: selected,
-    method: "wilson",
-    level: settings.level,
-  });
-  const values = [...new Set(studies.map((s) => s.modality))].map((name) => ({
-    name,
-    value: studies.filter((s) => s.modality === name).length,
-  }));
-  const summary = useData<{ reports: Benchmark[] }>(
-    "benchmarks/compare",
-    { report_ids: rates.slice(0, 24).map((s) => s.id) },
-    studies.length > 0,
-  );
-  const derived = summary.data?.reports ?? [];
-  const imports = datasets.filter(
-    (d) =>
-      !studies.some((s) => s.id === d.id) &&
-      !d.id.startsWith("length-") &&
-      !["protein-properties", "lnpdb-coverage", "transcript-audit"].includes(
-        d.id,
-      ),
-  );
-  const cards = [
-    ["Registered genes", genes.length, Dna, "Gene Explorer"],
-    ["Datasets", datasets.length, Database, "Datasets"],
-    ["Study extracts", studies.length, BookOpen, "Research Studies"],
-    [
-      "Completed analyses",
-      experiments.filter((e) => e.status === "completed").length,
-      FlaskConical,
-      "Experiments",
-    ],
-  ] as const;
-  return (
-    <>
-      <div className="metrics">
-        {cards.map(([label, n, Icon, to], i) => (
-          <button key={label} onClick={() => go(to)}>
-            <span className={"tile t" + i}>
-              <Icon />
-            </span>
-            <span>
-              {label}
-              <b>{n}</b>
-            </span>
-            <ChevronRight />
-          </button>
-        ))}
-      </div>
-      <section className="overview">
-        <Box
-          title="Endpoint uncertainty"
-          tools={
-            <select
-              aria-label="Study for confidence intervals"
-              value={selected}
-              onChange={(e) => set(e.target.value)}
-            >
-              {rates.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.title}
-                </option>
-              ))}
-            </select>
-          }
-        >
-          {result.data ? (
-            <>
-              <div className="line legend">
-                <span>
-                  <i className="whisker" />
-                  Event rate & {pct(result.data.level)} CI
-                </span>
-                <small>
-                  {result.data.source.method} · n ={" "}
-                  {result.data.summary.n_median ?? "—"} (median)
-                </small>
-              </div>
-              <Forest data={result.data} limit={6} />
-            </>
-          ) : result.error ? (
-            <ErrorBox error={result.error} />
-          ) : (
-            <Waiting />
-          )}
-        </Box>
-        <Box
-          title="Extracts by modality"
-          tools={
-            <button
-              className="icon"
-              aria-label="See research studies"
-              onClick={() => go("Research Studies")}
-            >
-              <ArrowRight />
-            </button>
-          }
-        >
-          <Figure title="Studies by modality" source="Local study registry">
-            <Donut values={values} />
-            <div className="counts">
-              {values.map((v, i) => (
-                <button
-                  key={v.name}
-                  className="line plain"
-                  onClick={() => go("Research Studies", v.name)}
-                >
-                  <span>
-                    <i
-                      className="dot"
-                      style={{ background: palette[i % palette.length] }}
-                    />
-                    {v.name}
-                  </span>
-                  <b>{v.value}</b>
-                  <small>{pct(v.value / studies.length)}</small>
-                </button>
-              ))}
-            </div>
-          </Figure>
-        </Box>
-      </section>
-      <Box
-        title="Study benchmarks"
-        tools={
-          <button className="link" onClick={() => go("Comparisons")}>
-            Compare studies <ArrowRight />
-          </button>
-        }
-      >
-        <Studies studies={studies} derived={derived} />
-      </Box>
-      <Box title="Clinical outcomes and public data">
-        <div className="actions">
-          {studies
-            .filter((s) => s.kind === "clinical")
-            .map((s) => (
-              <button key={s.id} onClick={() => go("Benchmarks", s.id)}>
-                {s.title}
-                <ChevronRight />
-              </button>
-            ))}
-          <button onClick={() => go("Uncertainty", "lnpdb-coverage")}>
-            LNPDB coverage
-            <ChevronRight />
-          </button>
-        </div>
-      </Box>
-      <div className="split">
-        <Box title="Recent experiments">
-          {experiments.length ? (
-            experiments.slice(0, 5).map((e) => (
-              <button
-                key={e.id}
-                className="plain line row"
-                onClick={() => go("Experiments", e.id)}
-              >
-                {e.name}
-                <small>
-                  {e.status} · {day(e.updated)}
-                </small>
-              </button>
-            ))
-          ) : (
-            <Empty>
-              No experiments yet.{" "}
-              <button
-                className="link"
-                onClick={() => go("Statistical Analysis")}
-              >
-                Create analysis
-              </button>
-            </Empty>
-          )}
-        </Box>
-        <Box title="Recent imports">
-          {imports.length ? (
-            imports.slice(0, 5).map((d) => (
-              <button
-                key={d.id}
-                className="plain line row"
-                onClick={() => go("Datasets", d.id)}
-              >
-                {d.name}
-                <small>{day(d.created)}</small>
-              </button>
-            ))
-          ) : (
-            <Empty>
-              No files imported. Reference data is ready to explore.
-            </Empty>
-          )}
-        </Box>
-      </div>
-      {derived.length > 0 && (
-        <p className="caption">
-          {derived.reduce((a, b) => a + b.summary.matches, 0)} percentages
-          reproduced at published precision ·{" "}
-          {derived.reduce((a, b) => a + b.warnings.length, 0)} study warnings ·{" "}
-          {new Set(studies.map((s) => s.gene)).size} genes with study extracts
-        </p>
-      )}
-    </>
-  );
-}
-function Studies({
-  studies,
-  derived = [],
-}: {
-  studies: Study[];
-  derived?: Benchmark[];
-}) {
-  const { go, inspect } = useApp();
-  return (
-    <div className="scroll flush">
-      <table>
-        <thead>
-          <tr>
-            {[
-              "Study",
-              "Gene",
-              "Modality",
-              "Endpoints",
-              derived.length ? "Completeness" : "Method",
-              "Source",
-              "",
-            ].map((x) => (
-              <th key={x}>{x}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {studies.map((s) => {
-            const n = derived.find((r) => r.id === s.id)?.summary.completeness;
-            return (
-              <tr key={s.id}>
-                <td>
-                  <button
-                    className="plain bold"
-                    onClick={() => inspect(s.title, s)}
-                  >
-                    {s.title}
-                  </button>
-                </td>
-                <td>
-                  <button
-                    className="plain mono"
-                    onClick={() => go("Gene Explorer", s.gene)}
-                  >
-                    {s.gene}
-                  </button>
-                </td>
-                <td>
-                  <span className={"badge " + s.modality}>{s.modality}</span>
-                </td>
-                <td>{s.rows.length}</td>
-                <td>
-                  {derived.length && s.kind === "clinical" ? (
-                    <button
-                      className="link"
-                      onClick={() => go("Benchmarks", s.id)}
-                    >
-                      Clinical summaries
-                    </button>
-                  ) : derived.length ? (
-                    <button
-                      className="plain"
-                      onClick={() =>
-                        inspect(
-                          s.title,
-                          derived.find((r) => r.id === s.id),
-                        )
-                      }
-                    >
-                      {n != null && <meter value={n} max={1} />}
-                      {pct(n)}
-                    </button>
-                  ) : (
-                    s.method
-                  )}
-                </td>
-                <td>
-                  <Source
-                    href={s.source}
-                    text={String(s.source_meta?.year || "Publication")}
-                  />
-                </td>
-                <td>
-                  <button
-                    className="icon"
-                    aria-label={"Open " + s.title}
-                    onClick={() => go("Benchmarks", s.id)}
-                  >
-                    <ChevronRight />
-                  </button>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-function LibraryPage() {
-  const { studies, id, genes, page } = useApp();
-  const [mode, set] = useState(id || "All");
-  const [q, search] = useState("");
-  return (
-    <>
-      <Box
-        title="Published aggregate extracts"
-        tools={
-          <div className="actions">
-            <input
-              type="search"
-              placeholder="Search studies"
-              aria-label="Search studies"
-              value={q}
-              onChange={(e) => search(e.target.value)}
-            />
-            <select
-              aria-label="Modality"
-              value={mode}
-              onChange={(e) => set(e.target.value)}
-            >
-              {[...new Set(["All", ...studies.map((s) => s.modality)])].map(
-                (x) => (
-                  <option key={x}>{x}</option>
-                ),
-              )}
-            </select>
-          </div>
-        }
-      >
-        <Studies
-          studies={studies.filter(
-            (s) =>
-              (mode === "All" || s.modality === mode) &&
-              JSON.stringify(s).toLowerCase().includes(q.toLowerCase()),
-          )}
-        />
-      </Box>
-      {page === "Research Studies" && (
-        <Box title="Publication timeline">
-          <StudyDates
-            studies={studies.filter(
-              (s) =>
-                (mode === "All" || s.modality === mode) &&
-                JSON.stringify(s).toLowerCase().includes(q.toLowerCase()),
-            )}
-          />
-        </Box>
-      )}
-      {page === "Data Sources" && (
-        <Box title="Gene registry">
-          {genes.map((g) => (
-            <div key={g.symbol} className="line row">
-              {g.symbol}
-              <Source href={g.reference} text={g.subtype} />
-            </div>
-          ))}
-        </Box>
-      )}
-    </>
-  );
-}
 function Shell() {
   const [page, setPage] = useState("Overview"),
     [id, setId] = useState(""),
@@ -578,6 +205,7 @@ function Shell() {
     !experiments.data
   )
     return <Waiting />;
+  const ActiveView = pages.find(([name]) => name === page)?.[2] ?? Overview;
   const nav = [
     ...pages.map(([n]) => [n, n, ""]),
     ...genes.data.map((g) => [g.symbol, "Gene Explorer", g.symbol]),
@@ -665,6 +293,7 @@ function Shell() {
               {page}
             </div>
             <div className="actions">
+              <ComputeIndicator />
               <button
                 className="search"
                 aria-label="Search workspace"
@@ -709,32 +338,7 @@ function Shell() {
                 )}
               </div>
             </div>
-            {page === "Overview" ? (
-              <Overview />
-            ) : page === "Gene Explorer" ? (
-              <Genes />
-            ) : page === "Measurement Auditor" ? (
-              <Audit />
-            ) : ["Research Studies", "Data Sources"].includes(page) ? (
-              <LibraryPage />
-            ) : ["Datasets", "Molecular Properties", "Data Quality"].includes(
-                page,
-              ) ? (
-              <Explorer />
-            ) : page === "Statistical Analysis" ? (
-              <Stats key={id} />
-            ) : [
-                "Benchmarks",
-                "Comparisons",
-                "Pareto Analysis",
-                "Uncertainty",
-              ].includes(page) ? (
-              <Benchmarks key={page + id} />
-            ) : ["Experiments", "Reports", "Exports"].includes(page) ? (
-              <Jobs />
-            ) : (
-              <Config />
-            )}
+            <ActiveView />
             <div className="foot">
               <ShieldCheck />
               Local analysis · Published and imported observations only
@@ -777,7 +381,7 @@ function Shell() {
       >
         <pre>{JSON.stringify(record?.data, null, 2)}</pre>
       </Modal>
-      {upload && <ImportFile close={() => setUpload(false)} />}
+      {upload && <DatasetImporter close={() => setUpload(false)} />}
     </App.Provider>
   );
 }

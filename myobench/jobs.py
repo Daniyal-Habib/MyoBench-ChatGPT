@@ -8,6 +8,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
+from . import __version__
 from .catalog import PUBLIC_ID, studies, digest, dump, home, review
 from .contracts import ACTIONS, ExperimentRequest, RenameRequest, SettingsRequest
 from .storage import db, environment, now
@@ -17,16 +18,25 @@ _gate = threading.Condition()
 _active = 0
 
 
-def settings(**params: Any) -> dict:
-    """Return persisted local defaults and runtime capabilities."""
+def _preferences(**params: Any) -> SettingsRequest:
+    """Read scheduling defaults without starting the optional device probe."""
     with db() as c:
         if params:
             item = SettingsRequest.model_validate(params)
             c.execute("INSERT OR REPLACE INTO settings VALUES('defaults',?)", (item.model_dump_json(),))
         row = c.execute("SELECT value FROM settings WHERE key='defaults'").fetchone()
-        values = SettingsRequest.model_validate_json(row[0]) if row else SettingsRequest()
-    return values.model_dump() | dict(
-        storage=str(home()), version="0.2.0", dependencies=environment()["packages"]
+        return SettingsRequest.model_validate_json(row[0]) if row else SettingsRequest()
+
+
+def settings(**params: Any) -> dict:
+    """Return persisted local defaults and runtime capabilities."""
+    from .performance import compute_info
+
+    return _preferences(**params).model_dump() | dict(
+        storage=str(home()),
+        version=__version__,
+        dependencies=environment()["packages"],
+        compute=compute_info(),
     )
 
 
@@ -127,7 +137,7 @@ def _process(uid: str) -> None:
 
     global _active
     with _gate:
-        while _active >= settings()["workers"]:
+        while _active >= _preferences().workers:
             _gate.wait(timeout=1)
         _active += 1
     start = time.perf_counter()

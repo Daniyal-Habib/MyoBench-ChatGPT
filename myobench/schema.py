@@ -138,7 +138,7 @@ class Config(Strict):
 
 
 class Profile(Strict):
-    device: Literal["cpu", "mps", "auto"] = "auto"
+    device: Literal["cpu", "mps", "cuda", "auto"] = "auto"
     batch: int = Field(default=64, ge=1, le=512)
     repetitions: int = Field(default=5, ge=2, le=100)
     threads: int = Field(default=2, ge=1, le=8)

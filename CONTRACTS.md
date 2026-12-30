@@ -37,4 +37,25 @@ Typer commands start, doctor, genes list/show, datasets list/import/inspect/vali
 
 - The [clinical schema](data/schemas/ClinicalReport.json) uses kind=clinical and one row per endpoint, group and visit. For these studies /benchmarks/reproduce returns reported_ci, reported_width, calculated_ci, calculated_level, missing and warnings per row. Only the explicit assume_normal flag enables exploratory t estimates for eligible means. Method applies to binomial reports only. Cross-study tests and pooling are withheld for clinical summaries.
 - For /benchmarks/pareto send {"report_ids":["lnpdb-coverage"],"dimensions":["publications","largest_share"]}. Annual cards contain publications, records, largest_share and remaining_min/max. This path shares the experiment runner and is also available as the read-only MCP tool publication_coverage and the CLI command benchmarks coverage.
-- Versioned built-in tables include transcript-audit and lnpdb-coverage. Only the standalone scripts/verify_public.py tool can request the pinned source. No API action accepts an arbitrary network location.
+- Versioned built-in tables include transcript-audit and lnpdb-coverage. The standalone `scripts/verify_public.py` tool can request the pinned LNPDB file. The separate `scripts/verify_clinical.py` checks four pinned PMC XML snapshots on explicit request. No API action accepts an arbitrary network location.
+
+## Additive interfaces in 0.3.0
+
+The v1 prefix and all older operations are retained. Use [the import schema](data/schemas/ImportRequest.json) for exact input constraints. Source keys in `mapping` identify original columns. `units`, `types` and the values of `roles` refer to final names. Presets are editable starting points for UI suggestions. Omitting `roles` sends no assignments. The counts preset validates a mapped metric as a nonnegative integer and checks it against the mapped denominator when both are present. A partial example follows.
+
+```json
+{
+  "mapping": {"value": "estimate"},
+  "types": {"estimate": "number", "scale": "text"},
+  "preset": "estimate_ci",
+  "roles": {"metric":"estimate","lower":"lo","upper":"hi","denominator":"n","group":"arm","year":"year","unit":"scale"}
+}
+```
+
+|Interface|Behavior|
+|---|---|
+|GET `/datasets/{dataset_id}/quality`|Includes source, version, hashes, role assignments, warnings, duplicate count, missing cells, and per-column `missing_percent` on a 0–100 scale. Completeness remains a fraction.|
+|GET `/datasets/{dataset_id}/quality/export?format=csv`|Downloads one row per column. Use `format=json` for the complete quality response including warnings.|
+|GET or POST `/settings`|The response adds `compute` with the automatic profiler device, CUDA/MPS and PyTorch availability and an optional fallback reason. These are detected at runtime and excluded from settings writes.|
+|CLI|Use `datasets import --roles` with a JSON map, `--preset`, `--types` and `--units`. Use `datasets quality ID --format csv --output quality.csv` and `benchmarks reliability ID` for read-only inspections.|
+|Read-only MCP|The existing `get_dataset_quality` and `analyze_benchmark_reliability` tools expose quality fields and clinical endpoint details respectively. The 19 tool names and parameter schemas remain unchanged.|
