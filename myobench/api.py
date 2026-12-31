@@ -21,6 +21,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from . import contracts as c
 from . import __version__, exports, storage
 from .catalog import ROOT, dump
+from .delivery_records import DeliveryAudit
 from .schema import ID
 from .service import call
 
@@ -45,12 +46,28 @@ router = APIRouter(prefix="/api/v1")
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
 
 
+# Separate ASGI app so a restricted HTTP client cannot reach writes or the
+# static workspace by guessing a path omitted from the OpenAPI document.
+audit_app = FastAPI(
+    title="MyoBench local record audit",
+    version=__version__,
+    openapi_url="/api/v1/delivery/audit/openapi.json",
+    docs_url=None,
+    redoc_url=None,
+    servers=[{"url": "http://127.0.0.1:8000"}],
+    lifespan=lifespan,
+)
+audit_app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
+
+
 def problem(req: Request, status: int, message: str) -> JSONResponse:
     return JSONResponse({"detail": message, "request_id": req.state.request_id}, status_code=status)
 
 
 @app.exception_handler(ValueError)
 @app.exception_handler(RequestValidationError)
+@audit_app.exception_handler(ValueError)
+@audit_app.exception_handler(RequestValidationError)
 async def validation(req: Request, exc: Exception) -> JSONResponse:
     if isinstance(exc, (ValidationError, RequestValidationError)):
         message = " / ".join(".".join(map(str, x["loc"])) + " " + x["msg"] for x in exc.errors()[:4])
@@ -65,6 +82,7 @@ async def http_error(req: Request, exc: HTTPException) -> JSONResponse:
 
 
 @app.middleware("http")
+@audit_app.middleware("http")
 async def guard(req: Request, call_next: Any) -> Response:
     """Block cross-origin browser requests and unbounded request bodies."""
     uid = req.state.request_id = str(uuid.uuid4())
@@ -316,6 +334,27 @@ def pareto(body: c.ParetoRequest) -> dict:
     return call("pareto", **body.model_dump())
 
 
+audit_router = APIRouter(prefix="/api/v1/delivery")
+
+
+@audit_router.get("/ai-brief", operation_id="get_delivery_ai_brief")
+def delivery_brief() -> dict:
+    """Read scope, privacy limits and the read-only tool contract for external AI clients."""
+    return call("delivery_brief")
+
+
+@audit_router.get("/audit", operation_id="get_delivery_audit", response_model=DeliveryAudit)
+def delivery_audit() -> dict:
+    """Count records, pending decisions and integrity failures without disclosing record contents."""
+    return call("delivery_audit")
+
+
+@router.get("/delivery/audit/openapi.json", include_in_schema=False)
+def audit_openapi() -> dict:
+    """Generate a two-operation allowlist without disclosing the full write API."""
+    return audit_app.openapi()
+
+
 @router.get("/experiments")
 def experiments() -> list:
     return call("experiments")
@@ -441,6 +480,8 @@ def compose(body: c.Composition) -> Response:
     )
 
 
+audit_app.include_router(audit_router)
+app.include_router(audit_router)
 app.include_router(router)
 try:
     from swagger_ui_bundle import swagger_ui_path

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from myobench.schema import Gene, Report, ClinicalReport
 from myobench.contracts import ExperimentRequest, ImportRequest, ModelAuditRequest
-from myobench.api import app
+from myobench.api import app, audit_app
 
 root = Path(__file__).resolve().parents[1]
 
@@ -20,3 +20,4 @@ if __name__ == "__main__":
     for model in (Gene, Report, ClinicalReport, ExperimentRequest, ImportRequest, ModelAuditRequest):
         save(root / "data/schemas" / (model.__name__ + ".json"), model.model_json_schema())
     save(root / "docs" / "openapi.json", app.openapi())
+    save(root / "docs" / "delivery-audit.openapi.json", audit_app.openapi())

@@ -115,6 +115,8 @@ def call(
         "rename",
         "archive",
         "delete",
+        "delivery_brief",
+        "delivery_audit",
     ],
     /,
     **params: Any,
@@ -124,6 +126,10 @@ def call(action: str, /, **params: Any) -> dict | list: ...
 def call(action: str, /, **params: Any) -> dict | list:
     """Validate and execute one documented service operation locally."""
     storage.init()
+    if action in ("delivery_brief", "delivery_audit"):
+        from . import delivery_records
+
+        return delivery_records.audit() if action == "delivery_audit" else delivery_records.ai_brief()
     if action == "genes":
         return [g.model_dump() for g in genes.values()]
     if action == "gene":

@@ -18,12 +18,12 @@ from .exports import render, render_quality
 from .service import call
 
 app = typer.Typer(no_args_is_help=True, pretty_exceptions_enable=False)
-genes, datasets, stats, benchmarks, experiments, reports = [
-    typer.Typer(no_args_is_help=True) for _ in range(6)
+genes, datasets, stats, benchmarks, experiments, reports, delivery = [
+    typer.Typer(no_args_is_help=True) for _ in range(7)
 ]
 for name, group in zip(
-    ("genes", "datasets", "stats", "benchmarks", "experiments", "reports"),
-    (genes, datasets, stats, benchmarks, experiments, reports),
+    ("genes", "datasets", "stats", "benchmarks", "experiments", "reports", "delivery"),
+    (genes, datasets, stats, benchmarks, experiments, reports, delivery),
 ):
     app.add_typer(group, name=name)
 
@@ -49,7 +49,7 @@ def command(group: typer.Typer, name: str) -> Callable:
                 console = Console(stderr=True)
                 manager = (
                     console.status("Working locally…")
-                    if console.is_terminal and not ctx.obj and name not in ("start", "mcp")
+                    if console.is_terminal and not ctx.obj and name not in ("start", "mcp", "audit-server")
                     else nullcontext()
                 )
                 with manager:
@@ -89,11 +89,35 @@ def doctor(ctx: typer.Context) -> dict:
 
 
 @command(app, "mcp")
-def mcp(ctx: typer.Context) -> None:
-    """Run the read-only stdio server."""
-    from .mcp_server import mcp
+def mcp(
+    ctx: typer.Context,
+    audit_only: bool = typer.Option(False, "--audit-only", help="Expose only the brief and counts."),
+) -> None:
+    """Run the local stdio MCP server. Use --audit-only for a read-only record audit."""
+    from .mcp_server import audit_mcp, mcp
 
-    mcp.run(transport="stdio")
+    server = audit_mcp if audit_only else mcp
+    server.run(transport="stdio")
+
+
+@command(delivery, "brief")
+def delivery_brief(ctx: typer.Context) -> dict:
+    """Read the scoped workflow and tool contract for external AI clients."""
+    return call("delivery_brief")
+
+
+@command(delivery, "audit")
+def delivery_audit(ctx: typer.Context) -> dict:
+    """Count local records and check packet integrity without printing sensitive fields."""
+    return call("delivery_audit")
+
+
+@command(delivery, "audit-server")
+def delivery_audit_server(ctx: typer.Context) -> None:
+    """Serve only the audit and scope on loopback port 8000, with no workspace or write routes."""
+    import uvicorn
+
+    uvicorn.run("myobench.api:audit_app", host="127.0.0.1", port=8000, access_log=False)
 
 
 @command(genes, "list")

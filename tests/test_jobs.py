@@ -83,7 +83,7 @@ def test_migration_and_cancellation(monkeypatch):
     monkeypatch.setattr(service, "reproduce", wait_for_cancel)
     draft = call("create", kind="reproduce", params={"report_id": "sgcb-r4"}, name="Cancellation")
     with storage.db() as conn:
-        assert conn.execute("select version_num from alembic_version").fetchone()[0] == "0001"
+        assert conn.execute("select version_num from alembic_version").fetchone()[0] == "0003"
         assert conn.execute("pragma foreign_key_check").fetchall() == []
     uid = draft["id"]
     call("run", experiment_id=uid)

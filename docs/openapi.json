@@ -133,6 +133,56 @@
         "title": "Composition",
         "type": "object"
       },
+      "DeliveryAudit": {
+        "additionalProperties": false,
+        "description": "Workspace totals. No identifiers, free text, measurements, or candidate details.",
+        "properties": {
+          "campaigns": {
+            "title": "Campaigns",
+            "type": "integer"
+          },
+          "candidate_records": {
+            "title": "Candidate Records",
+            "type": "integer"
+          },
+          "integrity_failures": {
+            "title": "Integrity Failures",
+            "type": "integer"
+          },
+          "legacy_reviews": {
+            "title": "Legacy Reviews",
+            "type": "integer"
+          },
+          "observations": {
+            "title": "Observations",
+            "type": "integer"
+          },
+          "packets": {
+            "title": "Packets",
+            "type": "integer"
+          },
+          "pending": {
+            "title": "Pending",
+            "type": "integer"
+          },
+          "reviewed": {
+            "title": "Reviewed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "campaigns",
+          "candidate_records",
+          "observations",
+          "packets",
+          "pending",
+          "reviewed",
+          "legacy_reviews",
+          "integrity_failures"
+        ],
+        "title": "DeliveryAudit",
+        "type": "object"
+      },
       "ExperimentRequest": {
         "additionalProperties": false,
         "description": "Save one reusable analysis configuration. Validate params against ACTIONS.",
@@ -1313,6 +1363,46 @@
           }
         },
         "summary": "Versions"
+      }
+    },
+    "/api/v1/delivery/ai-brief": {
+      "get": {
+        "description": "Read scope, privacy limits and the read-only tool contract for external AI clients.",
+        "operationId": "get_delivery_ai_brief",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Delivery Ai Brief",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Delivery Brief"
+      }
+    },
+    "/api/v1/delivery/audit": {
+      "get": {
+        "description": "Count records, pending decisions and integrity failures without disclosing record contents.",
+        "operationId": "get_delivery_audit",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryAudit"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Delivery Audit"
       }
     },
     "/api/v1/examples/grid-counts.csv": {

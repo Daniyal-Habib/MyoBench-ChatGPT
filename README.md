@@ -225,6 +225,20 @@ print(call("pareto", report_ids=["sgcb-r4", "marina", "kenjo"],
            dimensions=["completeness", "uncertainty_coverage"]))
 ```
 
+## Delivery record audit
+
+Open **Settings → Workspace audit** or run `myobench --json delivery audit`
+to check aggregate counts, pending records, review receipts, legacy reviews
+and integrity failures in a local workspace. Migration 0003 protects stored
+snapshots and marks older decisions that lack review receipts.
+
+The default MCP server retains the original 19 retrospective tools.
+`myobench mcp --audit-only` shares only the privacy brief and aggregate
+counts. Both MCP profiles are read-only. Neither grants scientist approval
+or clinical or laboratory authorization. Provider policies still apply.
+See the [connection guide](docs/AI_INTEGRATION.md) for the restricted
+loopback service and OpenAPI schema.
+
 ## Local API and MCP
 
 Use [OpenAPI JSON](http://127.0.0.1:8000/openapi.json) or the [checked-in API schema](docs/openapi.json). All API routes begin with /api/v1.

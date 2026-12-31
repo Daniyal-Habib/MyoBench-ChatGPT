@@ -16,6 +16,7 @@ import {
 } from "../lib";
 
 import { ComputeStatus } from "./ComputeStatus";
+import { DeliveryAudit } from "./DeliveryAudit";
 import { BackupGuide } from "./BackupGuide";
 
 export function WorkspaceSettings() {
@@ -129,6 +130,7 @@ export function WorkspaceSettings() {
         </button>
         <Raw title="Dependencies and preferences" data={settings} />
       </Box>
+      <DeliveryAudit />
       <BackupGuide />
     </>
   );

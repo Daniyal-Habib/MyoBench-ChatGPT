@@ -1,0 +1,108 @@
+{
+  "components": {
+    "schemas": {
+      "DeliveryAudit": {
+        "additionalProperties": false,
+        "description": "Workspace totals. No identifiers, free text, measurements, or candidate details.",
+        "properties": {
+          "campaigns": {
+            "title": "Campaigns",
+            "type": "integer"
+          },
+          "candidate_records": {
+            "title": "Candidate Records",
+            "type": "integer"
+          },
+          "integrity_failures": {
+            "title": "Integrity Failures",
+            "type": "integer"
+          },
+          "legacy_reviews": {
+            "title": "Legacy Reviews",
+            "type": "integer"
+          },
+          "observations": {
+            "title": "Observations",
+            "type": "integer"
+          },
+          "packets": {
+            "title": "Packets",
+            "type": "integer"
+          },
+          "pending": {
+            "title": "Pending",
+            "type": "integer"
+          },
+          "reviewed": {
+            "title": "Reviewed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "campaigns",
+          "candidate_records",
+          "observations",
+          "packets",
+          "pending",
+          "reviewed",
+          "legacy_reviews",
+          "integrity_failures"
+        ],
+        "title": "DeliveryAudit",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "MyoBench local record audit",
+    "version": "0.3.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/delivery/ai-brief": {
+      "get": {
+        "description": "Read scope, privacy limits and the read-only tool contract for external AI clients.",
+        "operationId": "get_delivery_ai_brief",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Delivery Ai Brief",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Delivery Brief"
+      }
+    },
+    "/api/v1/delivery/audit": {
+      "get": {
+        "description": "Count records, pending decisions and integrity failures without disclosing record contents.",
+        "operationId": "get_delivery_audit",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryAudit"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Delivery Audit"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ]
+}
